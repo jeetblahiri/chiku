@@ -1,0 +1,44 @@
+{
+  "cv": [
+    "v2_ms_chiku_l_muon_w1600k",
+    "v2_ms_chiku_m_muon_w1600k",
+    "v2_ms_chiku_s_muon_w1600k",
+    "v2_tuh_dual_m_muon_w800k",
+    "v2_ms_W_m_muon_w1600k",
+    "v2_msd4_distill_t3_w400k",
+    "v2_msd4_distill_s_w400k",
+    "v2_msd4_distill_t2_w400k"
+  ],
+  "spatial": [
+    [
+      "Target Multi S muon 800k",
+      "v2_ms_chiku_s_muon_w800k",
+      "v2_ms_state_s_muon_w800k"
+    ],
+    [
+      "Target Multi S adamw 800k",
+      "v2_ms_chiku_s_adamw_w800k",
+      "v2_ms_state_s_adamw_w800k"
+    ],
+    [
+      "Target Multi M muon 800k",
+      "v2_ms_chiku_m_muon_w800k",
+      "v2_ms_state_m_muon_w800k"
+    ],
+    [
+      "Target Multi M adamw 800k",
+      "v2_ms_chiku_m_adamw_w800k",
+      "v2_ms_state_m_adamw_w800k"
+    ],
+    [
+      "Target TUH S muon 800k",
+      "v2_tuh_dual_s_muon_w800k",
+      "v2_tuh_chiku_s_muon_w800k"
+    ],
+    [
+      "Target TUH M muon 800k",
+      "v2_tuh_dual_m_muon_w800k",
+      "v2_tuh_chiku_m_muon_w800k"
+    ]
+  ]
+}

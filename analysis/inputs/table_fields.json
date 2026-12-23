@@ -1,0 +1,889 @@
+{
+  "flag_multi_all": [
+    [
+      "v2_ms_chiku_l_muon_w1600k",
+      [
+        "Dual L Muon 1.6M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_m_muon_w1600k",
+      [
+        "Dual M Muon 1.6M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_s_muon_w1600k",
+      [
+        "Dual S Muon 1.6M"
+      ]
+    ],
+    [
+      "v2_ms_W_m_muon_w1600k",
+      [
+        "Flat M Muon 1.6M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_l_muon_w800k",
+      [
+        "Dual L Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_dualmse_s_muon_w800k",
+      [
+        "Mixed S Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_l_adamw_w1600k",
+      [
+        "Dual L AdamW 1.6M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_s_muon_w800k",
+      [
+        "Dual S Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_m_muon_w800k",
+      [
+        "Dual M Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_m_adamw_w1600k",
+      [
+        "Dual M AdamW 1.6M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_t3_muon_w800k",
+      [
+        "Dual t3 Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_state_m_muon_w800k",
+      [
+        "Spec M Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_s_adamw_w1600k",
+      [
+        "Dual S AdamW 1.6M"
+      ]
+    ],
+    [
+      "v2_ms_state_s_muon_w800k",
+      [
+        "Spec S Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_dualmse_m_muon_w800k",
+      [
+        "Mixed M Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_m_adamw_w800k",
+      [
+        "Dual M AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_l_adamw_w800k",
+      [
+        "Dual L AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_t3_adamw_w800k",
+      [
+        "Dual t3 AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_chiku_s_adamw_w800k",
+      [
+        "Dual S AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_state_m_adamw_w800k",
+      [
+        "Spec M AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_state_s_adamw_w800k",
+      [
+        "Spec S AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_W_s_adamw_w800k",
+      [
+        "Flat S AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_W_m_adamw_w800k",
+      [
+        "Flat M AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_ccraw_m_adamw_w800k",
+      [
+        "Block M AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_ms_ccraw_s_adamw_w800k",
+      [
+        "Block S AdamW 0.8M"
+      ]
+    ]
+  ],
+  "flag_tuh_all": [
+    [
+      "v2_tuh_dual_m_muon_w800k",
+      [
+        "Dual M Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_tuh_dual_s_muon_w800k",
+      [
+        "Dual S Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_tuh_chiku_m_muon_w800k",
+      [
+        "Spec M Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_tuh_chiku_s_muon_w800k",
+      [
+        "Spec S Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_tuh_chiku_t3_muon_w800k",
+      [
+        "Spec t3 Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_tuh_W_s_muon_w800k",
+      [
+        "Flat S Muon 0.8M"
+      ]
+    ],
+    [
+      "v2_tuh_chiku_s_adamw_w800k",
+      [
+        "Spec S AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_tuh_chiku_t3_adamw_w800k",
+      [
+        "Spec t3 AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_tuh_chiku_m_adamw_w800k",
+      [
+        "Spec M AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_tuh_W_m_adamw_w800k",
+      [
+        "Flat M AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_tuh_W_s_adamw_w800k",
+      [
+        "Flat S AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_tuh_ccraw_s_adamw_w800k",
+      [
+        "Block S AdamW 0.8M"
+      ]
+    ],
+    [
+      "v2_tuh_ccraw_m_adamw_w800k",
+      [
+        "Block M AdamW 0.8M"
+      ]
+    ]
+  ],
+  "phase1": [
+    [
+      "v2_p1_mae_rand_raw_s_w400k",
+      [
+        "Waveform MSE (1 stream)",
+        "Random",
+        "Patch",
+        "MSE",
+        "$0.193 \\pm 0.008$",
+        "0.347",
+        "0.158",
+        "0.076"
+      ]
+    ],
+    [
+      "v2_p1_mae_rand_phys_s_w400k",
+      [
+        "Waveform MSE (3 streams)",
+        "Random",
+        "Patch",
+        "MSE",
+        "$0.195 \\pm 0.004$",
+        "0.376",
+        "0.140",
+        "0.070"
+      ]
+    ],
+    [
+      "v2_p1_raw_mse_patch_s_w400k",
+      [
+        "Waveform MSE (block, patch)",
+        "Block",
+        "Patch",
+        "MSE",
+        "$0.165 \\pm 0.003$",
+        "0.230",
+        "0.148",
+        "\\underline{0.118}"
+      ]
+    ],
+    [
+      "v2_p1_raw_mse_sec_s_w400k",
+      [
+        "Waveform MSE (block, sec.)",
+        "Block",
+        "Sec.",
+        "MSE",
+        "$0.140 \\pm 0.013$",
+        "0.201",
+        "0.133",
+        "0.085"
+      ]
+    ],
+    [
+      "v2_p1_raw_nll_sec_s_w400k",
+      [
+        "Waveform NLL (block, sec.)",
+        "Block",
+        "Sec.",
+        "NLL",
+        "$0.190 \\pm 0.007$",
+        "0.197",
+        "\\textbf{0.217}",
+        "\\textbf{0.157}"
+      ]
+    ],
+    [
+      "v2_p1b_raw_nll_patch_s_w400k",
+      [
+        "Waveform NLL (block, patch)",
+        "Block",
+        "Patch",
+        "NLL",
+        "$0.207 \\pm 0.006$",
+        "0.320",
+        "0.191",
+        "0.111"
+      ]
+    ],
+    [
+      "v2_p1_state_mse_sec_s_w400k",
+      [
+        "Spectral MSE (block, sec.)",
+        "Block",
+        "Sec.",
+        "MSE",
+        "$0.231 \\pm 0.008$",
+        "\\textbf{0.508}",
+        "0.120",
+        "0.065"
+      ]
+    ],
+    [
+      "v2_p1_state_nll_sec_s_w400k",
+      [
+        "Spectral NLL (block, sec.)",
+        "Block",
+        "Sec.",
+        "NLL",
+        "$\\underline{0.252} \\pm 0.007$",
+        "0.488",
+        "0.169",
+        "0.098"
+      ]
+    ],
+    [
+      "v2_p1b_dual_mse_patch_s_w400k",
+      [
+        "Mixed (spectral NLL + wave MSE)",
+        "Block",
+        "Patch",
+        "Mix",
+        "$0.244 \\pm 0.002$",
+        "0.485",
+        "0.159",
+        "0.086"
+      ]
+    ],
+    [
+      "v2_p1b_dual_nll_sec_s_w400k",
+      [
+        "Dual-NLL (block, sec.)",
+        "Block",
+        "Sec.",
+        "NLL",
+        "$0.244 \\pm 0.009$",
+        "0.431",
+        "\\underline{0.204}",
+        "0.095"
+      ]
+    ],
+    [
+      "v2_p1b_dual_nll_patch_s_w400k",
+      [
+        "Dual-NLL (block, patch)",
+        "Block",
+        "Patch",
+        "NLL",
+        "$\\mathbf{0.266} \\pm 0.007$",
+        "\\underline{0.504}",
+        "0.190",
+        "0.104"
+      ]
+    ]
+  ],
+  "msdata": [
+    [
+      "v2_msd_state_m_h10_r0",
+      [
+        "Spectral (M) / h10",
+        "10.0",
+        "3,600",
+        "111.11",
+        "$0.207 \\pm 0.005$",
+        "0.435",
+        "0.120",
+        "0.065"
+      ]
+    ],
+    [
+      "v2_msd_state_m_h30_r0",
+      [
+        "Spectral (M) / h30",
+        "30.0",
+        "10,223",
+        "37.04",
+        "$0.227 \\pm 0.005$",
+        "0.465",
+        "0.152",
+        "0.064"
+      ]
+    ],
+    [
+      "v2_msd_state_m_h100_r0",
+      [
+        "Spectral (M) / h100",
+        "100.0",
+        "10,223",
+        "11.11",
+        "$0.232 \\pm 0.014$",
+        "0.493",
+        "0.143",
+        "0.058"
+      ]
+    ],
+    [
+      "v2_msd_state_m_h300_r0",
+      [
+        "Spectral (M) / h300",
+        "300.0",
+        "10,223",
+        "3.70",
+        "$0.249 \\pm 0.006$",
+        "0.510",
+        "0.152",
+        "0.083"
+      ]
+    ],
+    [
+      "v2_msd_state_m_h1000_r0",
+      [
+        "Spectral (M) / h1000",
+        "1000.0",
+        "10,223",
+        "1.11",
+        "$0.237 \\pm 0.011$",
+        "0.486",
+        "0.137",
+        "0.086"
+      ]
+    ],
+    [
+      "v2_msd_state_m_h3000_r0",
+      [
+        "Spectral (M) / h3000",
+        "3000.0",
+        "10,223",
+        "0.37",
+        "$0.245 \\pm 0.013$",
+        "0.512",
+        "0.143",
+        "0.079"
+      ]
+    ],
+    [
+      "v2_msd_state_m_full_r0",
+      [
+        "Spectral (M) / full",
+        "5314.8",
+        "10,223",
+        "0.21",
+        "$0.248 \\pm 0.007$",
+        "0.515",
+        "0.141",
+        "0.089"
+      ]
+    ],
+    [
+      "v2_msd_rawsec_m_h10_r0",
+      [
+        "Waveform (M) / h10",
+        "10.0",
+        "3,600",
+        "111.11",
+        "$0.125 \\pm 0.018$",
+        "0.192",
+        "0.106",
+        "0.078"
+      ]
+    ],
+    [
+      "v2_msd_rawsec_m_h30_r0",
+      [
+        "Waveform (M) / h30",
+        "30.0",
+        "10,223",
+        "37.04",
+        "$0.111 \\pm 0.010$",
+        "0.189",
+        "0.095",
+        "0.051"
+      ]
+    ],
+    [
+      "v2_msd_rawsec_m_h100_r0",
+      [
+        "Waveform (M) / h100",
+        "100.0",
+        "10,223",
+        "11.11",
+        "$0.128 \\pm 0.025$",
+        "0.191",
+        "0.113",
+        "0.079"
+      ]
+    ],
+    [
+      "v2_msd_rawsec_m_h300_r0",
+      [
+        "Waveform (M) / h300",
+        "300.0",
+        "10,223",
+        "3.70",
+        "$0.137 \\pm 0.004$",
+        "0.188",
+        "0.128",
+        "0.095"
+      ]
+    ],
+    [
+      "v2_msd_rawsec_m_h1000_r0",
+      [
+        "Waveform (M) / h1000",
+        "1000.0",
+        "10,223",
+        "1.11",
+        "$0.118 \\pm 0.008$",
+        "0.160",
+        "0.119",
+        "0.075"
+      ]
+    ],
+    [
+      "v2_msd_rawsec_m_h3000_r0",
+      [
+        "Waveform (M) / h3000",
+        "3000.0",
+        "10,223",
+        "0.37",
+        "$0.126 \\pm 0.006$",
+        "0.204",
+        "0.102",
+        "0.072"
+      ]
+    ],
+    [
+      "v2_msd_rawsec_m_full_r0",
+      [
+        "Waveform (M) / full",
+        "5314.8",
+        "10,223",
+        "0.21",
+        "$0.112 \\pm 0.017$",
+        "0.150",
+        "0.106",
+        "0.079"
+      ]
+    ],
+    [
+      "v2_msp_state_m_h25_p100_sub0",
+      [
+        "Spectral (M) / 25h, K=100",
+        "25.0",
+        "100",
+        "44.4",
+        "$0.225 \\pm 0.006$",
+        "0.483",
+        "0.134",
+        "0.059"
+      ]
+    ],
+    [
+      "v2_msp_state_m_h25_p300_sub0",
+      [
+        "Spectral (M) / 25h, K=300",
+        "25.0",
+        "300",
+        "44.4",
+        "$0.230 \\pm 0.010$",
+        "0.479",
+        "0.137",
+        "0.075"
+      ]
+    ],
+    [
+      "v2_msp_state_m_h25_p1000_sub0",
+      [
+        "Spectral (M) / 25h, K=1000",
+        "25.0",
+        "1,000",
+        "44.4",
+        "$0.218 \\pm 0.002$",
+        "0.441",
+        "0.140",
+        "0.073"
+      ]
+    ],
+    [
+      "v2_msp_state_m_h25_p3000_sub0",
+      [
+        "Spectral (M) / 25h, K=3000",
+        "25.0",
+        "3,000",
+        "44.4",
+        "$0.227 \\pm 0.021$",
+        "0.468",
+        "0.126",
+        "0.086"
+      ]
+    ],
+    [
+      "v2_msp_rawsec_m_h25_p100_sub0",
+      [
+        "Waveform (M) / 25h, K=100",
+        "25.0",
+        "100",
+        "44.4",
+        "$0.151 \\pm 0.016$",
+        "0.242",
+        "0.130",
+        "0.082"
+      ]
+    ],
+    [
+      "v2_msp_rawsec_m_h25_p300_sub0",
+      [
+        "Waveform (M) / 25h, K=300",
+        "25.0",
+        "300",
+        "44.4",
+        "$0.116 \\pm 0.007$",
+        "0.184",
+        "0.096",
+        "0.067"
+      ]
+    ],
+    [
+      "v2_msp_rawsec_m_h25_p1000_sub0",
+      [
+        "Waveform (M) / 25h, K=1000",
+        "25.0",
+        "1,000",
+        "44.4",
+        "$0.118 \\pm 0.006$",
+        "0.171",
+        "0.109",
+        "0.075"
+      ]
+    ],
+    [
+      "v2_msp_rawsec_m_h25_p3000_sub0",
+      [
+        "Waveform (M) / 25h, K=3000",
+        "25.0",
+        "3,000",
+        "44.4",
+        "$0.113 \\pm 0.012$",
+        "0.175",
+        "0.101",
+        "0.063"
+      ]
+    ],
+    [
+      "v2_mss_state_s_tuh500_r0",
+      [
+        "Band power (s) / US TUH (500h)",
+        "500.0",
+        "2,000",
+        "2.22",
+        "$0.256 \\pm 0.003$",
+        "0.466",
+        "0.193",
+        "0.107"
+      ]
+    ],
+    [
+      "v2_mss_state_s_clin500_r0",
+      [
+        "Band power (s) / India Clin. (500h)",
+        "500.0",
+        "2,000",
+        "2.22",
+        "$0.246 \\pm 0.018$",
+        "0.515",
+        "0.148",
+        "0.075"
+      ]
+    ],
+    [
+      "v2_mss_state_s_multi500_r0",
+      [
+        "Band power (s) / Multi-site (500h)",
+        "500.0",
+        "2,000",
+        "2.22",
+        "$0.234 \\pm 0.006$",
+        "0.478",
+        "0.140",
+        "0.085"
+      ]
+    ],
+    [
+      "v2_mss_rawsec_s_tuh500_r0",
+      [
+        "Waveform (s) / US TUH (500h)",
+        "500.0",
+        "2,000",
+        "2.22",
+        "$0.140 \\pm 0.012$",
+        "0.160",
+        "0.141",
+        "0.119"
+      ]
+    ],
+    [
+      "v2_mss_rawsec_s_clin500_r0",
+      [
+        "Waveform (s) / India Clin. (500h)",
+        "500.0",
+        "2,000",
+        "2.22",
+        "$0.107 \\pm 0.005$",
+        "0.149",
+        "0.104",
+        "0.067"
+      ]
+    ],
+    [
+      "v2_mss_rawsec_s_multi500_r0",
+      [
+        "Waveform (s) / Multi-site (500h)",
+        "500.0",
+        "2,000",
+        "2.22",
+        "$0.101 \\pm 0.007$",
+        "0.115",
+        "0.112",
+        "0.076"
+      ]
+    ]
+  ],
+  "distill": [
+    [
+      "t1",
+      "40k",
+      "2.48",
+      "$0.165 \\pm 0.006$",
+      "$0.232 \\pm 0.005$",
+      "+0.067 (0.0002)",
+      "[-0.034, +0.008]",
+      "0.2500",
+      "0.2597",
+      "$0.182 \\pm 0.003$"
+    ],
+    [
+      "t2",
+      "122k",
+      "3.16",
+      "$0.205 \\pm 0.009$",
+      "$0.249 \\pm 0.010$",
+      "+0.044 (0.0074)",
+      "[-0.023, +0.032]",
+      "0.0640",
+      "0.7283",
+      "$0.216 \\pm 0.006$"
+    ],
+    [
+      "t3",
+      "279k",
+      "3.81",
+      "$0.231 \\pm 0.005$",
+      "$0.256 \\pm 0.002$",
+      "+0.025 (0.0075)",
+      "[-0.010, +0.034]",
+      "0.0187",
+      "0.3227",
+      "$\\underline{0.225} \\pm 0.008$"
+    ],
+    [
+      "xs",
+      "615k",
+      "4.32",
+      "$\\underline{0.242} \\pm 0.007$",
+      "$\\underline{0.264} \\pm 0.006$",
+      "+0.022 (0.1088)",
+      "[-0.007, +0.046]",
+      "0.0165",
+      "0.1871",
+      "$0.223 \\pm 0.005$"
+    ],
+    [
+      "S",
+      "2.51M",
+      "7.35",
+      "$\\mathbf{0.244} \\pm 0.009$",
+      "$\\mathbf{0.269} \\pm 0.005$",
+      "+0.024 (0.0534)",
+      "[+0.005, +0.044]",
+      "0.0039",
+      "0.0534",
+      "$\\mathbf{0.244} \\pm 0.004$"
+    ]
+  ],
+  "finetune": [
+    [
+      "Chiku-Multi L (Dual, Muon, r2)",
+      "93.15",
+      "\\underline{91.98}",
+      "\\underline{83.52}",
+      "\\underline{92.39}",
+      "67.61",
+      "\\textbf{52.05}",
+      "\\underline{55.58}"
+    ],
+    [
+      "Chiku-Multi M (Dual, Muon, r1)",
+      "\\underline{93.65}",
+      "\\textbf{92.40}",
+      "79.41",
+      "\\textbf{92.57}",
+      "68.57",
+      "\\underline{52.00}",
+      "53.12"
+    ],
+    [
+      "Flat-Wave M (Rand-MSE, Muon, r0)",
+      "93.14",
+      "90.25",
+      "73.42",
+      "90.76",
+      "65.74",
+      "44.59",
+      "\\textbf{59.93}"
+    ],
+    [
+      "Chiku-Multi S (Dual, Muon, r0)",
+      "93.43",
+      "91.70",
+      "78.32",
+      "91.90",
+      "\\textbf{69.72}",
+      "48.99",
+      "45.94"
+    ],
+    [
+      "Chiku-Multi M (Dual, AdamW, r0)",
+      "\\textbf{93.97}",
+      "91.35",
+      "77.02",
+      "91.42",
+      "\\underline{69.02}",
+      "46.61",
+      "42.91"
+    ],
+    [
+      "Chiku-TUH M (Spectral, Muon, r0)",
+      "93.55",
+      "90.01",
+      "\\textbf{83.74}",
+      "91.40",
+      "68.28",
+      "47.74",
+      "38.51"
+    ],
+    [
+      "Chiku-Distill t3 (279k, r0)",
+      "93.26",
+      "91.83",
+      "78.16",
+      "89.74",
+      "67.35",
+      "35.10",
+      "47.35"
+    ],
+    [
+      "Block-Wave M (MSE, AdamW, r0)",
+      "90.95",
+      "86.93",
+      "56.18",
+      "86.07",
+      "58.07",
+      "32.73",
+      "49.66"
+    ]
+  ]
+}

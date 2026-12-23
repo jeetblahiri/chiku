@@ -1,0 +1,6 @@
+-r requirements.txt
+pyEDFlib>=0.1.38
+braindecode==2.1.0
+huggingface_hub
+# For the NeuralBench extension use a dedicated environment with neuralbench==0.5.0 and moabb==1.7.2.
+# External model adapters can require additional upstream dependencies.

@@ -1,0 +1,104 @@
+{
+  "hardware": {
+    "device": "cpu",
+    "platform": "macOS-27.0-arm64-arm-64bit",
+    "processor": "arm",
+    "gpu_name": "N/A",
+    "torch_version": "2.15.0"
+  },
+  "analytic_b1_ms": 1.113,
+  "analytic_b32_ms_per_win": 0.654,
+  "models": {
+    "t1": {
+      "enc_params": 40064,
+      "total_params": 62636,
+      "fp16_mb": 0.076,
+      "peak_mem_mb": 0.15,
+      "b1_front_ms": 1.708,
+      "b1_enc_ms": 0.734,
+      "b1_e2e_ms": 2.475,
+      "b1_e2e_p95_ms": 2.519,
+      "b1_e2e_plus_analytic_ms": 3.588,
+      "b32_e2e_ms_per_win": 0.849,
+      "b32_throughput_win_s": 1178.2
+    },
+    "t2": {
+      "enc_params": 122448,
+      "total_params": 155964,
+      "fp16_mb": 0.234,
+      "peak_mem_mb": 0.47,
+      "b1_front_ms": 1.684,
+      "b1_enc_ms": 1.366,
+      "b1_e2e_ms": 3.163,
+      "b1_e2e_p95_ms": 3.247,
+      "b1_e2e_plus_analytic_ms": 4.276,
+      "b32_e2e_ms_per_win": 1.294,
+      "b32_throughput_win_s": 773.1
+    },
+    "t3": {
+      "enc_params": 279168,
+      "total_params": 323628,
+      "fp16_mb": 0.532,
+      "peak_mem_mb": 1.06,
+      "b1_front_ms": 1.696,
+      "b1_enc_ms": 1.99,
+      "b1_e2e_ms": 3.812,
+      "b1_e2e_p95_ms": 4.017,
+      "b1_e2e_plus_analytic_ms": 4.925,
+      "b32_e2e_ms_per_win": 1.907,
+      "b32_throughput_win_s": 524.3
+    },
+    "xs": {
+      "enc_params": 615360,
+      "total_params": 681708,
+      "fp16_mb": 1.174,
+      "peak_mem_mb": 2.35,
+      "b1_front_ms": 1.689,
+      "b1_enc_ms": 2.493,
+      "b1_e2e_ms": 4.321,
+      "b1_e2e_p95_ms": 4.536,
+      "b1_e2e_plus_analytic_ms": 5.434,
+      "b32_e2e_ms_per_win": 2.68,
+      "b32_throughput_win_s": 373.2
+    },
+    "s": {
+      "enc_params": 2506240,
+      "total_params": 2616364,
+      "fp16_mb": 4.78,
+      "peak_mem_mb": 9.56,
+      "b1_front_ms": 1.694,
+      "b1_enc_ms": 5.447,
+      "b1_e2e_ms": 7.353,
+      "b1_e2e_p95_ms": 7.58,
+      "b1_e2e_plus_analytic_ms": 8.466,
+      "b32_e2e_ms_per_win": 6.241,
+      "b32_throughput_win_s": 160.2
+    },
+    "m": {
+      "enc_params": 8476160,
+      "total_params": 8651948,
+      "fp16_mb": 16.167,
+      "peak_mem_mb": 32.33,
+      "b1_front_ms": 1.707,
+      "b1_enc_ms": 14.591,
+      "b1_e2e_ms": 16.45,
+      "b1_e2e_p95_ms": 17.027,
+      "b1_e2e_plus_analytic_ms": 17.562,
+      "b32_e2e_ms_per_win": 15.365,
+      "b32_throughput_win_s": 65.1
+    },
+    "l": {
+      "enc_params": 23738880,
+      "total_params": 24002220,
+      "fp16_mb": 45.278,
+      "peak_mem_mb": 90.56,
+      "b1_front_ms": 1.697,
+      "b1_enc_ms": 33.99,
+      "b1_e2e_ms": 35.974,
+      "b1_e2e_p95_ms": 36.323,
+      "b1_e2e_plus_analytic_ms": 37.087,
+      "b32_e2e_ms_per_win": 42.486,
+      "b32_throughput_win_s": 23.5
+    }
+  }
+}

@@ -1,0 +1,1072 @@
+{
+  "n_boot": 10000,
+  "p_method": "add-one two-sided 2*(min(k<=0,k>=0)+1)/(B_valid+1); floor=0.0002",
+  "comparisons": {
+    "chiku_ms_l_vs_pratibha2_peakA": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.171,
+        "score_b": 91.989,
+        "diff": 0.182,
+        "ci95": [
+          -1.319,
+          1.657
+        ],
+        "boot_se": 0.757,
+        "p_add1_two_sided": 0.81812
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 88.613,
+        "score_b": 89.855,
+        "diff": -1.241,
+        "ci95": [
+          -3.34,
+          0.785
+        ],
+        "boot_se": 1.054,
+        "p_add1_two_sided": 0.23338
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 87.627,
+        "score_b": 88.554,
+        "diff": -0.927,
+        "ci95": [
+          -4.069,
+          1.953
+        ],
+        "boot_se": 1.528,
+        "p_add1_two_sided": 0.57614
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.336,
+        "score_b": 69.199,
+        "diff": -0.862,
+        "ci95": [
+          -1.849,
+          0.08
+        ],
+        "boot_se": 0.491,
+        "p_add1_two_sided": 0.07459
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 39.894,
+        "score_b": 40.737,
+        "diff": -0.843,
+        "ci95": [
+          -4.346,
+          2.947
+        ],
+        "boot_se": 1.847,
+        "p_add1_two_sided": 0.62834
+      }
+    },
+    "chiku_ms_l_vs_pratibha2_global_peakA": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.108,
+        "score_b": 91.989,
+        "diff": 0.118,
+        "ci95": [
+          -1.005,
+          1.193
+        ],
+        "boot_se": 0.569,
+        "p_add1_two_sided": 0.83192
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 90.063,
+        "score_b": 89.855,
+        "diff": 0.208,
+        "ci95": [
+          -1.664,
+          1.93
+        ],
+        "boot_se": 0.918,
+        "p_add1_two_sided": 0.81732
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 88.981,
+        "score_b": 88.554,
+        "diff": 0.427,
+        "ci95": [
+          -2.255,
+          3.196
+        ],
+        "boot_se": 1.388,
+        "p_add1_two_sided": 0.72013
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 67.782,
+        "score_b": 69.199,
+        "diff": -1.416,
+        "ci95": [
+          -2.404,
+          -0.414
+        ],
+        "boot_se": 0.506,
+        "p_add1_two_sided": 0.0028
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 36.992,
+        "score_b": 40.737,
+        "diff": -3.745,
+        "ci95": [
+          -6.833,
+          -0.908
+        ],
+        "boot_se": 1.516,
+        "p_add1_two_sided": 0.0094
+      }
+    },
+    "chiku_ms_l_vs_pratibha2_neural_peak": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.444,
+        "score_b": 92.407,
+        "diff": 0.037,
+        "ci95": [
+          -1.806,
+          1.906
+        ],
+        "boot_se": 0.948,
+        "p_add1_two_sided": 0.9731
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 88.396,
+        "score_b": 87.73,
+        "diff": 0.667,
+        "ci95": [
+          -2.228,
+          3.473
+        ],
+        "boot_se": 1.445,
+        "p_add1_two_sided": 0.65693
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 87.514,
+        "score_b": 86.947,
+        "diff": 0.567,
+        "ci95": [
+          -4.027,
+          5.026
+        ],
+        "boot_se": 2.299,
+        "p_add1_two_sided": 0.78592
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.034,
+        "score_b": 68.225,
+        "diff": -0.19,
+        "ci95": [
+          -1.386,
+          0.931
+        ],
+        "boot_se": 0.591,
+        "p_add1_two_sided": 0.75892
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 39.132,
+        "score_b": 41.354,
+        "diff": -2.222,
+        "ci95": [
+          -7.95,
+          2.915
+        ],
+        "boot_se": 2.769,
+        "p_add1_two_sided": 0.42416
+      }
+    },
+    "chiku_ms_l_vs_pratibha2_global": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.123,
+        "score_b": 92.487,
+        "diff": -0.363,
+        "ci95": [
+          -1.986,
+          1.25
+        ],
+        "boot_se": 0.824,
+        "p_add1_two_sided": 0.65673
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 90.421,
+        "score_b": 87.866,
+        "diff": 2.555,
+        "ci95": [
+          0.148,
+          4.952
+        ],
+        "boot_se": 1.216,
+        "p_add1_two_sided": 0.0404
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 89.306,
+        "score_b": 87.032,
+        "diff": 2.274,
+        "ci95": [
+          -2.134,
+          6.514
+        ],
+        "boot_se": 2.172,
+        "p_add1_two_sided": 0.29877
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.728,
+        "score_b": 68.669,
+        "diff": 0.059,
+        "ci95": [
+          -1.839,
+          2.192
+        ],
+        "boot_se": 1.038,
+        "p_add1_two_sided": 0.9985
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 34.08,
+        "score_b": 42.46,
+        "diff": -8.379,
+        "ci95": [
+          -12.317,
+          -4.779
+        ],
+        "boot_se": 1.93,
+        "p_add1_two_sided": 0.0002
+      }
+    },
+    "chiku_ms_l_vs_axon_peakA": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.171,
+        "score_b": 91.392,
+        "diff": 0.78,
+        "ci95": [
+          -0.616,
+          2.271
+        ],
+        "boot_se": 0.743,
+        "p_add1_two_sided": 0.28617
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 88.613,
+        "score_b": 87.122,
+        "diff": 1.491,
+        "ci95": [
+          -1.025,
+          3.979
+        ],
+        "boot_se": 1.268,
+        "p_add1_two_sided": 0.24138
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 87.627,
+        "score_b": 87.973,
+        "diff": -0.346,
+        "ci95": [
+          -3.886,
+          2.75
+        ],
+        "boot_se": 1.703,
+        "p_add1_two_sided": 0.87351
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.336,
+        "score_b": 66.236,
+        "diff": 2.101,
+        "ci95": [
+          0.12,
+          4.412
+        ],
+        "boot_se": 1.105,
+        "p_add1_two_sided": 0.0316
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 39.894,
+        "score_b": 43.45,
+        "diff": -3.556,
+        "ci95": [
+          -7.127,
+          0.161
+        ],
+        "boot_se": 1.855,
+        "p_add1_two_sided": 0.05959
+      }
+    },
+    "chiku_ms_l_vs_reve_peakA": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.171,
+        "score_b": 90.746,
+        "diff": 1.425,
+        "ci95": [
+          -0.204,
+          3.2
+        ],
+        "boot_se": 0.884,
+        "p_add1_two_sided": 0.09379
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 88.613,
+        "score_b": 88.565,
+        "diff": 0.048,
+        "ci95": [
+          -2.149,
+          2.178
+        ],
+        "boot_se": 1.1,
+        "p_add1_two_sided": 0.94911
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 87.627,
+        "score_b": 88.882,
+        "diff": -1.255,
+        "ci95": [
+          -4.488,
+          1.657
+        ],
+        "boot_se": 1.56,
+        "p_add1_two_sided": 0.43896
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.336,
+        "score_b": 65.567,
+        "diff": 2.769,
+        "ci95": [
+          1.39,
+          4.151
+        ],
+        "boot_se": 0.702,
+        "p_add1_two_sided": 0.0002
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 39.894,
+        "score_b": 39.853,
+        "diff": 0.041,
+        "ci95": [
+          -2.654,
+          2.976
+        ],
+        "boot_se": 1.459,
+        "p_add1_two_sided": 0.9959
+      }
+    },
+    "chiku_ms_l_vs_cbramod_peakA": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.171,
+        "score_b": 90.503,
+        "diff": 1.668,
+        "ci95": [
+          -0.08,
+          3.626
+        ],
+        "boot_se": 0.937,
+        "p_add1_two_sided": 0.06259
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 88.613,
+        "score_b": 87.67,
+        "diff": 0.943,
+        "ci95": [
+          -1.47,
+          3.229
+        ],
+        "boot_se": 1.192,
+        "p_add1_two_sided": 0.43836
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 87.627,
+        "score_b": 86.129,
+        "diff": 1.498,
+        "ci95": [
+          -2.402,
+          5.118
+        ],
+        "boot_se": 1.903,
+        "p_add1_two_sided": 0.44096
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.336,
+        "score_b": 64.289,
+        "diff": 4.047,
+        "ci95": [
+          1.579,
+          6.685
+        ],
+        "boot_se": 1.319,
+        "p_add1_two_sided": 0.0004
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 39.894,
+        "score_b": 36.625,
+        "diff": 3.269,
+        "ci95": [
+          0.275,
+          6.21
+        ],
+        "boot_se": 1.521,
+        "p_add1_two_sided": 0.0328
+      }
+    },
+    "chiku_ms_l_vs_luna_peakA": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.171,
+        "score_b": 90.434,
+        "diff": 1.737,
+        "ci95": [
+          -0.061,
+          3.765
+        ],
+        "boot_se": 0.98,
+        "p_add1_two_sided": 0.05879
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 88.613,
+        "score_b": 86.043,
+        "diff": 2.571,
+        "ci95": [
+          0.153,
+          4.862
+        ],
+        "boot_se": 1.201,
+        "p_add1_two_sided": 0.0356
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 87.627,
+        "score_b": 86.681,
+        "diff": 0.946,
+        "ci95": [
+          -2.547,
+          4.139
+        ],
+        "boot_se": 1.722,
+        "p_add1_two_sided": 0.56354
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.336,
+        "score_b": 66.089,
+        "diff": 2.247,
+        "ci95": [
+          0.987,
+          3.479
+        ],
+        "boot_se": 0.643,
+        "p_add1_two_sided": 0.0008
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 39.894,
+        "score_b": 40.278,
+        "diff": -0.384,
+        "ci95": [
+          -3.265,
+          2.677
+        ],
+        "boot_se": 1.526,
+        "p_add1_two_sided": 0.80332
+      }
+    },
+    "chiku_ms_l_vs_analytic": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.171,
+        "score_b": 90.577,
+        "diff": 1.594,
+        "ci95": [
+          -0.178,
+          3.5
+        ],
+        "boot_se": 0.955,
+        "p_add1_two_sided": 0.08259
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 88.613,
+        "score_b": 84.21,
+        "diff": 4.403,
+        "ci95": [
+          1.747,
+          6.999
+        ],
+        "boot_se": 1.337,
+        "p_add1_two_sided": 0.0008
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 87.627,
+        "score_b": 85.092,
+        "diff": 2.535,
+        "ci95": [
+          -1.24,
+          6.099
+        ],
+        "boot_se": 1.885,
+        "p_add1_two_sided": 0.18398
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.336,
+        "score_b": 64.656,
+        "diff": 3.68,
+        "ci95": [
+          1.646,
+          5.744
+        ],
+        "boot_se": 1.049,
+        "p_add1_two_sided": 0.0006
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 39.894,
+        "score_b": 37.846,
+        "diff": 2.048,
+        "ci95": [
+          -0.93,
+          5.156
+        ],
+        "boot_se": 1.551,
+        "p_add1_two_sided": 0.17858
+      }
+    },
+    "chiku_ms_l_vs_riemann": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.171,
+        "score_b": 91.82,
+        "diff": 0.351,
+        "ci95": [
+          -1.458,
+          2.288
+        ],
+        "boot_se": 0.957,
+        "p_add1_two_sided": 0.71273
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 88.613,
+        "score_b": 78.162,
+        "diff": 10.452,
+        "ci95": [
+          6.554,
+          14.449
+        ],
+        "boot_se": 2.004,
+        "p_add1_two_sided": 0.0002
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 87.627,
+        "score_b": 77.503,
+        "diff": 10.124,
+        "ci95": [
+          5.081,
+          15.696
+        ],
+        "boot_se": 2.703,
+        "p_add1_two_sided": 0.0002
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.336,
+        "score_b": 63.961,
+        "diff": 4.375,
+        "ci95": [
+          2.62,
+          6.349
+        ],
+        "boot_se": 0.952,
+        "p_add1_two_sided": 0.0002
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 39.894,
+        "score_b": 44.228,
+        "diff": -4.334,
+        "ci95": [
+          -8.085,
+          -0.653
+        ],
+        "boot_se": 1.91,
+        "p_add1_two_sided": 0.0214
+      }
+    },
+    "chiku_ms_l_vs_eegnet_ens": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.171,
+        "score_b": 90.778,
+        "diff": 1.393,
+        "ci95": [
+          -1.206,
+          4.117
+        ],
+        "boot_se": 1.358,
+        "p_add1_two_sided": 0.30617
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 88.613,
+        "score_b": 75.526,
+        "diff": 13.087,
+        "ci95": [
+          8.099,
+          18.352
+        ],
+        "boot_se": 2.578,
+        "p_add1_two_sided": 0.0002
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 87.627,
+        "score_b": 77.545,
+        "diff": 10.082,
+        "ci95": [
+          4.198,
+          16.172
+        ],
+        "boot_se": 3.07,
+        "p_add1_two_sided": 0.0002
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.336,
+        "score_b": 64.573,
+        "diff": 3.763,
+        "ci95": [
+          2.009,
+          5.385
+        ],
+        "boot_se": 0.869,
+        "p_add1_two_sided": 0.0002
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 39.894,
+        "score_b": 59.112,
+        "diff": -19.218,
+        "ci95": [
+          -25.878,
+          -12.462
+        ],
+        "boot_se": 3.416,
+        "p_add1_two_sided": 0.0002
+      }
+    },
+    "chiku_tuh_dual_m_vs_pratibha2_peakA": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.418,
+        "score_b": 91.989,
+        "diff": 0.429,
+        "ci95": [
+          -0.954,
+          1.779
+        ],
+        "boot_se": 0.702,
+        "p_add1_two_sided": 0.54155
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 88.689,
+        "score_b": 89.855,
+        "diff": -1.166,
+        "ci95": [
+          -3.079,
+          0.665
+        ],
+        "boot_se": 0.958,
+        "p_add1_two_sided": 0.21578
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 88.478,
+        "score_b": 88.554,
+        "diff": -0.077,
+        "ci95": [
+          -2.895,
+          2.672
+        ],
+        "boot_se": 1.419,
+        "p_add1_two_sided": 0.9993
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.086,
+        "score_b": 69.199,
+        "diff": -1.113,
+        "ci95": [
+          -2.147,
+          -0.158
+        ],
+        "boot_se": 0.503,
+        "p_add1_two_sided": 0.0188
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 38.207,
+        "score_b": 40.737,
+        "diff": -2.53,
+        "ci95": [
+          -6.166,
+          1.222
+        ],
+        "boot_se": 1.904,
+        "p_add1_two_sided": 0.18478
+      }
+    },
+    "chiku_ms_m_vs_W_m_muon_s0": {
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 91.977,
+        "score_b": 91.571,
+        "diff": 0.406,
+        "ci95": [
+          -1.05,
+          1.878
+        ],
+        "boot_se": 0.744,
+        "p_add1_two_sided": 0.58654
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 89.156,
+        "score_b": 86.84,
+        "diff": 2.315,
+        "ci95": [
+          0.519,
+          4.311
+        ],
+        "boot_se": 0.962,
+        "p_add1_two_sided": 0.0084
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 87.933,
+        "score_b": 86.478,
+        "diff": 1.456,
+        "ci95": [
+          -1.094,
+          3.635
+        ],
+        "boot_se": 1.202,
+        "p_add1_two_sided": 0.23738
+      },
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.54,
+        "score_b": 65.546,
+        "diff": 2.994,
+        "ci95": [
+          1.494,
+          4.654
+        ],
+        "boot_se": 0.812,
+        "p_add1_two_sided": 0.0002
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 39.728,
+        "score_b": 41.903,
+        "diff": -2.175,
+        "ci95": [
+          -5.218,
+          0.602
+        ],
+        "boot_se": 1.487,
+        "p_add1_two_sided": 0.13519
+      }
+    }
+  }
+}

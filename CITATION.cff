@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite this software and the accompanying study."
+title: "A Longitudinal Study of EEG Foundation Models"
+type: software
+repository-code: "https://github.com/jeetblahiri/chiku"
+authors:
+  - family-names: Lahiri
+    given-names: Jeet Bandhu
+    affiliation: Indian Institute of Technology Mandi
+    email: d23146@students.iitmandi.ac.in
+  - family-names: S
+    given-names: Durga Sankari
+    affiliation: Mannas AI
+    email: durga@mannas.ai
+  - family-names: Singh
+    given-names: Sandeep
+    affiliation: Mannas AI
+    email: sandeep@mannas.ai
+  - family-names: Panwar
+    given-names: Siddharth
+    affiliation: Mannas AI
+    email: siddharth@mannas.ai

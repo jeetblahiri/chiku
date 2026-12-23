@@ -1,0 +1,856 @@
+{
+  "date": "2026-12-08",
+  "source": "https://facebookresearch.github.io/neuroai/stable/_static/landing/",
+  "version": "c96252ae8e04",
+  "sha256": {
+    "data-01.json": "32cd1525589ddb9ce52a3f345ba4cd989c179169f9a6c1ff7395a0923f4924b0",
+    "data-02.json": "4abe01ec6555b3bc840cd4d14a34fe4a8d8b0ababab10bf529f90ea44663ef94",
+    "data-03.json": "c6c7e92c9b5c56d1f88b7d9f827621875f83868cc4451bbf4ae72e38851390fc",
+    "data-04.json": "6f3909877c613d9f082a71edac707c801a48d128b196710685972f0c0e08a574"
+  },
+  "categories": {
+    "audiovisual_stimulus": "Audition & language",
+    "dementia_diagnosis": "Clinical",
+    "mental_arithmetic": "Executive function",
+    "p3": "Executive function",
+    "n170": "Vision",
+    "mismatch_negativity": "Audition & language",
+    "perception_imagination": "States",
+    "ssvep": "Vision",
+    "lrp": "Motor"
+  },
+  "dummy": {
+    "audiovisual_stimulus": 25.0,
+    "dementia_diagnosis": 33.33,
+    "mental_arithmetic": 50.0,
+    "p3": 50.0,
+    "n170": 50.0,
+    "mismatch_negativity": 50.0,
+    "perception_imagination": 50.0,
+    "ssvep": 2.5,
+    "lrp": 50.0
+  },
+  "UBM_flags": [
+    "dementia_diagnosis",
+    "n170",
+    "mismatch_negativity",
+    "perception_imagination",
+    "lrp"
+  ],
+  "UBM_parameters": 313025156,
+  "UBM_hours": 113066,
+  "UBM_full": {
+    "lpft_no-agg_attentive": {
+      "score": 0.4695,
+      "lo": 0.3986,
+      "hi": 0.5326,
+      "rank": 1,
+      "rank_lo": 1,
+      "rank_hi": 1,
+      "n_models": 25,
+      "n_field": 26,
+      "n_tasks": 35,
+      "n_tasks_total": 35,
+      "categories": {
+        "Audition & language": 0.255,
+        "Clinical": 0.487,
+        "Executive function": 0.442,
+        "Motor": 0.601,
+        "States": 0.394,
+        "Traits": 0.499,
+        "Vision": 0.608
+      },
+      "n_ranked": 25,
+      "sem": 0.00203
+    },
+    "frozen_no-agg_attentive": {
+      "score": 0.4477,
+      "lo": 0.3774,
+      "hi": 0.5134,
+      "rank": 1,
+      "rank_lo": 1,
+      "rank_hi": 1,
+      "n_models": 25,
+      "n_field": 26,
+      "n_tasks": 35,
+      "n_tasks_total": 35,
+      "categories": {
+        "Audition & language": 0.214,
+        "Clinical": 0.524,
+        "Executive function": 0.44,
+        "Motor": 0.513,
+        "States": 0.385,
+        "Traits": 0.519,
+        "Vision": 0.54
+      },
+      "n_ranked": 25,
+      "sem": 0.00269
+    }
+  },
+  "scores": {
+    "lpft_no-agg_attentive": {
+      "Universal Brain Model": {
+        "audiovisual_stimulus": [
+          0.439,
+          57.9
+        ],
+        "dementia_diagnosis": [
+          0.229,
+          48.62
+        ],
+        "mental_arithmetic": [
+          0.424,
+          71.21
+        ],
+        "p3": [
+          0.348,
+          67.4
+        ],
+        "n170": [
+          0.354,
+          67.72
+        ],
+        "mismatch_negativity": [
+          0.147,
+          57.34
+        ],
+        "perception_imagination": [
+          0.29,
+          64.5
+        ],
+        "ssvep": [
+          0.949,
+          95.06
+        ],
+        "lrp": [
+          0.565,
+          78.23
+        ]
+      },
+      "NeuroRVQ": {
+        "audiovisual_stimulus": [
+          0.493,
+          61.98
+        ],
+        "dementia_diagnosis": [
+          0.425,
+          61.69
+        ],
+        "mental_arithmetic": [
+          0.346,
+          67.3
+        ],
+        "p3": [
+          0.314,
+          65.68
+        ],
+        "n170": [
+          0.384,
+          69.2
+        ],
+        "mismatch_negativity": [
+          0.184,
+          59.23
+        ],
+        "perception_imagination": [
+          0.241,
+          62.04
+        ],
+        "ssvep": [
+          0.958,
+          95.93
+        ],
+        "lrp": [
+          0.561,
+          78.06
+        ]
+      },
+      "BrainOmni": {
+        "audiovisual_stimulus": [
+          0.45,
+          58.73
+        ],
+        "dementia_diagnosis": [
+          0.392,
+          59.47
+        ],
+        "mental_arithmetic": [
+          0.251,
+          62.54
+        ],
+        "p3": [
+          0.264,
+          63.22
+        ],
+        "n170": [
+          0.321,
+          66.02
+        ],
+        "mismatch_negativity": [
+          0.163,
+          58.14
+        ],
+        "perception_imagination": [
+          0.188,
+          59.4
+        ],
+        "ssvep": [
+          0.375,
+          39.09
+        ],
+        "lrp": [
+          0.427,
+          71.37
+        ]
+      },
+      "REVE": {
+        "audiovisual_stimulus": [
+          0.259,
+          44.44
+        ],
+        "dementia_diagnosis": [
+          0.144,
+          42.96
+        ],
+        "mental_arithmetic": [
+          0.409,
+          70.45
+        ],
+        "p3": [
+          0.316,
+          65.82
+        ],
+        "n170": [
+          0.37,
+          68.52
+        ],
+        "mismatch_negativity": [
+          0.158,
+          57.9
+        ],
+        "perception_imagination": [
+          0.326,
+          66.28
+        ],
+        "ssvep": [
+          0.966,
+          96.65
+        ],
+        "lrp": [
+          0.553,
+          77.65
+        ]
+      },
+      "LaBraM": {
+        "audiovisual_stimulus": [
+          0.269,
+          45.16
+        ],
+        "dementia_diagnosis": [
+          0.071,
+          38.1
+        ],
+        "mental_arithmetic": [
+          0.344,
+          67.17
+        ],
+        "p3": [
+          0.327,
+          66.35
+        ],
+        "n170": [
+          0.415,
+          70.77
+        ],
+        "mismatch_negativity": [
+          0.152,
+          57.58
+        ],
+        "perception_imagination": [
+          0.196,
+          59.82
+        ],
+        "ssvep": [
+          0.886,
+          88.89
+        ],
+        "lrp": [
+          0.493,
+          74.67
+        ]
+      },
+      "STEEGFormer": {
+        "audiovisual_stimulus": [
+          0.308,
+          48.1
+        ],
+        "dementia_diagnosis": [
+          0.031,
+          35.4
+        ],
+        "mental_arithmetic": [
+          0.183,
+          59.13
+        ],
+        "p3": [
+          0.287,
+          64.35
+        ],
+        "n170": [
+          0.394,
+          69.7
+        ],
+        "mismatch_negativity": [
+          0.096,
+          54.79
+        ],
+        "perception_imagination": [
+          0.31,
+          65.5
+        ],
+        "ssvep": [
+          0.751,
+          75.71
+        ],
+        "lrp": [
+          0.535,
+          76.75
+        ]
+      },
+      "EEGPT": {
+        "audiovisual_stimulus": [
+          0.232,
+          42.38
+        ],
+        "dementia_diagnosis": [
+          0.255,
+          50.32
+        ],
+        "mental_arithmetic": [
+          0.31,
+          65.49
+        ],
+        "p3": [
+          0.185,
+          59.27
+        ],
+        "n170": [
+          0.379,
+          68.93
+        ],
+        "mismatch_negativity": [
+          0.078,
+          53.88
+        ],
+        "perception_imagination": [
+          0.166,
+          58.32
+        ],
+        "ssvep": [
+          0.289,
+          30.71
+        ],
+        "lrp": [
+          0.27,
+          63.5
+        ]
+      },
+      "CBraMod": {
+        "audiovisual_stimulus": [
+          0.128,
+          34.6
+        ],
+        "dementia_diagnosis": [
+          0.109,
+          40.58
+        ],
+        "mental_arithmetic": [
+          0.311,
+          65.55
+        ],
+        "p3": [
+          0.355,
+          67.73
+        ],
+        "n170": [
+          0.376,
+          68.79
+        ],
+        "mismatch_negativity": [
+          0.145,
+          57.25
+        ],
+        "perception_imagination": [
+          0.152,
+          57.6
+        ],
+        "ssvep": [
+          0.839,
+          84.27
+        ],
+        "lrp": [
+          0.485,
+          74.26
+        ]
+      },
+      "LUNA": {
+        "audiovisual_stimulus": [
+          0.098,
+          32.34
+        ],
+        "dementia_diagnosis": [
+          0.396,
+          59.74
+        ],
+        "mental_arithmetic": [
+          0.322,
+          66.08
+        ],
+        "p3": [
+          0.3,
+          64.99
+        ],
+        "n170": [
+          0.29,
+          64.48
+        ],
+        "mismatch_negativity": [
+          0.009,
+          50.43
+        ],
+        "perception_imagination": [
+          0.142,
+          57.12
+        ],
+        "ssvep": [
+          0.871,
+          87.44
+        ],
+        "lrp": [
+          0.424,
+          71.2
+        ]
+      },
+      "EEGNet": {
+        "audiovisual_stimulus": [
+          0.027,
+          27.02
+        ],
+        "dementia_diagnosis": [
+          0.259,
+          50.58
+        ],
+        "mental_arithmetic": [
+          0.002,
+          50.1
+        ],
+        "p3": [
+          0.266,
+          63.31
+        ],
+        "n170": [
+          0.362,
+          68.08
+        ],
+        "mismatch_negativity": [
+          0.132,
+          56.6
+        ],
+        "perception_imagination": [
+          0.11,
+          55.5
+        ],
+        "ssvep": [
+          0.032,
+          5.575
+        ],
+        "lrp": [
+          0.416,
+          70.78
+        ]
+      }
+    },
+    "frozen_no-agg_attentive": {
+      "Universal Brain Model": {
+        "audiovisual_stimulus": [
+          0.613,
+          70.99
+        ],
+        "dementia_diagnosis": [
+          0.303,
+          53.55
+        ],
+        "mental_arithmetic": [
+          0.457,
+          72.85
+        ],
+        "p3": [
+          0.314,
+          65.7
+        ],
+        "n170": [
+          0.334,
+          66.68
+        ],
+        "mismatch_negativity": [
+          0.142,
+          57.08
+        ],
+        "perception_imagination": [
+          0.279,
+          63.96
+        ],
+        "ssvep": [
+          0.891,
+          89.35
+        ],
+        "lrp": [
+          0.455,
+          72.76
+        ]
+      },
+      "NeuroRVQ": {
+        "audiovisual_stimulus": [
+          0.052,
+          28.93
+        ],
+        "dementia_diagnosis": [
+          0.148,
+          43.17
+        ],
+        "mental_arithmetic": [
+          0.353,
+          67.66
+        ],
+        "p3": [
+          0.196,
+          59.8
+        ],
+        "n170": [
+          0.157,
+          57.85
+        ],
+        "mismatch_negativity": [
+          0.018,
+          50.91
+        ],
+        "perception_imagination": [
+          0.022,
+          51.08
+        ],
+        "ssvep": [
+          0.017,
+          4.127
+        ],
+        "lrp": [
+          -0.008,
+          49.58
+        ]
+      },
+      "BrainOmni": {
+        "audiovisual_stimulus": [
+          0.031,
+          27.34
+        ],
+        "dementia_diagnosis": [
+          0.413,
+          60.9
+        ],
+        "mental_arithmetic": [
+          0.348,
+          67.41
+        ],
+        "p3": [
+          0.216,
+          60.82
+        ],
+        "n170": [
+          0.23,
+          61.52
+        ],
+        "mismatch_negativity": [
+          0.16,
+          57.99
+        ],
+        "perception_imagination": [
+          0.174,
+          58.68
+        ],
+        "ssvep": [
+          0.417,
+          43.19
+        ],
+        "lrp": [
+          0.329,
+          66.45
+        ]
+      },
+      "REVE": {
+        "audiovisual_stimulus": [
+          0.25,
+          43.77
+        ],
+        "dementia_diagnosis": [
+          0.172,
+          44.81
+        ],
+        "mental_arithmetic": [
+          0.447,
+          72.35
+        ],
+        "p3": [
+          0.247,
+          62.37
+        ],
+        "n170": [
+          0.303,
+          65.17
+        ],
+        "mismatch_negativity": [
+          0.129,
+          56.45
+        ],
+        "perception_imagination": [
+          0.266,
+          63.3
+        ],
+        "ssvep": [
+          0.827,
+          83.17
+        ],
+        "lrp": [
+          0.455,
+          72.76
+        ]
+      },
+      "LaBraM": {
+        "audiovisual_stimulus": [
+          0.261,
+          44.56
+        ],
+        "dementia_diagnosis": [
+          0.095,
+          39.68
+        ],
+        "mental_arithmetic": [
+          0.374,
+          68.7
+        ],
+        "p3": [
+          0.101,
+          55.04
+        ],
+        "n170": [
+          0.16,
+          58.02
+        ],
+        "mismatch_negativity": [
+          0.046,
+          52.3
+        ],
+        "perception_imagination": [
+          0.058,
+          52.88
+        ],
+        "ssvep": [
+          0.143,
+          16.45
+        ],
+        "lrp": [
+          0.123,
+          56.15
+        ]
+      },
+      "STEEGFormer": {
+        "audiovisual_stimulus": [
+          0.456,
+          59.17
+        ],
+        "dementia_diagnosis": [
+          0.003,
+          33.55
+        ],
+        "mental_arithmetic": [
+          0.333,
+          66.63
+        ],
+        "p3": [
+          0.282,
+          64.09
+        ],
+        "n170": [
+          0.307,
+          65.34
+        ],
+        "mismatch_negativity": [
+          0.034,
+          51.7
+        ],
+        "perception_imagination": [
+          0.241,
+          62.07
+        ],
+        "ssvep": [
+          0.611,
+          62.08
+        ],
+        "lrp": [
+          0.405,
+          70.26
+        ]
+      },
+      "EEGPT": {
+        "audiovisual_stimulus": [
+          0.291,
+          46.83
+        ],
+        "dementia_diagnosis": [
+          0.179,
+          45.24
+        ],
+        "mental_arithmetic": [
+          0.398,
+          69.89
+        ],
+        "p3": [
+          0.178,
+          58.88
+        ],
+        "n170": [
+          0.33,
+          66.48
+        ],
+        "mismatch_negativity": [
+          0.069,
+          53.45
+        ],
+        "perception_imagination": [
+          0.166,
+          58.32
+        ],
+        "ssvep": [
+          0.302,
+          31.98
+        ],
+        "lrp": [
+          0.315,
+          65.75
+        ]
+      },
+      "CBraMod": {
+        "audiovisual_stimulus": [
+          -0.023,
+          23.25
+        ],
+        "dementia_diagnosis": [
+          0.0,
+          33.33
+        ],
+        "mental_arithmetic": [
+          0.066,
+          53.28
+        ],
+        "p3": [
+          0.052,
+          52.59
+        ],
+        "n170": [
+          0.032,
+          51.61
+        ],
+        "mismatch_negativity": [
+          -0.003,
+          49.86
+        ],
+        "perception_imagination": [
+          0.001,
+          50.03
+        ],
+        "ssvep": [
+          0.018,
+          4.226
+        ],
+        "lrp": [
+          0.018,
+          50.91
+        ]
+      },
+      "LUNA": {
+        "audiovisual_stimulus": [
+          0.05,
+          28.73
+        ],
+        "dementia_diagnosis": [
+          0.143,
+          42.86
+        ],
+        "mental_arithmetic": [
+          0.322,
+          66.12
+        ],
+        "p3": [
+          0.168,
+          58.4
+        ],
+        "n170": [
+          0.141,
+          57.03
+        ],
+        "mismatch_negativity": [
+          0.002,
+          50.12
+        ],
+        "perception_imagination": [
+          0.046,
+          52.31
+        ],
+        "ssvep": [
+          0.029,
+          5.317
+        ],
+        "lrp": [
+          0.187,
+          59.36
+        ]
+      },
+      "EEGNet": {
+        "audiovisual_stimulus": [
+          0.027,
+          27.02
+        ],
+        "dementia_diagnosis": [
+          0.259,
+          50.58
+        ],
+        "mental_arithmetic": [
+          0.002,
+          50.1
+        ],
+        "p3": [
+          0.266,
+          63.31
+        ],
+        "n170": [
+          0.362,
+          68.08
+        ],
+        "mismatch_negativity": [
+          0.132,
+          56.6
+        ],
+        "perception_imagination": [
+          0.11,
+          55.5
+        ],
+        "ssvep": [
+          0.032,
+          5.575
+        ],
+        "lrp": [
+          0.416,
+          70.78
+        ]
+      }
+    }
+  }
+}
