@@ -173,7 +173,11 @@ def main():
             t0 = time.time()
             try:
                 model, spec, chunk_s, n_params = _build_fm_for_task(mname, td["channels"], win_s, dev_str)
-                F_g, F_p = extract_fm_mean_and_peak(model, spec, chunk_s, td, dev_str, batch=a.batch)
+                inputs = td
+                if mname == "ubm":
+                    import ubm
+                    inputs = dict(td, X=ubm.prepare(td))
+                F_g, F_p = extract_fm_mean_and_peak(model, spec, chunk_s, inputs, dev_str, batch=a.batch)
                 del model
                 if dev.type == "cuda":
                     torch.cuda.empty_cache()

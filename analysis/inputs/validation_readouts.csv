@@ -123,3 +123,7 @@ v2_tuh_W_s_muon_w800k_r1,bcic2a,39.93,40.45,44.62
 v2_tuh_W_s_muon_w800k_r1,erpcore_lrp,61.2,76.23,82.06
 v2_tuh_W_s_muon_w800k_r1,erpcore_n2pc,51.39,57.02,63.64
 v2_tuh_W_s_muon_w800k_r1,erpcore_p3,63.64,76.38,76.72
+ubm,bcic2a,37.33,36.81,53.82
+ubm,erpcore_lrp,69.92,78.52,83.86
+ubm,erpcore_n2pc,57.82,62.16,66.33
+ubm,erpcore_p3,68.52,76.95,79.23

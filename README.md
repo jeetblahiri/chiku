@@ -1,10 +1,18 @@
 # Chiku
 
-Code and results for **What Does an EEG Foundation Model Keep? Design principles from 963 pretrained encoders**
+Code and results for **Beyond Scaling: How Architecture, Training Dynamics, and Readout Shape EEG Foundation Models**
 
 Jeet Bandhu Lahiri (IIT Mandi), Durga Sankari S, Sandeep Singh and Siddharth Panwar (Mannas AI)
 
-An EEG foundation model is useful to the extent that three kinds of information survive to the final classifier: the state of the brain, brief events, and where on the scalp something happens. We trained 963 encoders to find out which design decisions keep each kind and which lose it. This repository holds the encoders, the training and evaluation code, and the aggregate result of every run.
+Chiku is a family of compact encoders for EEG. Its design comes from a controlled study of prediction targets, architectures, scale, optimizers, training schedules and readouts, which asked how three kinds of information survive to the final classifier: the state of the brain, brief events, and where on the scalp something happens.
+
+| Model | Parameters | What to expect |
+| --- | --- | --- |
+| Chiku-L | 23.7M | With the same readout for every encoder, scored higher than AXON, PRATIBHA-2 and UBM base on abnormality, seizures in TUSZ and sleep staging, with about a quarter of their parameters |
+| Chiku-S, distilled | 2.5M | Matches Chiku-L on the average of ten tasks |
+| Chiku-t2, distilled | 122K | Keeps most of the average and encodes ten seconds of EEG in about 3 ms on an Apple Silicon processor. Weaker on slowing |
+
+The larger encoders were stronger on motor imagery and evoked responses. This repository holds the encoders, the training and evaluation code, and the aggregate result of every run.
 
 ## What we recommend
 

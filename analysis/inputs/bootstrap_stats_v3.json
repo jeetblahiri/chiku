@@ -1067,6 +1067,88 @@
         "boot_se": 1.487,
         "p_add1_two_sided": 0.13519
       }
+    },
+    "chiku_ms_l_vs_ubm_peakA": {
+      "sleepedf": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 15,
+        "n_test_windows": 3425,
+        "n_boot_valid": 10000,
+        "score_a": 68.336,
+        "score_b": 67.586,
+        "diff": 0.751,
+        "ci95": [
+          -0.206,
+          1.698
+        ],
+        "boot_se": 0.486,
+        "p_add1_two_sided": 0.12899
+      },
+      "physiomi": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 21,
+        "n_test_windows": 1893,
+        "n_boot_valid": 10000,
+        "score_a": 39.894,
+        "score_b": 40.783,
+        "diff": -0.89,
+        "ci95": [
+          -4.251,
+          2.741
+        ],
+        "boot_se": 1.757,
+        "p_add1_two_sided": 0.60794
+      },
+      "tusz_eval": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 43,
+        "n_test_windows": 1636,
+        "n_boot_valid": 10000,
+        "score_a": 87.627,
+        "score_b": 87.441,
+        "diff": 0.186,
+        "ci95": [
+          -2.864,
+          2.887
+        ],
+        "boot_se": 1.47,
+        "p_add1_two_sided": 0.87051
+      },
+      "tusz": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 95,
+        "n_test_windows": 3580,
+        "n_boot_valid": 10000,
+        "score_a": 88.613,
+        "score_b": 87.604,
+        "diff": 1.009,
+        "ci95": [
+          -0.992,
+          3.126
+        ],
+        "boot_se": 1.045,
+        "p_add1_two_sided": 0.31837
+      },
+      "tuab": {
+        "n_seeds_a": 3,
+        "n_seeds_b": 1,
+        "n_test_patients": 253,
+        "n_test_windows": 1656,
+        "n_boot_valid": 10000,
+        "score_a": 92.171,
+        "score_b": 91.344,
+        "diff": 0.827,
+        "ci95": [
+          -0.921,
+          2.6
+        ],
+        "boot_se": 0.892,
+        "p_add1_two_sided": 0.34077
+      }
     }
   }
 }

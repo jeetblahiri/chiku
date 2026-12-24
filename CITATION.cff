@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this software and the accompanying study."
-title: "What Does an EEG Foundation Model Keep? Design principles from 963 pretrained encoders"
+title: "Beyond Scaling: How Architecture, Training Dynamics, and Readout Shape EEG Foundation Models"
 type: software
 repository-code: "https://github.com/jeetblahiri/chiku"
 authors:

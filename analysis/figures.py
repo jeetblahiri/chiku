@@ -8,7 +8,7 @@ from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from scipy.stats import spearmanr
 sys.path.insert(0, str(Path(__file__).parent)); import atlas as A
 R = Path(__file__).resolve().parents[1]; I = R / "analysis/inputs"; (R / "figures").mkdir(exist_ok=True)
-BLUE, ORANGE, AQUA, INK, MID, PALE, GRID = "#257de0", "#f47230", "#00b894", "#1b2733", "#5c6873", "#a9b2ba", "#e3e7ea"
+BLUE, ORANGE, AQUA, VIOLET, INK, MID, PALE, GRID = "#257de0", "#f47230", "#00b894", "#7a4bc8", "#1b2733", "#5c6873", "#a9b2ba", "#e3e7ea"
 mpl.rcParams.update({"font.family": ["Arial", "Helvetica", "DejaVu Sans"], "font.size": 7.6, "pdf.fonttype": 42, "text.color": INK, "axes.labelcolor": INK, "axes.edgecolor": "#8b959e",
     "xtick.color": MID, "ytick.color": MID, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": .6, "xtick.major.width": .6, "ytick.major.width": .6,
     "xtick.major.size": 2.2, "ytick.major.size": 2.2, "axes.axisbelow": True, "legend.frameon": False, "legend.fontsize": 7.2, "axes.labelsize": 7.8, "mathtext.fontset": "dejavusans"})
@@ -106,14 +106,15 @@ def sites():
     b.axvline(0, color=INK, lw=.8); b.set(yticks=range(6), yticklabels=[NAME[t] for t in SIX], ylim=(5.6, -.6), xlabel="Gain from keeping sites (points)"); b.tick_params(axis="y", length=0); head(b, "B", "Who benefits"); save(f, "sites")
 
 def readout():
-    X = [l for l in open(R / "tables/time_validation.tex") if "&" in l and l.split("&")[0].strip() in ("Chiku-L", "AXON", "PRATIBHA-2", "CBraMod", "Raw voltage", "Flat-Wave M")]; import re
+    X = [l for l in open(R / "tables/time_validation.tex") if "&" in l and l.split("&")[0].strip() in ("Chiku-L", "AXON", "PRATIBHA-2", "UBM base", "CBraMod", "Raw voltage", "Flat-Wave M")]; import re
     V = {l.split("&")[0].strip(): [float(m) if (m := re.search(r"[\d.]+", c.replace("--", "")).group() if re.search(r"\d", c) else None) else np.nan for c in l.split(r"\\")[0].split("&")[1:]] for l in X}
-    f, ax = plt.subplots(1, 3, figsize=(W, 2.5), sharey=True, gridspec_kw=dict(left=.07, right=.875, top=.87, bottom=.17, wspace=.1)); st = {"Chiku-L": (BLUE, "-", 2.2), "AXON": (ORANGE, "-", 2.2), "PRATIBHA-2": (PALE, "-", 1.2), "CBraMod": (PALE, "-", 1.2)}
+    f, ax = plt.subplots(1, 3, figsize=(W, 2.5), sharey=True, gridspec_kw=dict(left=.07, right=.86, top=.87, bottom=.17, wspace=.1)); st = {"Chiku-L": (BLUE, "-", 2.2), "AXON": (ORANGE, "-", 2.2), "PRATIBHA-2": (PALE, "-", 1.2), "CBraMod": (PALE, "-", 1.2), "UBM base": (VIOLET, "-", 2.2)}
     for j, (a, t) in enumerate(zip(ax, ("P300", "LRP", "N2pc"))):
         for n, (c, s, w) in st.items(): a.plot(range(3), V[n][3 * j:3 * j + 3], s, marker="o", color=c, lw=w, ms=4 if w > 2 else 3, zorder=3 if w > 2 else 2)
         a.axhline(V["Raw voltage"][3 * j + 2], color=INK, lw=.9, ls=(0, (3, 2))); a.set(xlim=(-.2, 2.2), xticks=range(3), ylim=(48, 91)); a.set_xticklabels(["sites", "+ time", "+ detail"]); grid(a); head(a, "ABC"[j], t)
-    ax[0].set_ylabel("Validation AUROC"); e = {"AXON": V["AXON"][8], "PRATIBHA-2": V["PRATIBHA-2"][8], "Chiku-L": V["Chiku-L"][8], "CBraMod": V["CBraMod"][8]}
-    for (n, y) in (("no encoder", 72.0), ("AXON", 69.0), ("PRATIBHA-2", 66.0), ("Chiku-L", 63.0), ("CBraMod", 58.2)): ax[2].text(2.27, y, n, fontsize=7.1, va="center", clip_on=False)
+    ax[0].set_ylabel("Validation AUROC")
+    for n, y in (("no encoder", 74.6), ("AXON", 71.7), ("UBM base", 68.8), ("PRATIBHA-2", 65.9), ("Chiku-L", 63.0), ("CBraMod", 58.2)):
+        ax[2].plot([2.28, 2.42], [y, y], color=st[n][0] if n in st else INK, lw=min(st[n][2], 2) if n in st else .9, ls="-" if n in st else (0, (2.2, 1.4)), clip_on=False); ax[2].text(2.48, y, n, fontsize=7.1, va="center", clip_on=False)
     save(f, "readout")
 
 def screening():
@@ -148,26 +149,38 @@ def dev():
     Z = {(r["model"], r["update"], r["features"], r["task"]): (float(r["score"]), [float(x) for x in r["folds"].split()]) for r in rd("stage3_transfer")}; return Z
 ORD = ["tuab", "tusz", "siena", "tusl", "sleepedf", "bcic2a", "physiomi", "erpcore_p3", "erpcore_lrp", "erpcore_n2pc"]
 def fair():
-    Z = dev(); f, ax = plt.subplots(2, 5, figsize=(W, 3.35), gridspec_kw=dict(left=.055, right=.99, top=.9, bottom=.13, wspace=.42, hspace=.5)); MO = [("Chiku-L", BLUE), ("AXON", ORANGE), ("PRATIBHA-2", AQUA)]
+    Z = dev(); f, ax = plt.subplots(2, 5, figsize=(W, 3.35), gridspec_kw=dict(left=.055, right=.99, top=.9, bottom=.13, wspace=.42, hspace=.5)); MO = [("Chiku-L", BLUE), ("AXON", ORANGE), ("PRATIBHA-2", AQUA), ("UBM base", VIOLET)]
     for a, t in zip(ax.flat, ORD):
         b = Z["signal features", "", "S+E+L", t][0]; a.axhline(b, color=INK, lw=.9, ls=(0, (3, 2)))
         for m, c in MO: y = [max(Z[m, "", k, t][0] for k in ("both views",)), Z[m, "", "signal + both views", t][0]]; a.plot([0, 1], y, "-o", color=c, lw=1.7, ms=4, mec="white", mew=.5)
         v = [b] + [Z[m, "", k, t][0] for m, _ in MO for k in ("both views", "signal + both views")]; r = max(v) - min(v); a.set(xlim=(-.3, 1.3), xticks=[0, 1], ylim=(min(v) - .15 * r - .1, max(v) + .15 * r + .1)); a.set_xticklabels(["alone", "+ signal"]); a.set_title(NAME[t], fontsize=8, fontweight="bold", loc="left", pad=4); grid(a); a.tick_params(labelsize=6.7)
-    h = [plt.Line2D([], [], color=c, marker="o", ms=4, lw=1.7, label=m) for m, c in MO] + [plt.Line2D([], [], color=INK, lw=.9, ls=(0, (3, 2)), label="signal features, no encoder")]; f.legend(handles=h, loc="lower center", ncol=4, fontsize=7.3, handlelength=1.8, columnspacing=1.8); save(f, "fair")
+    h = [plt.Line2D([], [], color=c, marker="o", ms=4, lw=1.7, label=m) for m, c in MO] + [plt.Line2D([], [], color=INK, lw=.9, ls=(0, (3, 2)), label="signal features, no encoder")]; f.legend(handles=h, loc="lower center", ncol=5, fontsize=7.3, handlelength=1.8, columnspacing=1.6); save(f, "fair")
+
+def lead():
+    """Encoders alone on the original recording with the same full readout: group means against size, and Chiku-L minus each rival."""
+    Z = dev(); g = lambda m, t: Z[m, "", "original", t][0]; ex = json.load(open(I / "external_counts.json")); MO = [("Chiku-L", BLUE, 23.73888), ("PRATIBHA-2", MID, ex["ext_pratibha2"] / 1e6), ("UBM base", MID, ex["ext_ubm"] / 1e6), ("AXON", MID, ex["ext_axon"] / 1e6)]
+    f = plt.figure(figsize=(W, 3.75)); gs = f.add_gridspec(2, 2, left=.155, right=.99, top=.93, bottom=.03, hspace=.62, wspace=.3, height_ratios=[1.25, 1]); G = (("A", "Clinical and sleep tasks", ORD[:5], (79.3, 86.3)), ("B", "Movement and evoked responses", ORD[5:], (63.6, 70.6)))
+    for i, (l, n, T, y) in enumerate(G):
+        a = f.add_subplot(gs[0, i]); grid(a)
+        for m, c, p in MO:
+            v = np.mean([g(m, t) for t in T]); a.scatter(p, v, s=46 if m == "Chiku-L" else 34, color=c, marker="o" if m == "Chiku-L" else "s", ec="white", lw=.6, zorder=3); dx, dy, ha = {("Chiku-L", 0): (0, .55, "center"), ("Chiku-L", 1): (0, -.6, "center"), ("PRATIBHA-2", 1): (0, -.6, "center"), ("UBM base", 1): (4, .55, "right"), ("AXON", 1): (0, .55, "center")}.get((m, i), (0, .55, "center")); a.text(p + dx, v + dy, f"{m}  {v:.1f}", fontsize=7.1, ha=ha, va="center", fontweight="bold" if m == "Chiku-L" else "normal")
+        a.set(xlim=(0, 138), ylim=y, xlabel="Encoder parameters (millions)", ylabel="Mean score of five tasks"); head(a, l, n)
+    a = f.add_subplot(gs[1, :]); M = np.array([[g("Chiku-L", t) - g(m, t) for t in ORD] for m, _, _ in MO[1:]]); M = np.c_[M, M.mean(1)]; heat(a, M, [f"minus {m}" for m, _, _ in MO[1:]], [NAME[t].replace("BCI-IV-2a", "BCI-2a") for t in ORD] + ["Mean"], 6); a.axvline(4.5, color=INK, lw=.8); a.axvline(9.5, color=INK, lw=.8); a.tick_params(labelsize=7); a.text(-.18, 1.27, "C  Chiku-L minus each published encoder", transform=a.transAxes, fontsize=8.4, fontweight="bold"); save(f, "lead")
+    assert (M[:, :5] > 0).all() and (M[:, 5:9] < 0).all(); print(M.round(2))
 
 def three():
-    Z = dev(); g = lambda m, u, k, t: Z[m, u, k, t][0]; T = ["erpcore_p3", "erpcore_lrp", "erpcore_n2pc", "bcic2a", "physiomi", "tuab", "tusz", "siena", "tusl", "sleepedf"]; f, a = plt.subplots(figsize=(W, 1.5), gridspec_kw=dict(left=.155, right=.99, top=.72, bottom=.05)); r = [("Chiku-L", "signal + both views"), ("AXON", "signal + both views"), ("PRATIBHA-2", "signal + both views")]
+    Z = dev(); g = lambda m, u, k, t: Z[m, u, k, t][0]; T = ["erpcore_p3", "erpcore_lrp", "erpcore_n2pc", "bcic2a", "physiomi", "tuab", "tusz", "siena", "tusl", "sleepedf"]; f, a = plt.subplots(figsize=(W, 1.8), gridspec_kw=dict(left=.155, right=.99, top=.77, bottom=.04)); r = [("Chiku-L", "signal + both views"), ("AXON", "signal + both views"), ("PRATIBHA-2", "signal + both views"), ("UBM base", "signal + both views")]
     M = np.array([[g("Chiku-3S", "12500", "signal + three branches", t) - g(m, "", k, t) for t in T] for m, k in r]); M = np.c_[M, M.mean(1)]; heat(a, M, [f"minus {m}" for m, _ in r], [NAME[t].replace("BCI-IV-2a", "BCI-2a") for t in T] + ["Mean"], 5); a.axvline(4.5, color=INK, lw=.8); a.axvline(9.5, color=INK, lw=.8); a.tick_params(labelsize=7)
     a.text(2, -1.13, "events and movement", ha="center", fontsize=7, color=MID); a.text(7, -1.13, "clinical state and sleep", ha="center", fontsize=7, color=MID); save(f, "three")
 
 def size():
     H = json.load(open(I / "hardware_profile_cpu.json"))["models"]; f, ax = plt.subplots(1, 2, figsize=(W, 2.6), gridspec_kw=dict(left=.08, right=.985, top=.87, bottom=.17, wspace=.28)); g = lambda k, n, t=None: [np.mean([A.S[f"{k}_r{i}", A.PA][q] for q in ([t] if t else TEN)]) for i in range(n)]
-    ex = {"PRATIBHA-2": ("ext_pratibha2", 92.879746), "AXON": ("ext_axon", 118.62985), "REVE": ("ext_reve", 69.18912), "CBraMod": ("ext_cbramod", 4.924), "LUNA": ("ext_luna", 6.572857)}; hw = lambda z: H[z]["enc_params"] / 1e6
+    ex = {"PRATIBHA-2": ("ext_pratibha2", 92.879746), "AXON": ("ext_axon", 118.62985), "REVE": ("ext_reve", 69.18912), "CBraMod": ("ext_cbramod", 4.924), "LUNA": ("ext_luna", 6.572857), "UBM base": ("ext_ubm", 85.37152)}; hw = lambda z: H[z]["enc_params"] / 1e6
     for a, t, l, ti in ((ax[0], None, "A", "Ten-task mean"), (ax[1], "tusl", "B", "Pathological slowing")):
         Dz = ["t1", "t2", "t3", "xs", "s"]
         for k, c, z in (("v2_msd4_direct_{}_w400k", PALE, Dz), ("v2_msd4_distill_{}_w400k", AQUA, Dz)): v = [g(k.format(s), 5, t) for s in z]; a.errorbar([hw(s) for s in z], [np.mean(q) for q in v], yerr=[se(q) for q in v], fmt="-o", color=c, lw=1.6, ms=4, elinewidth=.8)
         v = [g(f"v2_ms_chiku_{s}_muon_w1600k", 3, t) for s in "sml"]; a.errorbar([hw(s) for s in "sml"], [np.mean(q) for q in v], yerr=[se(q) for q in v], fmt="-o", color=BLUE, lw=1.6, ms=4, elinewidth=.8)
-        for n, (k, p) in ex.items(): y = np.mean([A.S[k, "peak_analytic"][q] for q in ([t] if t else TEN)]); a.scatter(p, y, s=24, marker="s", color=ORANGE, ec="white", lw=.5, zorder=3); dy = {("PRATIBHA-2", None): .0, ("REVE", None): 0}.get((n, t), 0); r = n == "AXON" or (n == "REVE" and not t) or (n == "PRATIBHA-2" and t); a.text(p if (n == "PRATIBHA-2" and not t) or (n == "REVE" and t) else p * (.8 if r else 1.2), y - (.24 if n == "PRATIBHA-2" and not t else .75 if n == "REVE" and t else 0), n, fontsize=6.7, ha="center" if (n == "PRATIBHA-2" and not t) or (n == "REVE" and t) else "right" if r else "left", va="center")
+        for n, (k, p) in ex.items(): y = np.mean([A.S[k, "peak_analytic"][q] for q in ([t] if t else TEN)]); a.scatter(p, y, s=24, marker="s", color=ORANGE, ec="white", lw=.5, zorder=3); dx, dy, ha = {("AXON", None): (.8, 0, "right"), ("REVE", None): (.8, 0, "right"), ("PRATIBHA-2", None): (.85, .22, "center"), ("UBM base", None): (.95, -.24, "center"), ("AXON", "tusl"): (.8, 0, "right"), ("REVE", "tusl"): (1, .75, "center"), ("PRATIBHA-2", "tusl"): (.8, 0, "right"), ("UBM base", "tusl"): (.8, 0, "right")}.get((n, t), (1.2, 0, "left")); a.text(p * dx, y + dy, n, fontsize=6.7, ha=ha, va="center")
         a.set_xscale("log"); a.set_xlim(.025, 230); a.set_xticks([.1, 1, 10, 100], ["0.1", "1", "10", "100"]); a.minorticks_off(); a.set_xlabel("Encoder parameters (millions)"); grid(a); head(a, l, ti)
     ax[0].set_ylabel("Frozen transfer score"); ax[1].set_ylabel("Balanced accuracy (%)"); ax[0].text(.034, 67.6, "distilled", fontsize=7.2, va="center"); ax[0].text(.16, 66.12, "trained directly", fontsize=7.2, va="center", ha="center"); ax[0].text(9, 68.32, "Chiku S, M, L", fontsize=7.2, ha="left"); ax[1].text(12, 84.4, "Chiku S, M, L", fontsize=7.2); save(f, "size")
 
@@ -216,5 +229,5 @@ def depth():
     a.set(xlim=(-.03, 1.42), xticks=[0, .5, 1], xlabel="Depth in the encoder", ylabel="Transient activity explained, $R^2$", ylim=(.02, .29)); a.set_xticklabels(["first", "middle", "last"]); grid(a); head(a, "B", "Where transients are readable"); save(f, "depth")
 
 if __name__ == "__main__":
-    F = dict(identifiers=identifiers, depth=depth, neural=neural, views=views, pools=pools, target=target, budget=budget, loss=loss, within=within, sites=sites, readout=readout, screening=screening, atlas=atlas, fair=fair, three=three, size=size)
+    F = dict(identifiers=identifiers, depth=depth, neural=neural, views=views, pools=pools, target=target, budget=budget, loss=loss, within=within, sites=sites, readout=readout, screening=screening, atlas=atlas, fair=fair, lead=lead, three=three, size=size)
     for n in sys.argv[1:] or F: F[n]()

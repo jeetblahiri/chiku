@@ -26,7 +26,7 @@ T=values('transfer',('run','readout','task'))
 E=values('eta',('run','readout','split'),'eta')
 S=values('spatial',('run','readout','task'))
 CV=values('cv_matched',('run','task'))
-assert len(CV)==111 and all(int(r['inner'])==3 for r in records('cv_matched'))
+assert len(CV)==114 and all(int(r['inner'])==3 for r in records('cv_matched'))
 assert len(S)==1080 and all(int(r['rank'])==128 for r in records('spatial'))
 six=('tuab','tusz','siena','sleepedf','bcic2a','physiomi')
 seven=six+('tusl',)
@@ -46,7 +46,7 @@ def scores(k,tasks=ten,ro=PA,cv=False):
 def avg(k,*args,**kwargs):return scores(k,*args,**kwargs).mean()
 def se(x):return stdev(x)/sqrt(len(x))
 grades=[group(c) for c in 'lms']+['v2_tuh_dual_s_muon_w800k','v2_msd4_distill_t2_w400k']
-ext=['ext_'+c for c in ['pratibha2','axon','reve','cbramod','luna']]
+ext=['ext_'+c for c in ['pratibha2','axon','ubm','reve','cbramod','luna']]
 for b in ('ssm','conv','tf','cc'):
     for o in ('mae','obj'):
         d=[float(early[f's1a_{b}_{o}_s_w400k_r{i}']['eta'])-float(early[f's1a_{b}_{o}_s_twin_r{i}']['eta']) for i in range(3)]
@@ -150,7 +150,7 @@ for tier in ['t1','t2','t3','xs','s']:
     group_id='v2_msd4_distill_'+tier+'_w400k'
     lines.append(frozen_row('Distilled '+('S' if tier=='s' else tier),enc[tier]['enc_params'],seeds(group_id)))
 lines.append([])
-for k,name in zip(ext,['PRATIBHA-2','AXON','REVE','CBraMod','LUNA']):
+for k,name in zip(ext,['PRATIBHA-2','AXON','UBM base','REVE','CBraMod','LUNA']):
     lines.append(frozen_row(name,counts[k],[k],'peak','peak_analytic'))
 table('teacher','lrrrrr','Model & Parameters & Runs & Learned & TUSL & Overall',lines)
 print('Student t2, overall by seed',scores(grades[-1]))

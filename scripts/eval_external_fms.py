@@ -51,6 +51,9 @@ def _make_chs_info(channels: list[str], sfreq: float):
 
 def _build_fm_for_task(model_name: str, channels: list[str], win_s: float, device: str, protocol: str = "v2"):
     """Load pretrained FM configured for the task's exact channel list and window duration."""
+    if model_name == "ubm":                                              # expects windows from ubm.prepare
+        import ubm
+        return ubm.build(channels, win_s, device)
     import braindecode.models as bm
     spec = ROSTER[model_name]
     chunk_s = min(win_s, spec.chunk_s) if spec.chunk_s else win_s

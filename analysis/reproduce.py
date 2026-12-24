@@ -124,7 +124,7 @@ def check():
     for arm,d in m["gradient_dissection"]["arms"].items():
         print(arm,"seizure, high amplitude",*[round(mean(r[t]["g_enc"]/r["clean_bg"]["g_enc"] for r in d["seeds"]),3) for t in ("seizure","high_amp")])
     bs=json.loads((DATA/"bootstrap_stats_v3.json").read_text())
-    assert bs["n_boot"]==10000 and sum(map(len,bs["comparisons"].values()))==65
+    assert bs["n_boot"]==10000 and sum(map(len,bs["comparisons"].values()))==70
     assert all(x["ci95"][0]<0<x["ci95"][1] for x in bs["comparisons"]["chiku_ms_l_vs_pratibha2_peakA"].values())
     nb=read("neuralbench")
     assert len(nb)==396 and sum(x["axis"]=="fixed" for x in nb)==216

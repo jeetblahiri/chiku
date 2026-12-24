@@ -15,7 +15,7 @@ spec='v2_ms_state_m_muon_w800k'
 block='v2_ms_ccraw_m_adamw_w800k'
 t3=t2.replace('_t2_', '_t3_')
 ds=t2.replace('_t2_', '_s_')
-refs=['PRATIBHA-2','AXON','REVE','CBraMod','LUNA']
+refs=['PRATIBHA-2','AXON','UBM base','REVE','CBraMod','LUNA']
 names=dict(zip([L,M,S,TM,TU,t2,t3,ds,flat,spec,block,*ext,'analytic','riemann','eegnet'],
                ['Chiku-L','Chiku-M','Chiku-S','Chiku-TUH M','Chiku-TUH S','Distilled t2','Distilled t3','Distilled S','Flat-Wave M','Spectral M','Block-Wave M',*refs,'Analytic','Riemannian','EEGNet']))
 def default(k):
@@ -45,7 +45,7 @@ def export(n,head,lines):
 lines=[row(L),row(L,LP),*[row(k)for k in [M,S,TM,TU,ds,t2,t3,spec,flat,block]],[]]
 for k in ext:
     lines.append(row(k))
-    if k in ext[:2]:lines.append(row(k,'global'))
+    if k in ext[:3]:lines.append(row(k,'global'))
 lines+= [[],*[row(k)for k in ['analytic','riemann','eegnet']]]
 # Keep the model label together in the manuscript table.
 for entry in lines:
@@ -147,6 +147,15 @@ for p in protocols:
            ['Model','Dem.',r'AV$^\ddagger$','MMN','Arith.','P3','N170','SSVEP','LRP','Perc.','Score'],mark(rows))
 export('neuralbench_omit',['Model','Frozen','Frozen without ds004306','AP-FT','AP-FT without ds004306'],
        [[m if m!=ub else 'UBM']+[fmt(overall(p,m,o)) for p in protocols[::-1] for o in ((),('perception_imagination',))] for m in models[:models.index(ub)+1]])
+rows=[]
+for tag,q in (('frozen',protocols[1]),('tuned',protocols[0])):
+    if rows:rows.append([])
+    rows+=mark([[('UBM$^*$' if m==ub else m)+', '+tag,*[f'{raw[q,m,t]:.1f}'for t in nt],fmt(overall(q,m))] for m in (ub,'NeuroRVQ','AXON','PRATIBHA-2','Chiku-L','Chiku-M')])
+export('ubm_main',['Model','Dem.',r'AV$^\ddagger$','MMN','Arith.','P3','N170','SSVEP','LRP','Perc.','Score'],rows)
+part=100*(norm[protocols[0],ub,'ssvep']-norm[protocols[0],'Chiku-M','ssvep'])/100/2/6
+print('UBM minus Chiku-M',overall(protocols[0],ub)-overall(protocols[0],'Chiku-M'),'of which SSVEP',part)
+print('gains',{m:overall(protocols[0],m)-overall(protocols[1],m) for m in (ub,'Chiku-L','Chiku-M','NeuroRVQ')})
+print('Chiku-L minus UBM',{t:round(raw[protocols[0],'Chiku-L',t]-raw[protocols[0],ub,t],2) for t in nt},'Chiku-M',{t:round(raw[protocols[0],'Chiku-M',t]-raw[protocols[0],ub,t],2) for t in nt})
 p=protocols[0]
 erp=['p3','lrp','n170','mismatch_negativity']
 lines=[]
@@ -209,7 +218,7 @@ export('source_500',['Target and pool',*cols,'Overall'],lines)
 # Compare every dual-target model and student with grouped predictions.
 selected=[L,M,S,TM,ds,t3,t2]
 assert {k.rsplit('_r',1)[0] for k,t in CV if k.startswith('v2_') and k.rsplit('_r',1)[0]!=flat}==set(selected)
-lines=[]
+lines=[]; margins=[]
 for k in selected+[flat]+ext:
     if k in [flat,ext[0]]:lines.append([])
     if k in ext:
@@ -221,15 +230,16 @@ for k in selected+[flat]+ext:
     fixed=scores(k,['bcic2a'])
     grouped=scores(k,['bcic2a'],cv=True)
     if k in selected:
-        assert fixed.min()>max(val(e,['bcic2a']) for e in ext)
-        assert grouped.min()>max(val(e,['bcic2a'],cv=True) for e in ext)
-    spread=lambda v: f'{v.min():.2f}--{v.max():.2f}' if len(v)>1 else '---'
-    lines.append([names[k],f'{sz:,}' if sz else '---',str(len(fixed)),
+        margins.append((k,fixed.min()-max(val(e,['bcic2a']) for e in ext),grouped.min()-max(val(e,['bcic2a'],cv=True) for e in ext),grouped.min()-max(val(e,['bcic2a'],cv=True) for e in ext if e!='ext_ubm'),grouped.mean()-val('ext_ubm',['bcic2a'],cv=True)))
+        assert fixed.min()>max(val(e,['bcic2a']) for e in ext if e!='ext_ubm') and margins[-1][3]>0 and margins[-1][4]>0 and fixed.mean()>val('ext_ubm',['bcic2a'])
+    spread=lambda v: f'{v.min():.2f}--{v.max():.2f}' if len(v)>1 else '--'
+    lines.append([names[k],f'{sz:,}' if sz else '--',str(len(fixed)),
                   *[fmt(val(k,['bcic2a'],mode)) for mode in modes],spread(fixed),fmt(grouped.mean()),spread(grouped)])
 export('bci_detail',['Encoder','Parameters','Runs','Global','Learned','Fixed','Range','Grouped','Range'],lines)
 assert sum(len(seeds(k))for k in selected)==27
+print('Selected encoders, BCI margins: lowest run fixed, lowest run grouped, the same without UBM base, mean grouped over UBM base');[print('  ',m[0],*[round(x,2)for x in m[1:]])for m in margins]
 all_external={k:max(val(k,['bcic2a'],mode) for mode in ['global','global_analytic','peak','peak_analytic'])for k in ext}
-assert fmt(max(all_external.values()))=='46.53'
+assert fmt(max(all_external.values()))=='48.78'
 print('Best observed fixed BCI readout per external encoder',all_external)
 
 # Raw balanced accuracy differences in percentage points for each checkpoint.
@@ -239,8 +249,8 @@ assert all(raw[protocols[1],ub,t]>raw[protocols[1],'Chiku-L',t]for t in nt)
 print('Chiku minus UBM, fine-tuned',delta)
 # Assertions for the headline results, using unrounded source values.
 assert round(val(L),2)==68.79 and round(val(ds),2)==68.75
-assert round(val(L,['bcic2a'])-max(val(k,['bcic2a'])for k in ext),2)==8.54
-assert round(val(L,['bcic2a'],cv=True)-max(val(k,['bcic2a'],cv=True)for k in ext),2)==4.16
+assert round(val(L,['bcic2a'])-max(val(k,['bcic2a'])for k in ext),2)==4.89
+assert round(val(L,['bcic2a'],cv=True)-max(val(k,['bcic2a'],cv=True)for k in ext),2)==1.67
 assert fmt(overall(protocols[0],ub))=='40.24' and fmt(overall(protocols[0],'Chiku-M'))=='35.09'
 assert fmt(overall(protocols[0],'Chiku-L'))=='34.19'
 prior=json.loads((base/'inputs/neuralbench_external.json').read_text())

@@ -17,7 +17,7 @@ def best(rows, skip=()):
     return [(l, [(r"\textbf{%.2f}" if round(x, 2) == m[j] and l not in skip else "%.2f") % x for j, x in enumerate(v)]) for l, v in rows]
 Z = {(r["model"], r["update"], r["features"], r["task"]): (float(r["score"]), [float(x) for x in r["folds"].split()]) for r in rd("stage3_transfer")}
 def row(m, f, u=""): v = [Z[m, u, f, t][0] for t in T]; return v + [mean(v)]
-M = ["Chiku-L", "Flat-Wave M", "AXON", "PRATIBHA-2"]; F = "signal + both views"; TB = "Chiku-3S"
+M = ["Chiku-L", "Flat-Wave M", "AXON", "PRATIBHA-2", "UBM base"]; F = "signal + both views"; TB = "Chiku-3S"
 
 # main text: equal terms
 G = [("Signal features, no encoder", [("", row("signal features", "S+E+L"))]), ("Encoder alone, both views", [(m, row(m, "both views")) for m in M]), ("Encoder and signal features", [(m, row(m, F)) for m in M]), ("Three-branch encoder", [("Learned features alone", row(TB, "three branches", "12500")), ("With signal features", row(TB, "signal + three branches", "12500"))])]
@@ -39,10 +39,22 @@ def two(l, d): return [f"{l} & " + " & ".join(sg(x[0]) for x in d) + " & " + sg(
 body = []
 for u, (n, a) in enumerate((("Chiku-L", ("Chiku-L", "", F)), ("Three-branch", (TB, "12500", "signal + three branches")), ("Three-branch, avg. ref.", (TB + ", average reference", "12500", "signal + three branches")))):
     if u: body.append(r"\addlinespace[3pt]")
-    for m in (["AXON", "PRATIBHA-2", "Flat-Wave M"] if n == "Chiku-L" else ["Chiku-L", "AXON", "PRATIBHA-2"]): body += two(f"{n} $-$ {m}", diff(a, (m, "", F)))
+    for m in (["AXON", "PRATIBHA-2", "UBM base", "Flat-Wave M"] if n == "Chiku-L" else ["Chiku-L", "AXON", "PRATIBHA-2", "UBM base"]): body += two(f"{n} $-$ {m}", diff(a, (m, "", F)))
 out("fold_differences", "l" + "r" * 11, " & " + " & ".join(H) + " & Mean", body)
 
 # supplement: checkpoints and EEG-ness
+# Chiku-L minus each larger encoder on the clinical and sleep tasks, in every setting of the comparison with equal readouts
+body = []
+for n, k in (("Original recording", "original"), ("Two views", "both views"), ("Original and signal features", "signal + original"), ("Two views and signal features", "signal + both views")):
+    if body: body.append(r"\addlinespace[3pt]")
+    body.append(rf"\multicolumn{{6}}{{@{{}}l}}{{\textit{{{n}}}}} \\")
+    for m in ("PRATIBHA-2", "UBM base", "AXON"):
+        c = []
+        for t in ("tuab", "tusz", "siena", "tusl", "sleepedf"):
+            (x, p), (y, q) = Z["Chiku-L", "", k, t], Z[m, "", k, t]; c.append(f"${x - y:+.2f}$ ({sum(a > b for a, b in zip(p, q))}/{len(p)})")
+            assert x > y or t in ("siena", "tusl")
+        body.append(rf"\quad {m} & " + " & ".join(c) + r" \\")
+out("lead_settings", "lrrrrr", "Chiku-L minus & TUAB & TUSZ & Siena & TUSL & Sleep", body)
 E = {r["checkpoint"]: r for r in rd("stage3_eta")}; body = []
 for m, k in ((TB, "a4_Mcarfalse"), (TB + ", average reference", "a5m_car")):
     for u in (3125, 6250, 9375, 12500):

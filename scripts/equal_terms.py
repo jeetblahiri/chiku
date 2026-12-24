@@ -12,7 +12,7 @@ Each source of information becomes one kernel:
 Every kernel gets a class-balanced ridge classifier tuned on inner participant groups. A small logistic model, fitted to
 out-of-fold predictions, combines the kernels. The aligned view uses all of a participant's windows, without labels.
 
-usage: python scripts/equal_terms.py TASK --cache DIR --banks DIR --out scores.json [CHECKPOINT ...] [--published axon pratibha2]
+usage: python scripts/equal_terms.py TASK --cache DIR --banks DIR --out scores.json [CHECKPOINT ...] [--published axon pratibha2 ubm]
 """
 import argparse
 import json
@@ -52,6 +52,7 @@ class Task:
         self.mask = None if d["mask"] is None else torch.from_numpy(np.asarray(d["mask"][keep]))
         self.y, self.person = d["y"][keep], d["pid"][keep]
         self.recording = d["rec"][keep] if name == "tuab" else None       # abnormality is scored per recording
+        self.records = {k: d[k][keep] for k in ("pid", "rec", "session") if d.get(k) is not None}
         self.raw = dict(d, X=self.X.numpy(), mask=None if self.mask is None else self.mask.numpy())
         self.N, self.S, self.T = self.X.shape
         self.classes = int(self.y.max()) + 1
@@ -169,12 +170,12 @@ def ridge(t, K, train, test, strengths):
 
 def predict(t, features):
     """For each outer fold: out-of-fold predictions on its training set and predictions on the held-out group."""
-    F = features.float()
-    mean, sd = F.mean(0), F.std(0)                                      # one label-free scaling of all development windows
-    sd[sd < 1e-6] = 1
     K = torch.zeros(t.N, t.N, device=t.device, dtype=torch.float64)
-    for j in range(0, F.shape[1], 2048):
-        z = ((F[:, j:j + 2048] - mean[j:j + 2048]) / sd[j:j + 2048]).to(t.device).double()
+    for j in range(0, features.shape[1], 2048):
+        z = features[:, j:j + 2048].float()
+        sd = z.std(0)                                                   # one label-free scaling of all development windows
+        sd[sd < 1e-6] = 1
+        z = ((z - z.mean(0)) / sd).to(t.device).double()
         K += z @ z.T
     K /= K.diagonal().mean()
     result = []
@@ -225,7 +226,11 @@ def main():
             from eval_external_fms import _build_fm_for_task
             where = "mps" if torch.backends.mps.is_available() else device
             model, spec, *_ = _build_fm_for_task(path, t.channels, t.T / FS, where)
-            name, views = path, [published_tokens(t, model, spec, z, where) for z in (t.X, Z)]
+            inputs = (t.X, Z)
+            if path == "ubm":
+                import ubm
+                inputs = [torch.from_numpy(ubm.prepare(t.records, z.numpy())) for z in inputs]
+            name, views = path, (published_tokens(t, model, spec, z, where) for z in inputs)
         else:
             p = Path(path)
             name = p.parent.name if p.stem == "embed" or p.stem.startswith("u") else p.stem

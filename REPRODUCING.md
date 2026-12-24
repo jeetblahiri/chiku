@@ -8,10 +8,10 @@ Run commands from the repository root. Python 3.12 with its standard library suf
 | --- | --- |
 | `runs.csv` | 427 run IDs, including 18 untrained controls. The FLOP target is a budget. The FLOP column gives the estimated work. Hours and IDs describe eligible pools. |
 | `eta.csv` | 4,728 combinations of run, readout and diagnostic split. Each score averages state, event and location. The learned peak readout has development scores for 427 runs and test scores for 164. |
-| `transfer.csv` | 12,044 run, task and readout scores in percentage points. The metric column distinguishes recording AUROC, window or trial AUROC and balanced accuracy. External rows carry an `ext_` prefix. |
-| `cv_matched.csv` | Three inner folds throughout. Includes 93 follow-up scores and 18 existing scores with the same tuning rule. |
+| `transfer.csv` | 12,084 run, task and readout scores in percentage points. The metric column distinguishes recording AUROC, window or trial AUROC and balanced accuracy. External rows carry an `ext_` prefix. |
+| `cv_matched.csv` | Three inner folds throughout. Includes 93 follow-up scores, 18 existing scores with the same tuning rule and three for UBM base. |
 | `spatial.csv` | 1,080 six-task measurements for 36 encoders at matched rank. Includes the three independent site-shuffle repetitions. |
-| `bootstrap_stats_v3.json` | Patient-resampled differences for 13 contrasts on four cohorts and one nested TUSZ evaluation subset. |
+| `bootstrap_stats_v3.json` | Patient-resampled differences for 14 contrasts on four cohorts and one nested TUSZ evaluation subset. |
 | `v3_mechanisms.json` | Seed-level gradient ratios and the original, phase-randomized and time-shifted P300 conditions. |
 | `neuralbench.csv` | 216 fixed task-seed rows and 180 sweep records. Balanced accuracy is a fraction. For dementia the score comes from the full evaluation field. |
 | `neuralbench_external.json` | Equal-task sensitivity analysis. The primary scores use the official scores and categories in `neuralbench_meta.json`. |
@@ -172,8 +172,21 @@ We checked this script against the stored scores with the original checkpoints. 
 **Common readouts.** `scripts/common_readout.py` gives the values behind the figure on readouts and the motor-imagery table of the article:
 
 ```sh
-python scripts/common_readout.py bcic2a axon --cache work/cache/bench --banks work/cache/bench --hold-out person --out work/bci_axon.json
+python scripts/common_readout.py bcic2a axon --cache work/cache/bench --banks work/cache/bench --hold-out everyone --out work/bci_axon.json
 python scripts/common_readout.py erpcore_p3 raw-field --cache results/bench_cache_v2 --banks results/bench_cache_v2 --hold-out split --out work/p3_field.json
 ```
+
+`--hold-out everyone` rotates through all nine participants of BCI-IV-2a, as in the table of the article. `--hold-out person` stays within the training and validation participants and was used during development.
+
+**Universal Brain Model.** `scripts/ubm.py` prepares the input and loads the base version released by Meta. Its package needs an environment of its own, and its weights carry a CC BY-NC 4.0 license that limits them to noncommercial use. Download `config.json` and `model.safetensors` from `facebook/universal-brain-base` at revision `821039809dcd`, then name `ubm` wherever a script accepts a published encoder:
+
+```sh
+python3.12 -m venv work/ubm_env
+work/ubm_env/bin/pip install universal-brain==0.1.1 scikit-learn
+export UBM_WEIGHTS=/path/to/universal-brain-base
+work/ubm_env/bin/python scripts/equal_terms.py bcic2a --cache work/cache/bench --banks work/cache/bench --out work/equal_ubm.json --published ubm
+```
+
+Pretraining of this model included, without labels, Siena, PhysioMI, BCI-IV-2a and ERP CORE, and TUH participants outside TUAB. On BCI-IV-2a and TUSL an Apple GPU and an H200 gave scores within 0.05 points of each other. The larger version on NeuralBench is a different model whose weights are not public.
 
 **Training followed over time.** Add `--snapshots 0 50 100 200 400 800 1200 1600` to `chiku.train` to save the encoder during a run, and `"fixed_var": true` to `--model_kw` for the control with fixed variance.

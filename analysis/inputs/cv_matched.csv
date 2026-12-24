@@ -110,3 +110,6 @@ ext_luna,bcic2a,peak_analytic,39.81481481481482,9,9,3,original
 riemann,siena,riemann,92.3225252702016,14,14,3,original
 riemann,tusl,riemann,67.0,38,5,3,original
 riemann,bcic2a,riemann,39.2746913580247,9,9,3,original
+ext_ubm,siena,peak_analytic,94.63796738414872,14,14,3,original
+ext_ubm,tusl,peak_analytic,77.33333333333334,38,5,3,original
+ext_ubm,bcic2a,peak_analytic,43.05555555555556,9,9,3,original

@@ -235,6 +235,7 @@ def main():
         ("chiku_ms_l_vs_pratibha2_neural_peak", chiku_l, "learned_peak", ["ext_pratibha2"], "peak"),
         ("chiku_ms_l_vs_pratibha2_global", chiku_l, "global", ["ext_pratibha2"], "global"),
         ("chiku_ms_l_vs_axon_peakA", chiku_l, "chiku_peak", ["ext_axon"], "peak_analytic"),
+        ("chiku_ms_l_vs_ubm_peakA", chiku_l, "chiku_peak", ["ext_ubm"], "peak_analytic"),
         ("chiku_ms_l_vs_reve_peakA", chiku_l, "chiku_peak", ["ext_reve"], "peak_analytic"),
         ("chiku_ms_l_vs_cbramod_peakA", chiku_l, "chiku_peak", ["ext_cbramod"], "peak_analytic"),
         ("chiku_ms_l_vs_luna_peakA", chiku_l, "chiku_peak", ["ext_luna"], "peak_analytic"),
