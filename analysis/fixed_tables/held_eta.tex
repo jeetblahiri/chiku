@@ -1,0 +1,36 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule\rowcolor{tblHead}
+Encoder & N & $\etatest$ (Site) & State & Event & Loc. & Global & Site + spectra \\
+\midrule
+Chiku-L (dual, AdamW, 1.6M) & 3 & $\mathbf{0.255} \pm 0.010$ & 0.464 & \textbf{0.163} & \underline{0.138} & 0.191 & $0.331 \pm 0.001$ \\
+Chiku-L (dual, Muon, 1.6M) & 3 & $0.225 \pm 0.002$ & 0.454 & 0.124 & 0.096 & 0.163 & $0.332 \pm 0.005$ \\
+Chiku-M (dual, AdamW, 1.6M) & 3 & $0.239 \pm 0.009$ & 0.449 & \underline{0.150} & 0.117 & 0.185 & $0.326 \pm 0.006$ \\
+Chiku-M (dual, Muon, 1.6M) & 3 & $0.233 \pm 0.005$ & 0.462 & 0.123 & 0.114 & 0.172 & $0.325 \pm 0.002$ \\
+Chiku-M (spectral, Muon, 800k) & 3 & $\underline{0.245} \pm 0.005$ & \underline{0.482} & 0.110 & \textbf{0.143} & \textbf{0.204} & $\mathbf{0.339} \pm 0.002$ \\
+Chiku-M (dual, Muon, 800k) & 3 & $0.212 \pm 0.007$ & 0.459 & 0.106 & 0.072 & 0.184 & $0.319 \pm 0.005$ \\
+Distilled S (5 seeds) & 5 & $0.244 \pm 0.004$ & \textbf{0.484} & 0.149 & 0.099 & \underline{0.201} & $0.334 \pm 0.005$ \\
+Distilled t3 (5 seeds) & 5 & $0.225 \pm 0.008$ & 0.475 & 0.140 & 0.060 & 0.186 & $0.325 \pm 0.004$ \\
+Distilled t2 (5 seeds) & 5 & $0.216 \pm 0.006$ & 0.450 & 0.127 & 0.070 & 0.178 & $0.320 \pm 0.004$ \\
+Chiku-TUH S (spectral, Muon, 800k) & 3 & $0.231 \pm 0.009$ & 0.478 & 0.102 & 0.112 & 0.188 & $\underline{0.336} \pm 0.009$ \\
+Chiku-TUH M (spectral, Muon, 800k) & 3 & $0.227 \pm 0.007$ & 0.451 & 0.115 & 0.116 & 0.195 & $0.326 \pm 0.003$ \\
+Chiku-TUH M (dual, Muon, 800k) & 3 & $0.195 \pm 0.008$ & 0.426 & 0.091 & 0.067 & 0.165 & $0.316 \pm 0.012$ \\
+Chiku-TUH S (dual, Muon, 800k) & 3 & $0.187 \pm 0.005$ & 0.397 & 0.100 & 0.063 & 0.160 & $0.313 \pm 0.009$ \\
+Flat-Wave M (Muon, 1.6M) & 3 & $0.179 \pm 0.006$ & 0.343 & 0.113 & 0.080 & 0.122 & $0.245 \pm 0.005$ \\
+Flat-Wave M (AdamW, 800k) & 3 & $0.096 \pm 0.010$ & 0.145 & 0.109 & 0.034 & 0.079 & $0.163 \pm 0.007$ \\
+Block-Wave M (MSE, AdamW, 800k) & 3 & $0.120 \pm 0.003$ & 0.226 & 0.085 & 0.049 & 0.086 & $0.170 \pm 0.004$ \\
+\midrule
+PRATIBHA-2 & 1 & \textbf{0.195} & \textbf{0.377} & 0.167 & \underline{0.041} & -- & -- \\
+EEG-DINO & 1 & \underline{0.175} & 0.335 & \underline{0.172} & 0.018 & -- & -- \\
+REVE & 1 & 0.166 & 0.283 & \textbf{0.187} & 0.028 & -- & -- \\
+BIOT & 1 & 0.156 & \underline{0.372} & 0.078 & 0.017 & -- & -- \\
+AXON & 1 & 0.151 & 0.304 & 0.143 & 0.006 & -- & -- \\
+EEGPT & 1 & 0.133 & 0.290 & 0.055 & \textbf{0.054} & -- & -- \\
+ST-EEGFormer & 1 & 0.132 & 0.250 & 0.105 & \underline{0.041} & -- & -- \\
+LUNA & 1 & 0.130 & 0.181 & 0.153 & \textbf{0.054} & -- & -- \\
+LaBraM & 1 & 0.129 & 0.267 & 0.141 & $-$0.021 & -- & -- \\
+CBraMod & 1 & 0.124 & 0.236 & 0.125 & 0.012 & -- & -- \\
+\midrule
+Signal features: Cross-spectral density & -- & \textbf{0.335} & \textbf{0.450} & \underline{0.251} & \underline{0.305} & -- & -- \\
+Signal features: Spike features & -- & \underline{0.302} & 0.207 & \textbf{0.311} & \textbf{0.389} & -- & -- \\
+Signal features: Band power & -- & 0.259 & \underline{0.390} & 0.198 & 0.190 & -- & -- \\
+\bottomrule\end{tabular*}

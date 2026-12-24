@@ -1,0 +1,19 @@
+% Archived exploratory results
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule\rowcolor{tblHead}
+Optimizer & Size & $\etadev$ & State & Event & Loc. & Val. loss \\
+\midrule
+AdamW, $\beta_2=0.95$, $\mu$P & S & $\mathbf{0.260} \pm 0.010$ & 0.512 & 0.186 & 0.082 & 1.018 \\
+Muon, $\mu$P & S & $0.241 \pm 0.013$ & 0.566 & 0.108 & 0.049 & 0.941 \\
+AdamW, standard parametrization & S & $0.235 \pm 0.007$ & 0.441 & 0.181 & 0.081 & 1.022 \\
+AdamW, $\beta_2=0.999$, $\mu$P & S & $0.233 \pm 0.016$ & 0.458 & 0.174 & 0.066 & 1.025 \\
+Lion, $\mu$P & S & $0.173 \pm 0.014$ & 0.363 & 0.120 & 0.037 & 1.111 \\
+SGD, $\mu$P & S & $0.070 \pm 0.007$ & 0.080 & 0.072 & 0.057 & 1.478 \\
+\midrule\multicolumn{7}{@{}l}{\textit{Learning-rate transfer under $\mu$P (one seed, 100k windows)}}\\
+AdamW, base rate $\times0.5$ & t1 & $0.154$ & 0.356 & 0.095 & 0.011 & 1.152 \\
+AdamW, base rate $\times1$ & t1 & $0.164$ & 0.362 & 0.095 & 0.034 & 1.138 \\
+AdamW, base rate $\times2$ & t1 & $0.128$ & 0.281 & 0.094 & 0.008 & 1.140 \\
+AdamW, base rate $\times0.5$ & xl & $0.185$ & 0.365 & 0.139 & 0.050 & 1.117 \\
+AdamW, base rate $\times1$ & xl & $0.204$ & 0.407 & 0.124 & 0.081 & 1.105 \\
+AdamW, base rate $\times2$ & xl & $0.162$ & 0.291 & 0.156 & 0.038 & 1.106 \\
+\bottomrule\end{tabular*}

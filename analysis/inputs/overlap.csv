@@ -1,0 +1,33 @@
+name,protocol,all,omitting
+Chiku-L,lpft_no-agg_attentive,34.192994996728736,36.17873958540782
+Chiku-M,lpft_no-agg_attentive,35.09395325234853,37.6803120454849
+Chiku-TUH M,lpft_no-agg_attentive,33.67151249902635,36.09350239616496
+Distilled t3,lpft_no-agg_attentive,27.940582483663437,29.925095140396127
+AXON,lpft_no-agg_attentive,40.61393953929549,43.28327358848791
+PRATIBHA-2,lpft_no-agg_attentive,38.62501446548036,41.42509219057643
+Universal Brain Model,lpft_no-agg_attentive,40.24166666666666,42.489999999999995
+NeuroRVQ,lpft_no-agg_attentive,42.775,46.51
+BrainOmni,lpft_no-agg_attentive,31.983333333333334,34.62
+REVE,lpft_no-agg_attentive,37.7,38.72
+LaBraM,lpft_no-agg_attentive,32.608333333333334,35.21
+STEEGFormer,lpft_no-agg_attentive,31.425,31.51
+EEGPT,lpft_no-agg_attentive,23.791666666666668,25.23
+CBraMod,lpft_no-agg_attentive,30.383333333333333,33.42
+LUNA,lpft_no-agg_attentive,31.78333333333333,35.3
+EEGNet,lpft_no-agg_attentive,19.925,21.71
+Chiku-L,frozen_no-agg_attentive,23.87133329660948,24.957912241264708
+Chiku-M,frozen_no-agg_attentive,23.736620752767717,25.50496595132126
+Chiku-TUH M,frozen_no-agg_attentive,18.65166911965411,19.81143263291826
+Distilled t3,frozen_no-agg_attentive,19.78919510309737,20.65994744638351
+AXON,frozen_no-agg_attentive,37.31415400496395,39.7199280606234
+PRATIBHA-2,frozen_no-agg_attentive,35.33301424412678,37.23445262095214
+Universal Brain Model,frozen_no-agg_attentive,40.208333333333336,42.67
+NeuroRVQ,frozen_no-agg_attentive,9.308333333333334,10.729999999999999
+BrainOmni,frozen_no-agg_attentive,26.95,28.86
+REVE,frozen_no-agg_attentive,33.24166666666667,34.57
+LaBraM,frozen_no-agg_attentive,13.641666666666667,15.21
+STEEGFormer,frozen_no-agg_attentive,27.675,28.39
+EEGPT,frozen_no-agg_attentive,24.066666666666666,25.560000000000002
+CBraMod,frozen_no-agg_attentive,1.5,1.78
+LUNA,frozen_no-agg_attentive,12.2,13.719999999999999
+EEGNet,frozen_no-agg_attentive,19.925,21.71

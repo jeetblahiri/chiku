@@ -1,0 +1,15 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule\rowcolor{tblHead}
+Model & Global dim & Global RankMe & Global PR & Site $R^2_{\rm state}$ & Site $R^2_{\rm kurt}$ & Site LEMON AUC \\
+\midrule
+Chiku-L (dual, Muon) & 384 & \textbf{129.4} & 6.5 & \textbf{0.857} & 0.289 & \textbf{0.9033} \\
+Chiku-L (dual, AdamW) & 384 & \underline{122.7} & 7.2 & \underline{0.848} & 0.300 & \underline{0.9024} \\
+Chiku-M (dual, Muon) & 256 & 100.1 & 7.0 & 0.847 & 0.283 & 0.8977 \\
+Chiku-S (dual, AdamW) & 160 & 57.9 & 4.3 & 0.796 & \textbf{0.307} & 0.9018 \\
+Chiku-M (spectral, AdamW) & 256 & 75.0 & \underline{7.5} & 0.771 & 0.253 & 0.8800 \\
+Distilled t3 (279k) & 64 & 32.2 & 6.8 & 0.821 & \underline{0.305} & 0.8900 \\
+Chiku-TUH M (spectral, Muon) & 256 & 119.3 & \textbf{12.6} & 0.823 & 0.229 & 0.8909 \\
+Flat-Wave M (Muon) & 256 & 41.0 & 2.0 & 0.716 & 0.156 & 0.8681 \\
+Flat-Wave M (AdamW) & 256 & 28.5 & 1.4 & 0.366 & 0.111 & 0.7806 \\
+Block-Wave M (MSE, AdamW) & 256 & 54.4 & 1.8 & 0.246 & 0.057 & 0.7371 \\
+\bottomrule\end{tabular*}

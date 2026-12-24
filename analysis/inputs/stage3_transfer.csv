@@ -1,0 +1,751 @@
+task,model,update,features,score,folds
+erpcore_p3,signal features,,S,63.92,62.3 63.9 59.9 67.3 66.3
+erpcore_p3,signal features,,E,73.79,76.6 71.4 77.2 72.5 71.2
+erpcore_p3,signal features,,L,58.92,59.4 57.5 56.7 57.7 63.2
+erpcore_p3,signal features,,E+L,74.26,77.1 71.2 77.2 73.0 72.8
+erpcore_p3,signal features,,S+E+L,75.33,78.8 72.2 76.1 75.3 74.3
+erpcore_p3,Chiku-L,,original,75.95,78.7 75.0 78.1 72.6 75.4
+erpcore_p3,Chiku-L,,aligned,69.94,77.0 68.0 68.5 65.9 70.3
+erpcore_p3,Chiku-L,,both views,76.29,79.4 75.2 78.7 72.6 75.6
+erpcore_p3,Chiku-L,,signal + original,77.64,81.0 75.3 79.8 76.0 76.1
+erpcore_p3,Chiku-L,,signal + both views,77.68,80.9 75.5 80.0 76.0 76.1
+erpcore_p3,Flat-Wave M,,original,77.24,78.1 74.7 80.1 77.7 75.7
+erpcore_p3,Flat-Wave M,,aligned,68.55,72.9 65.5 71.0 66.1 67.1
+erpcore_p3,Flat-Wave M,,both views,77.18,78.2 74.4 80.1 77.8 75.4
+erpcore_p3,Flat-Wave M,,signal + original,77.98,79.8 74.8 80.2 78.7 76.4
+erpcore_p3,Flat-Wave M,,signal + both views,77.78,79.8 74.7 79.4 78.6 76.3
+erpcore_p3,Chiku-3S small,,event branch,77.76,81.0 74.8 78.1 78.1 76.8
+erpcore_p3,Chiku-3S small,,state branch,77.65,81.0 74.3 79.0 77.2 76.7
+erpcore_p3,Chiku-3S small,,location branch,77.87,80.4 74.4 79.0 77.6 78.0
+erpcore_p3,Chiku-3S small,,three branches,78.77,82.0 75.3 79.6 79.3 77.6
+erpcore_p3,Chiku-3S small,,signal + three branches,79.34,82.6 75.9 80.6 79.7 77.9
+erpcore_p3,"Chiku-3S small, average reference",,event branch,76.53,80.0 74.7 78.3 75.0 74.7
+erpcore_p3,"Chiku-3S small, average reference",,state branch,77.02,80.1 73.9 79.4 75.6 76.1
+erpcore_p3,"Chiku-3S small, average reference",,location branch,77.75,80.9 74.5 79.8 76.4 77.2
+erpcore_p3,"Chiku-3S small, average reference",,three branches,78.21,81.5 75.2 80.3 77.2 76.8
+erpcore_p3,"Chiku-3S small, average reference",,signal + three branches,78.93,82.6 75.4 80.5 78.6 77.5
+erpcore_p3,Chiku-3S,12500,event branch,79.08,83.8 75.5 80.3 78.6 77.2
+erpcore_p3,Chiku-3S,12500,state branch,79.7,82.1 77.4 81.2 79.1 78.7
+erpcore_p3,Chiku-3S,12500,location branch,79.56,82.7 76.1 80.7 79.4 78.8
+erpcore_p3,Chiku-3S,12500,three branches,80.96,84.5 77.1 82.8 80.9 79.4
+erpcore_p3,Chiku-3S,12500,signal + three branches,80.95,84.7 77.2 82.9 80.6 79.3
+erpcore_p3,"Chiku-3S, average reference",12500,event branch,78.46,81.9 76.6 79.4 77.7 76.7
+erpcore_p3,"Chiku-3S, average reference",12500,state branch,78.59,80.6 74.8 81.0 80.5 76.1
+erpcore_p3,"Chiku-3S, average reference",12500,location branch,79.46,80.6 76.1 81.6 80.7 78.4
+erpcore_p3,"Chiku-3S, average reference",12500,three branches,80.04,82.0 76.9 82.4 81.5 77.5
+erpcore_p3,"Chiku-3S, average reference",12500,signal + three branches,80.25,82.9 77.1 82.3 81.2 77.7
+erpcore_p3,AXON,,original,76.1,78.7 73.5 75.0 77.8 75.5
+erpcore_p3,AXON,,aligned,73.74,77.6 69.5 75.7 70.8 75.1
+erpcore_p3,AXON,,both views,76.69,79.9 73.5 76.7 77.0 76.3
+erpcore_p3,AXON,,signal + original,77.32,81.1 74.4 76.8 77.9 76.4
+erpcore_p3,AXON,,signal + both views,77.31,81.2 74.2 77.2 77.5 76.5
+erpcore_p3,PRATIBHA-2,,original,76.11,76.6 73.1 77.3 77.2 76.5
+erpcore_p3,PRATIBHA-2,,aligned,74.51,77.5 69.8 74.8 73.7 76.7
+erpcore_p3,PRATIBHA-2,,both views,76.99,78.7 73.1 78.0 77.5 77.6
+erpcore_p3,PRATIBHA-2,,signal + original,77.66,80.3 74.1 79.2 78.1 76.8
+erpcore_p3,PRATIBHA-2,,signal + both views,77.89,80.8 74.0 79.6 77.9 77.2
+erpcore_p3,Chiku-3S,3125,event branch,78.86,82.1 75.0 78.9 80.4 77.9
+erpcore_p3,Chiku-3S,3125,state branch,78.9,82.1 74.0 79.9 80.0 78.6
+erpcore_p3,Chiku-3S,3125,location branch,78.08,80.7 75.8 79.2 75.6 79.1
+erpcore_p3,Chiku-3S,3125,three branches,79.74,82.8 75.8 81.0 79.3 79.7
+erpcore_p3,Chiku-3S,3125,signal + three branches,79.99,83.5 76.1 81.2 79.7 79.4
+erpcore_p3,Chiku-3S,6250,event branch,79.39,84.1 76.3 79.8 78.4 78.4
+erpcore_p3,Chiku-3S,6250,state branch,78.9,81.5 75.6 80.9 78.4 78.0
+erpcore_p3,Chiku-3S,6250,location branch,79.5,81.8 76.6 79.9 79.8 79.5
+erpcore_p3,Chiku-3S,6250,three branches,80.67,83.9 77.3 81.8 80.4 80.0
+erpcore_p3,Chiku-3S,6250,signal + three branches,80.71,84.3 77.2 81.5 80.7 79.8
+erpcore_p3,Chiku-3S,9375,event branch,79.04,83.6 76.3 79.7 78.1 77.5
+erpcore_p3,Chiku-3S,9375,state branch,80.1,82.7 78.0 80.8 79.7 79.3
+erpcore_p3,Chiku-3S,9375,location branch,80.01,82.9 76.7 81.1 79.8 79.5
+erpcore_p3,Chiku-3S,9375,three branches,81.27,84.7 78.1 82.5 81.1 79.9
+erpcore_p3,Chiku-3S,9375,signal + three branches,81.3,85.0 78.1 82.9 80.7 79.8
+erpcore_p3,"Chiku-3S, average reference",3125,event branch,77.43,81.2 75.0 78.6 76.5 75.8
+erpcore_p3,"Chiku-3S, average reference",3125,state branch,78.86,82.5 76.1 79.7 78.5 77.4
+erpcore_p3,"Chiku-3S, average reference",3125,location branch,78.31,82.4 76.2 78.4 77.6 76.9
+erpcore_p3,"Chiku-3S, average reference",3125,three branches,79.48,83.3 76.9 79.9 79.2 78.1
+erpcore_p3,"Chiku-3S, average reference",3125,signal + three branches,79.77,84.0 76.9 80.5 79.4 78.0
+erpcore_p3,"Chiku-3S, average reference",6250,event branch,78.35,81.8 75.7 80.0 77.5 76.7
+erpcore_p3,"Chiku-3S, average reference",6250,state branch,78.83,81.4 75.0 80.6 80.0 77.1
+erpcore_p3,"Chiku-3S, average reference",6250,location branch,79.34,81.8 76.4 80.3 80.4 77.8
+erpcore_p3,"Chiku-3S, average reference",6250,three branches,80.11,82.6 76.9 81.7 81.2 78.1
+erpcore_p3,"Chiku-3S, average reference",6250,signal + three branches,80.22,83.3 77.1 81.8 80.6 78.3
+erpcore_p3,"Chiku-3S, average reference",9375,event branch,78.33,82.0 76.4 78.9 77.6 76.7
+erpcore_p3,"Chiku-3S, average reference",9375,state branch,78.53,80.4 75.0 80.7 80.6 75.9
+erpcore_p3,"Chiku-3S, average reference",9375,location branch,79.6,80.9 76.8 81.0 81.0 78.4
+erpcore_p3,"Chiku-3S, average reference",9375,three branches,79.99,81.9 77.2 82.0 81.4 77.5
+erpcore_p3,"Chiku-3S, average reference",9375,signal + three branches,80.18,82.7 77.2 82.0 81.2 77.8
+erpcore_lrp,signal features,,S,64.94,61.9 71.5 64.8 62.3 64.2
+erpcore_lrp,signal features,,E,85.19,86.3 88.4 83.3 86.0 81.9
+erpcore_lrp,signal features,,L,56.79,55.4 57.3 58.4 54.1 58.7
+erpcore_lrp,signal features,,E+L,85.34,86.2 88.6 83.7 86.1 82.1
+erpcore_lrp,signal features,,S+E+L,85.89,86.4 89.6 84.0 86.6 82.8
+erpcore_lrp,Chiku-L,,original,81.24,81.4 84.6 79.2 82.4 78.7
+erpcore_lrp,Chiku-L,,aligned,78.59,76.9 85.0 76.1 78.4 76.5
+erpcore_lrp,Chiku-L,,both views,82.47,82.0 87.1 79.8 83.5 80.0
+erpcore_lrp,Chiku-L,,signal + original,86.7,87.6 90.2 84.6 87.5 83.6
+erpcore_lrp,Chiku-L,,signal + both views,86.82,87.4 90.6 84.5 87.6 83.9
+erpcore_lrp,Flat-Wave M,,original,84.0,84.3 88.2 83.8 84.8 78.9
+erpcore_lrp,Flat-Wave M,,aligned,82.22,79.0 88.9 81.0 82.6 79.6
+erpcore_lrp,Flat-Wave M,,both views,84.87,84.0 89.7 84.4 85.9 80.4
+erpcore_lrp,Flat-Wave M,,signal + original,86.93,87.8 90.9 85.7 87.7 82.6
+erpcore_lrp,Flat-Wave M,,signal + both views,87.07,87.2 91.3 85.7 88.0 83.0
+erpcore_lrp,Chiku-3S small,,event branch,83.68,82.6 87.9 82.2 84.4 81.2
+erpcore_lrp,Chiku-3S small,,state branch,81.9,79.5 85.4 81.2 82.8 80.5
+erpcore_lrp,Chiku-3S small,,location branch,82.84,81.7 87.6 80.6 83.9 80.4
+erpcore_lrp,Chiku-3S small,,three branches,84.03,82.8 88.2 82.6 84.9 81.6
+erpcore_lrp,Chiku-3S small,,signal + three branches,87.26,87.3 91.2 85.3 88.0 84.5
+erpcore_lrp,"Chiku-3S small, average reference",,event branch,83.18,81.8 86.9 81.9 84.3 81.1
+erpcore_lrp,"Chiku-3S small, average reference",,state branch,80.6,77.8 84.3 79.1 81.8 80.1
+erpcore_lrp,"Chiku-3S small, average reference",,location branch,83.12,81.3 87.4 80.9 85.7 80.3
+erpcore_lrp,"Chiku-3S small, average reference",,three branches,83.6,81.9 87.4 81.9 85.4 81.4
+erpcore_lrp,"Chiku-3S small, average reference",,signal + three branches,87.1,87.1 91.0 84.8 88.2 84.4
+erpcore_lrp,Chiku-3S,12500,event branch,84.85,83.1 89.0 82.5 87.4 82.3
+erpcore_lrp,Chiku-3S,12500,state branch,82.59,81.0 84.5 80.8 85.7 81.0
+erpcore_lrp,Chiku-3S,12500,location branch,82.9,81.4 86.6 82.6 84.2 79.6
+erpcore_lrp,Chiku-3S,12500,three branches,85.47,84.1 88.8 83.9 88.1 82.4
+erpcore_lrp,Chiku-3S,12500,signal + three branches,87.68,87.6 91.0 86.0 89.5 84.3
+erpcore_lrp,"Chiku-3S, average reference",12500,event branch,84.09,82.8 87.8 82.4 85.4 82.1
+erpcore_lrp,"Chiku-3S, average reference",12500,state branch,83.05,81.0 85.8 80.5 86.9 81.1
+erpcore_lrp,"Chiku-3S, average reference",12500,location branch,83.43,82.0 86.7 81.6 86.3 80.5
+erpcore_lrp,"Chiku-3S, average reference",12500,three branches,85.23,84.0 88.4 83.0 87.9 82.8
+erpcore_lrp,"Chiku-3S, average reference",12500,signal + three branches,87.74,87.8 91.2 85.5 89.5 84.7
+erpcore_lrp,AXON,,original,85.26,86.8 87.2 83.9 86.6 81.8
+erpcore_lrp,AXON,,aligned,86.51,84.9 90.4 85.5 88.3 83.4
+erpcore_lrp,AXON,,both views,87.32,86.9 90.3 86.2 89.1 84.0
+erpcore_lrp,AXON,,signal + original,87.45,88.4 90.3 85.9 88.6 84.0
+erpcore_lrp,AXON,,signal + both views,88.32,88.6 91.5 86.8 89.9 84.8
+erpcore_lrp,PRATIBHA-2,,original,82.36,82.8 84.4 80.1 85.9 78.7
+erpcore_lrp,PRATIBHA-2,,aligned,83.4,83.3 87.8 80.3 84.4 81.3
+erpcore_lrp,PRATIBHA-2,,both views,84.95,85.4 88.0 82.0 87.4 82.0
+erpcore_lrp,PRATIBHA-2,,signal + original,86.71,87.7 89.7 84.3 88.5 83.4
+erpcore_lrp,PRATIBHA-2,,signal + both views,87.5,88.6 90.7 84.5 89.2 84.5
+erpcore_lrp,Chiku-3S,3125,event branch,84.13,83.3 88.7 81.7 86.1 80.8
+erpcore_lrp,Chiku-3S,3125,state branch,82.8,80.4 86.3 81.8 84.6 80.8
+erpcore_lrp,Chiku-3S,3125,location branch,83.05,82.8 87.2 81.8 84.8 78.6
+erpcore_lrp,Chiku-3S,3125,three branches,84.83,84.0 89.0 83.0 86.9 81.2
+erpcore_lrp,Chiku-3S,3125,signal + three branches,87.43,87.7 91.3 85.5 88.8 83.9
+erpcore_lrp,Chiku-3S,6250,event branch,84.56,83.6 88.3 82.6 87.0 81.4
+erpcore_lrp,Chiku-3S,6250,state branch,82.57,80.8 86.0 79.6 86.3 80.1
+erpcore_lrp,Chiku-3S,6250,location branch,83.55,83.0 87.8 82.1 85.1 79.6
+erpcore_lrp,Chiku-3S,6250,three branches,85.36,84.6 89.2 83.4 87.8 81.7
+erpcore_lrp,Chiku-3S,6250,signal + three branches,87.69,88.0 91.3 85.7 89.3 84.1
+erpcore_lrp,Chiku-3S,9375,event branch,84.99,83.4 89.2 82.6 87.3 82.4
+erpcore_lrp,Chiku-3S,9375,state branch,83.22,81.4 86.0 80.6 86.3 81.8
+erpcore_lrp,Chiku-3S,9375,location branch,83.33,82.2 87.9 82.3 84.3 80.0
+erpcore_lrp,Chiku-3S,9375,three branches,85.76,84.6 89.4 83.7 88.2 82.9
+erpcore_lrp,Chiku-3S,9375,signal + three branches,87.84,87.9 91.3 85.8 89.5 84.6
+erpcore_lrp,"Chiku-3S, average reference",3125,event branch,83.69,82.4 87.8 81.7 85.3 81.2
+erpcore_lrp,"Chiku-3S, average reference",3125,state branch,82.77,81.2 86.8 80.9 84.7 80.2
+erpcore_lrp,"Chiku-3S, average reference",3125,location branch,83.33,81.3 87.0 82.9 84.8 80.6
+erpcore_lrp,"Chiku-3S, average reference",3125,three branches,84.5,83.1 88.6 83.0 86.1 81.7
+erpcore_lrp,"Chiku-3S, average reference",3125,signal + three branches,87.4,87.6 91.2 85.5 88.5 84.2
+erpcore_lrp,"Chiku-3S, average reference",6250,event branch,83.82,82.7 87.6 81.8 85.5 81.5
+erpcore_lrp,"Chiku-3S, average reference",6250,state branch,82.67,81.2 86.2 79.7 85.7 80.5
+erpcore_lrp,"Chiku-3S, average reference",6250,location branch,83.72,81.4 86.5 82.7 87.0 81.0
+erpcore_lrp,"Chiku-3S, average reference",6250,three branches,85.03,83.6 88.5 82.9 87.7 82.4
+erpcore_lrp,"Chiku-3S, average reference",6250,signal + three branches,87.64,87.7 91.1 85.4 89.5 84.6
+erpcore_lrp,"Chiku-3S, average reference",9375,event branch,83.93,83.1 87.6 81.8 85.4 81.7
+erpcore_lrp,"Chiku-3S, average reference",9375,state branch,82.81,81.0 86.4 79.7 86.4 80.5
+erpcore_lrp,"Chiku-3S, average reference",9375,location branch,83.54,82.7 86.7 81.1 86.6 80.6
+erpcore_lrp,"Chiku-3S, average reference",9375,three branches,85.12,84.1 88.6 82.4 88.0 82.5
+erpcore_lrp,"Chiku-3S, average reference",9375,signal + three branches,87.66,87.9 91.3 85.1 89.4 84.5
+erpcore_n2pc,signal features,,S,58.01,52.4 60.1 61.4 57.9 58.3
+erpcore_n2pc,signal features,,E,66.69,63.6 68.5 68.5 69.9 62.9
+erpcore_n2pc,signal features,,L,54.39,53.4 53.8 54.1 55.3 55.3
+erpcore_n2pc,signal features,,E+L,67.0,63.7 68.1 69.1 70.2 64.0
+erpcore_n2pc,signal features,,S+E+L,67.09,61.5 68.7 69.8 70.0 65.4
+erpcore_n2pc,Chiku-L,,original,63.08,64.0 62.2 60.7 64.6 64.0
+erpcore_n2pc,Chiku-L,,aligned,60.11,59.9 60.2 60.0 61.6 58.9
+erpcore_n2pc,Chiku-L,,both views,63.33,63.9 62.5 61.3 64.9 64.1
+erpcore_n2pc,Chiku-L,,signal + original,67.01,64.4 67.7 66.1 70.5 66.3
+erpcore_n2pc,Chiku-L,,signal + both views,67.0,64.4 67.7 66.1 70.5 66.2
+erpcore_n2pc,Flat-Wave M,,original,65.47,63.5 64.4 69.3 65.1 65.1
+erpcore_n2pc,Flat-Wave M,,aligned,62.63,60.4 61.8 64.6 63.5 62.8
+erpcore_n2pc,Flat-Wave M,,both views,65.57,63.5 64.5 69.5 65.2 65.1
+erpcore_n2pc,Flat-Wave M,,signal + original,67.66,64.1 67.7 71.7 68.6 66.2
+erpcore_n2pc,Flat-Wave M,,signal + both views,67.6,64.1 67.7 71.7 68.5 66.0
+erpcore_n2pc,Chiku-3S small,,event branch,63.28,61.6 62.9 65.7 63.5 62.8
+erpcore_n2pc,Chiku-3S small,,state branch,61.5,61.8 60.1 63.1 63.3 59.3
+erpcore_n2pc,Chiku-3S small,,location branch,63.07,63.1 62.5 63.1 64.8 61.9
+erpcore_n2pc,Chiku-3S small,,three branches,63.03,62.0 63.0 63.6 64.8 61.8
+erpcore_n2pc,Chiku-3S small,,signal + three branches,66.5,62.8 67.6 67.5 69.8 64.8
+erpcore_n2pc,"Chiku-3S small, average reference",,event branch,62.13,61.2 61.8 64.8 60.8 62.1
+erpcore_n2pc,"Chiku-3S small, average reference",,state branch,60.4,58.4 61.7 61.3 61.3 59.3
+erpcore_n2pc,"Chiku-3S small, average reference",,location branch,62.49,61.8 62.5 63.9 61.7 62.5
+erpcore_n2pc,"Chiku-3S small, average reference",,three branches,62.67,62.0 62.8 64.2 61.8 62.6
+erpcore_n2pc,"Chiku-3S small, average reference",,signal + three branches,67.0,63.2 68.2 68.8 69.1 65.8
+erpcore_n2pc,Chiku-3S,12500,event branch,65.89,65.5 66.4 66.4 67.6 63.6
+erpcore_n2pc,Chiku-3S,12500,state branch,62.04,60.9 62.8 61.7 63.6 61.3
+erpcore_n2pc,Chiku-3S,12500,location branch,64.02,64.4 64.2 64.5 64.9 62.1
+erpcore_n2pc,Chiku-3S,12500,three branches,66.15,66.0 66.6 66.5 67.9 63.8
+erpcore_n2pc,Chiku-3S,12500,signal + three branches,68.03,65.8 69.1 68.9 71.3 65.1
+erpcore_n2pc,"Chiku-3S, average reference",12500,event branch,64.11,62.6 63.9 66.6 64.6 62.8
+erpcore_n2pc,"Chiku-3S, average reference",12500,state branch,61.65,60.8 61.8 63.0 62.0 60.7
+erpcore_n2pc,"Chiku-3S, average reference",12500,location branch,63.0,61.8 65.0 65.7 61.3 61.3
+erpcore_n2pc,"Chiku-3S, average reference",12500,three branches,64.33,63.1 64.8 66.9 63.9 62.9
+erpcore_n2pc,"Chiku-3S, average reference",12500,signal + three branches,67.29,63.9 68.3 69.6 69.4 65.2
+erpcore_n2pc,AXON,,original,65.1,63.6 64.0 67.1 65.7 65.1
+erpcore_n2pc,AXON,,aligned,65.0,63.0 65.1 67.2 66.3 63.4
+erpcore_n2pc,AXON,,both views,66.3,64.7 65.8 68.6 67.0 65.4
+erpcore_n2pc,AXON,,signal + original,67.7,64.2 67.6 70.4 69.8 66.5
+erpcore_n2pc,AXON,,signal + both views,67.8,64.5 67.9 70.2 69.9 66.6
+erpcore_n2pc,PRATIBHA-2,,original,64.23,63.3 64.0 65.2 65.1 63.4
+erpcore_n2pc,PRATIBHA-2,,aligned,61.07,60.0 59.5 61.6 60.9 63.4
+erpcore_n2pc,PRATIBHA-2,,both views,64.55,63.6 64.0 65.6 64.9 64.7
+erpcore_n2pc,PRATIBHA-2,,signal + original,67.63,64.3 68.4 69.6 70.0 65.9
+erpcore_n2pc,PRATIBHA-2,,signal + both views,67.46,64.3 68.2 69.5 69.6 65.7
+erpcore_n2pc,Chiku-3S,3125,event branch,64.31,63.9 64.6 65.0 64.9 63.0
+erpcore_n2pc,Chiku-3S,3125,state branch,63.39,62.3 63.9 63.4 63.9 63.5
+erpcore_n2pc,Chiku-3S,3125,location branch,62.37,62.9 62.6 61.7 63.1 61.6
+erpcore_n2pc,Chiku-3S,3125,three branches,64.54,64.0 65.1 64.6 65.4 63.6
+erpcore_n2pc,Chiku-3S,3125,signal + three branches,67.29,64.0 68.7 68.1 69.9 65.7
+erpcore_n2pc,Chiku-3S,6250,event branch,65.43,64.5 66.5 65.4 67.1 63.6
+erpcore_n2pc,Chiku-3S,6250,state branch,62.11,60.3 62.7 62.4 63.1 62.1
+erpcore_n2pc,Chiku-3S,6250,location branch,63.5,63.8 64.9 63.8 64.8 60.3
+erpcore_n2pc,Chiku-3S,6250,three branches,65.47,64.5 66.7 65.6 67.5 63.1
+erpcore_n2pc,Chiku-3S,6250,signal + three branches,67.56,64.7 69.1 68.5 70.8 64.6
+erpcore_n2pc,Chiku-3S,9375,event branch,65.77,65.7 66.5 65.6 67.5 63.5
+erpcore_n2pc,Chiku-3S,9375,state branch,62.5,60.9 63.7 62.2 63.3 62.4
+erpcore_n2pc,Chiku-3S,9375,location branch,63.7,63.7 64.8 64.1 64.3 61.6
+erpcore_n2pc,Chiku-3S,9375,three branches,65.75,65.7 66.9 65.7 67.1 63.3
+erpcore_n2pc,Chiku-3S,9375,signal + three branches,67.78,65.5 69.2 68.4 70.8 64.9
+erpcore_n2pc,"Chiku-3S, average reference",3125,event branch,63.86,62.6 64.7 64.5 64.1 63.3
+erpcore_n2pc,"Chiku-3S, average reference",3125,state branch,61.74,61.5 62.2 62.2 61.0 61.8
+erpcore_n2pc,"Chiku-3S, average reference",3125,location branch,62.8,61.8 62.4 64.0 63.6 62.3
+erpcore_n2pc,"Chiku-3S, average reference",3125,three branches,63.77,62.9 64.2 64.6 63.6 63.6
+erpcore_n2pc,"Chiku-3S, average reference",3125,signal + three branches,67.07,63.6 68.2 68.5 69.4 65.7
+erpcore_n2pc,"Chiku-3S, average reference",6250,event branch,64.09,61.8 64.8 65.6 64.7 63.6
+erpcore_n2pc,"Chiku-3S, average reference",6250,state branch,61.71,60.9 62.4 62.4 61.3 61.6
+erpcore_n2pc,"Chiku-3S, average reference",6250,location branch,62.96,61.5 64.1 64.2 63.2 61.9
+erpcore_n2pc,"Chiku-3S, average reference",6250,three branches,64.14,62.5 65.1 65.3 64.3 63.5
+erpcore_n2pc,"Chiku-3S, average reference",6250,signal + three branches,67.17,63.6 68.7 68.4 69.6 65.5
+erpcore_n2pc,"Chiku-3S, average reference",9375,event branch,64.23,63.0 63.7 66.2 65.2 63.0
+erpcore_n2pc,"Chiku-3S, average reference",9375,state branch,62.04,61.8 62.4 62.7 62.0 61.3
+erpcore_n2pc,"Chiku-3S, average reference",9375,location branch,63.27,61.6 64.9 66.0 62.4 61.5
+erpcore_n2pc,"Chiku-3S, average reference",9375,three branches,64.56,63.6 64.8 66.8 64.4 63.2
+erpcore_n2pc,"Chiku-3S, average reference",9375,signal + three branches,67.37,64.2 68.3 69.4 69.6 65.3
+bcic2a,signal features,,S,41.69,35.4 39.8 32.3 37.0 53.3 32.8 61.3
+bcic2a,signal features,,E,56.1,61.3 54.9 64.1 52.8 59.5 47.9 52.3
+bcic2a,signal features,,L,48.31,53.6 43.2 41.8 45.3 60.9 27.6 65.6
+bcic2a,signal features,,E+L,62.35,71.0 62.3 59.5 56.2 74.7 43.4 69.3
+bcic2a,signal features,,S+E+L,62.45,71.5 62.0 59.0 55.7 74.3 43.8 70.8
+bcic2a,Chiku-L,,original,54.34,60.9 47.6 46.0 47.9 67.0 40.8 70.1
+bcic2a,Chiku-L,,aligned,48.69,55.2 42.7 42.9 40.5 61.6 34.5 63.4
+bcic2a,Chiku-L,,both views,52.21,55.4 45.7 43.2 47.2 68.4 38.0 67.5
+bcic2a,Chiku-L,,signal + original,64.14,74.7 62.5 60.1 56.2 76.0 45.5 74.0
+bcic2a,Chiku-L,,signal + both views,64.24,74.5 62.7 58.7 57.1 76.7 46.4 73.6
+bcic2a,Flat-Wave M,,original,53.0,59.9 51.2 45.5 44.8 64.2 43.6 61.8
+bcic2a,Flat-Wave M,,aligned,52.6,58.0 49.7 49.0 43.6 66.3 38.2 63.5
+bcic2a,Flat-Wave M,,both views,54.64,59.7 51.9 49.3 48.4 68.4 42.0 62.7
+bcic2a,Flat-Wave M,,signal + original,63.07,71.7 60.6 60.1 56.2 75.7 46.2 71.0
+bcic2a,Flat-Wave M,,signal + both views,63.39,71.2 60.9 60.8 56.8 76.6 45.8 71.7
+bcic2a,Chiku-3S small,,event branch,56.92,63.9 50.2 54.3 48.6 74.3 39.1 68.1
+bcic2a,Chiku-3S small,,state branch,52.36,57.1 47.9 50.7 44.8 63.2 36.6 66.1
+bcic2a,Chiku-3S small,,location branch,55.98,62.3 49.7 52.8 47.4 70.8 41.0 67.9
+bcic2a,Chiku-3S small,,three branches,55.03,59.9 51.0 47.6 48.8 72.6 39.4 66.0
+bcic2a,Chiku-3S small,,signal + three branches,63.54,72.7 62.3 59.4 55.0 78.1 44.3 72.9
+bcic2a,"Chiku-3S small, average reference",,event branch,57.86,64.2 55.0 54.7 50.2 72.4 41.3 67.2
+bcic2a,"Chiku-3S small, average reference",,state branch,52.46,53.3 49.0 49.1 45.8 65.8 38.7 65.5
+bcic2a,"Chiku-3S small, average reference",,location branch,54.81,60.6 49.7 51.7 46.5 69.4 38.7 67.0
+bcic2a,"Chiku-3S small, average reference",,three branches,55.85,60.9 53.6 53.1 48.6 71.2 39.2 64.2
+bcic2a,"Chiku-3S small, average reference",,signal + three branches,64.26,73.8 63.5 60.1 56.1 78.8 44.8 72.7
+bcic2a,Chiku-3S,12500,event branch,58.68,65.6 52.4 56.4 48.4 74.5 44.1 69.3
+bcic2a,Chiku-3S,12500,state branch,55.68,57.8 51.4 51.7 45.5 69.8 43.9 69.6
+bcic2a,Chiku-3S,12500,location branch,57.02,65.8 49.1 54.2 47.9 70.0 41.5 70.7
+bcic2a,Chiku-3S,12500,three branches,58.61,63.2 53.1 54.9 48.4 74.8 44.8 71.0
+bcic2a,Chiku-3S,12500,signal + three branches,65.08,75.0 63.5 62.0 56.2 78.8 45.3 74.7
+bcic2a,AXON,,original,56.4,67.5 53.3 50.7 50.3 67.7 43.2 62.0
+bcic2a,AXON,,aligned,59.25,68.9 52.8 53.6 55.0 71.9 41.1 71.4
+bcic2a,AXON,,both views,61.56,71.2 55.6 60.8 53.3 73.3 46.5 70.3
+bcic2a,AXON,,signal + original,63.99,74.1 62.7 61.5 55.4 75.7 46.4 72.2
+bcic2a,AXON,,signal + both views,64.36,74.5 62.3 61.1 56.6 77.8 45.1 73.1
+bcic2a,PRATIBHA-2,,original,58.93,68.9 56.8 56.8 51.0 68.2 45.0 65.8
+bcic2a,PRATIBHA-2,,aligned,59.92,63.5 54.3 57.1 53.3 75.3 42.7 73.1
+bcic2a,PRATIBHA-2,,both views,61.86,70.0 54.0 59.4 53.1 76.7 45.1 74.7
+bcic2a,PRATIBHA-2,,signal + original,64.24,75.5 62.8 61.5 56.9 76.2 45.0 71.7
+bcic2a,PRATIBHA-2,,signal + both views,65.53,73.3 62.0 62.0 59.7 79.3 46.9 75.5
+bcic2a,"Chiku-3S, average reference",12500,event branch,57.44,66.0 51.4 54.7 49.1 68.4 43.8 68.8
+bcic2a,"Chiku-3S, average reference",12500,state branch,55.23,60.8 49.5 50.7 46.2 70.1 42.7 66.7
+bcic2a,"Chiku-3S, average reference",12500,location branch,57.42,66.5 48.1 54.9 49.1 72.0 39.9 71.4
+bcic2a,"Chiku-3S, average reference",12500,three branches,57.47,63.4 51.2 51.4 49.5 72.9 43.9 70.0
+bcic2a,"Chiku-3S, average reference",12500,signal + three branches,65.18,74.0 63.0 61.1 56.9 78.8 47.2 75.2
+bcic2a,Chiku-3S,3125,event branch,59.05,67.0 51.6 58.7 48.3 74.3 44.6 68.9
+bcic2a,Chiku-3S,3125,state branch,55.68,59.0 53.0 55.2 45.5 65.6 39.6 71.9
+bcic2a,Chiku-3S,3125,location branch,57.09,64.1 50.2 52.4 47.9 70.8 42.2 72.0
+bcic2a,Chiku-3S,3125,three branches,57.54,64.4 51.4 52.8 48.1 75.5 43.4 67.2
+bcic2a,Chiku-3S,3125,signal + three branches,64.81,74.0 61.8 61.6 57.1 80.0 46.0 73.1
+bcic2a,Chiku-3S,6250,event branch,58.88,67.2 50.9 56.1 49.1 74.7 45.5 68.8
+bcic2a,Chiku-3S,6250,state branch,56.94,61.3 53.6 54.0 47.9 68.6 41.8 71.4
+bcic2a,Chiku-3S,6250,location branch,57.66,63.4 50.3 55.6 49.1 74.7 41.5 69.1
+bcic2a,Chiku-3S,6250,three branches,58.04,62.3 50.2 53.6 50.5 76.6 43.4 69.6
+bcic2a,Chiku-3S,6250,signal + three branches,65.05,72.0 62.0 61.8 58.2 79.9 47.2 74.3
+bcic2a,Chiku-3S,9375,event branch,59.2,66.8 52.6 57.1 49.7 73.6 45.0 69.6
+bcic2a,Chiku-3S,9375,state branch,56.35,59.7 51.4 53.1 47.9 67.4 43.9 71.0
+bcic2a,Chiku-3S,9375,location branch,57.79,66.5 48.1 55.9 48.6 71.7 42.7 71.0
+bcic2a,Chiku-3S,9375,three branches,58.04,63.5 51.4 53.8 49.7 75.7 43.2 68.9
+bcic2a,Chiku-3S,9375,signal + three branches,65.05,73.8 63.4 62.3 56.9 78.6 46.2 74.1
+bcic2a,"Chiku-3S, average reference",3125,event branch,57.99,66.1 50.5 54.9 47.9 73.3 45.3 67.9
+bcic2a,"Chiku-3S, average reference",3125,state branch,55.46,58.5 50.0 51.0 45.8 69.8 41.0 72.0
+bcic2a,"Chiku-3S, average reference",3125,location branch,57.76,63.4 51.4 52.4 49.0 75.3 42.5 70.3
+bcic2a,"Chiku-3S, average reference",3125,three branches,56.65,61.5 50.9 51.7 48.3 75.0 42.2 67.0
+bcic2a,"Chiku-3S, average reference",3125,signal + three branches,64.14,73.4 63.4 59.0 56.8 79.5 44.4 72.4
+bcic2a,"Chiku-3S, average reference",6250,event branch,57.61,63.0 51.7 57.5 47.4 69.8 45.8 68.1
+bcic2a,"Chiku-3S, average reference",6250,state branch,54.66,61.6 48.8 51.4 46.5 66.5 39.9 67.9
+bcic2a,"Chiku-3S, average reference",6250,location branch,58.66,65.1 51.0 56.2 48.8 73.4 43.9 72.0
+bcic2a,"Chiku-3S, average reference",6250,three branches,57.22,63.5 49.3 52.8 47.6 72.4 46.7 68.2
+bcic2a,"Chiku-3S, average reference",6250,signal + three branches,64.51,72.6 63.2 60.9 56.1 78.5 45.5 74.8
+bcic2a,"Chiku-3S, average reference",9375,event branch,57.49,65.5 51.9 53.8 49.0 69.3 45.0 68.1
+bcic2a,"Chiku-3S, average reference",9375,state branch,55.68,62.7 47.2 51.2 49.0 70.3 42.4 67.0
+bcic2a,"Chiku-3S, average reference",9375,location branch,57.99,65.1 52.6 55.4 47.9 70.8 41.8 72.2
+bcic2a,"Chiku-3S, average reference",9375,three branches,58.06,63.7 53.8 54.2 48.3 72.2 44.6 69.6
+bcic2a,"Chiku-3S, average reference",9375,signal + three branches,64.91,74.0 62.5 61.6 58.2 78.5 45.7 74.0
+physiomi,signal features,,S,39.11,37.7 37.2 43.8 38.3 38.5
+physiomi,signal features,,E,52.36,50.1 50.3 56.2 50.2 55.0
+physiomi,signal features,,L,41.82,39.7 40.7 44.6 42.3 41.8
+physiomi,signal features,,E+L,56.37,53.8 53.5 60.0 55.2 59.4
+physiomi,signal features,,S+E+L,56.53,53.9 54.4 61.1 54.1 59.2
+physiomi,Chiku-L,,original,51.97,48.8 49.1 57.7 49.6 54.6
+physiomi,Chiku-L,,aligned,46.21,44.4 43.6 50.7 44.6 47.8
+physiomi,Chiku-L,,both views,53.19,50.4 50.9 59.4 50.6 54.6
+physiomi,Chiku-L,,signal + original,59.63,56.2 57.6 66.2 57.2 61.1
+physiomi,Chiku-L,,signal + both views,59.7,56.4 58.1 65.0 57.2 61.7
+physiomi,Flat-Wave M,,original,54.38,48.3 52.8 59.9 51.7 59.3
+physiomi,Flat-Wave M,,aligned,53.95,51.2 53.5 59.1 50.0 56.0
+physiomi,Flat-Wave M,,both views,57.13,52.8 56.4 62.1 54.3 60.1
+physiomi,Flat-Wave M,,signal + original,59.62,54.9 57.6 65.5 58.2 61.9
+physiomi,Flat-Wave M,,signal + both views,60.48,56.6 59.7 65.5 57.2 63.4
+physiomi,Chiku-3S small,,event branch,55.31,50.1 53.8 61.1 54.1 57.5
+physiomi,Chiku-3S small,,state branch,54.23,50.3 51.9 58.8 53.0 57.3
+physiomi,Chiku-3S small,,location branch,54.98,50.5 52.5 60.4 53.8 57.7
+physiomi,Chiku-3S small,,three branches,57.26,52.6 53.9 64.1 56.0 59.7
+physiomi,Chiku-3S small,,signal + three branches,60.87,58.0 58.5 66.0 59.0 62.9
+physiomi,"Chiku-3S small, average reference",,event branch,55.06,51.4 53.9 60.2 54.8 54.9
+physiomi,"Chiku-3S small, average reference",,state branch,54.64,51.4 53.2 59.1 53.3 56.2
+physiomi,"Chiku-3S small, average reference",,location branch,54.92,51.0 53.0 60.6 53.0 57.0
+physiomi,"Chiku-3S small, average reference",,three branches,56.39,52.4 53.9 61.2 55.3 59.1
+physiomi,"Chiku-3S small, average reference",,signal + three branches,60.28,57.1 58.1 65.3 59.3 61.5
+physiomi,Chiku-3S,12500,event branch,56.56,51.4 56.1 60.6 56.4 58.4
+physiomi,Chiku-3S,12500,state branch,56.67,51.9 55.5 61.6 54.9 59.5
+physiomi,Chiku-3S,12500,location branch,56.31,51.3 54.6 59.6 55.8 60.2
+physiomi,Chiku-3S,12500,three branches,58.93,53.7 57.8 63.5 57.6 62.2
+physiomi,Chiku-3S,12500,signal + three branches,61.58,57.5 60.2 67.0 60.5 62.7
+physiomi,"Chiku-3S, average reference",12500,event branch,55.63,51.1 53.5 59.5 55.6 58.5
+physiomi,"Chiku-3S, average reference",12500,state branch,55.95,51.9 54.7 59.4 54.7 59.0
+physiomi,"Chiku-3S, average reference",12500,location branch,55.76,49.8 54.9 60.3 56.2 57.6
+physiomi,"Chiku-3S, average reference",12500,three branches,58.25,53.9 56.2 62.3 58.9 60.1
+physiomi,"Chiku-3S, average reference",12500,signal + three branches,61.44,57.8 60.3 65.6 61.0 62.5
+physiomi,Chiku-3S,3125,event branch,57.17,50.5 56.2 63.6 57.7 57.9
+physiomi,Chiku-3S,3125,state branch,55.92,52.5 53.5 60.2 54.7 58.7
+physiomi,Chiku-3S,3125,location branch,56.19,52.8 53.7 62.3 54.2 57.9
+physiomi,Chiku-3S,3125,three branches,58.32,54.1 56.9 63.4 56.9 60.3
+physiomi,Chiku-3S,3125,signal + three branches,61.15,57.5 59.6 67.3 59.6 61.8
+physiomi,Chiku-3S,6250,event branch,57.62,53.9 56.7 61.6 58.5 57.5
+physiomi,Chiku-3S,6250,state branch,56.3,51.6 55.0 61.5 54.6 58.8
+physiomi,Chiku-3S,6250,location branch,56.52,51.7 56.0 60.8 55.0 59.1
+physiomi,Chiku-3S,6250,three branches,58.59,54.0 57.3 62.5 58.3 60.8
+physiomi,Chiku-3S,6250,signal + three branches,61.08,56.6 61.2 65.1 60.9 61.6
+physiomi,Chiku-3S,9375,event branch,56.71,52.1 55.7 61.4 56.8 57.6
+physiomi,Chiku-3S,9375,state branch,57.45,53.1 56.3 61.7 55.9 60.2
+physiomi,Chiku-3S,9375,location branch,56.35,50.8 54.3 60.4 56.8 59.4
+physiomi,Chiku-3S,9375,three branches,59.24,53.7 58.0 64.6 57.9 62.0
+physiomi,Chiku-3S,9375,signal + three branches,61.55,58.3 59.6 66.7 60.6 62.5
+physiomi,"Chiku-3S, average reference",3125,event branch,57.16,54.6 56.1 61.2 56.2 57.8
+physiomi,"Chiku-3S, average reference",3125,state branch,56.11,53.3 54.0 61.3 53.5 58.4
+physiomi,"Chiku-3S, average reference",3125,location branch,57.23,53.5 54.4 62.3 56.9 59.0
+physiomi,"Chiku-3S, average reference",3125,three branches,58.52,54.2 56.5 64.1 57.9 59.9
+physiomi,"Chiku-3S, average reference",3125,signal + three branches,61.11,57.3 59.6 66.1 60.3 62.3
+physiomi,"Chiku-3S, average reference",6250,event branch,56.38,51.7 55.1 60.7 56.2 58.2
+physiomi,"Chiku-3S, average reference",6250,state branch,56.08,51.3 54.9 59.7 54.8 59.6
+physiomi,"Chiku-3S, average reference",6250,location branch,56.6,52.1 55.0 60.9 56.4 58.6
+physiomi,"Chiku-3S, average reference",6250,three branches,58.8,54.2 57.2 63.4 57.9 61.3
+physiomi,"Chiku-3S, average reference",6250,signal + three branches,62.01,58.5 59.8 66.3 61.7 63.6
+physiomi,"Chiku-3S, average reference",9375,event branch,56.02,51.0 53.1 60.4 55.4 60.2
+physiomi,"Chiku-3S, average reference",9375,state branch,55.37,51.2 54.4 58.6 54.2 58.5
+physiomi,"Chiku-3S, average reference",9375,location branch,56.14,49.7 54.8 60.7 57.0 58.4
+physiomi,"Chiku-3S, average reference",9375,three branches,58.76,54.0 57.3 62.8 58.7 61.1
+physiomi,"Chiku-3S, average reference",9375,signal + three branches,61.23,56.8 59.6 65.7 61.0 63.0
+physiomi,AXON,,original,61.15,57.2 60.2 68.0 58.4 62.0
+physiomi,AXON,,aligned,55.68,51.3 53.1 62.7 53.3 58.0
+physiomi,AXON,,both views,62.35,57.7 59.3 69.7 61.5 63.6
+physiomi,AXON,,signal + original,62.82,60.4 60.5 68.9 60.8 63.4
+physiomi,AXON,,signal + both views,63.29,61.0 60.8 69.6 61.1 64.0
+physiomi,PRATIBHA-2,,original,61.49,57.0 60.6 67.6 58.3 64.0
+physiomi,PRATIBHA-2,,aligned,57.77,54.6 57.0 65.2 53.6 58.4
+physiomi,PRATIBHA-2,,both views,63.25,58.9 61.2 69.8 60.6 65.8
+physiomi,PRATIBHA-2,,signal + original,63.54,61.1 62.2 69.3 60.4 64.7
+physiomi,PRATIBHA-2,,signal + both views,63.84,60.8 62.8 69.5 60.7 65.5
+tusl,signal features,,S,81.52,89.6 70.2 81.3 86.0 80.4
+tusl,signal features,,E,28.98,23.7 18.3 32.9 33.9 36.2
+tusl,signal features,,L,65.47,83.8 67.1 53.2 60.9 62.3
+tusl,signal features,,E+L,58.46,82.8 33.3 49.0 66.1 61.0
+tusl,signal features,,S+E+L,74.44,77.2 54.8 81.6 89.3 69.4
+tusl,Chiku-L,,original,84.62,91.6 79.0 89.5 95.6 67.4
+tusl,Chiku-L,,aligned,65.93,88.6 60.7 38.9 88.0 53.5
+tusl,Chiku-L,,both views,77.24,85.7 66.3 80.3 90.5 63.5
+tusl,Chiku-L,,signal + original,76.98,79.9 59.5 82.8 95.6 67.0
+tusl,Chiku-L,,signal + both views,76.68,81.9 57.9 82.8 93.7 67.0
+tusl,Flat-Wave M,,original,78.59,89.4 70.2 71.4 93.3 68.6
+tusl,Flat-Wave M,,aligned,65.1,87.7 62.3 36.1 82.4 57.0
+tusl,Flat-Wave M,,both views,76.51,90.5 62.3 69.7 94.7 65.4
+tusl,Flat-Wave M,,signal + original,76.84,90.5 57.1 81.6 91.2 63.8
+tusl,Flat-Wave M,,signal + both views,74.26,90.5 54.8 74.7 89.3 62.1
+tusl,Chiku-3S small,,event branch,59.53,69.6 49.2 51.8 65.1 61.9
+tusl,Chiku-3S small,,state branch,61.45,63.1 59.5 46.6 82.4 55.5
+tusl,Chiku-3S small,,location branch,58.81,71.6 48.4 47.9 69.0 57.1
+tusl,Chiku-3S small,,three branches,62.47,79.7 39.7 60.6 73.3 59.0
+tusl,Chiku-3S small,,signal + three branches,67.5,83.0 35.7 74.4 83.3 61.1
+tusl,"Chiku-3S small, average reference",,event branch,58.6,86.2 54.4 36.7 65.3 50.4
+tusl,"Chiku-3S small, average reference",,state branch,63.57,84.3 65.1 40.0 72.2 56.4
+tusl,"Chiku-3S small, average reference",,location branch,65.3,76.3 63.5 67.7 62.0 57.0
+tusl,"Chiku-3S small, average reference",,three branches,65.89,76.5 51.2 72.5 65.8 63.5
+tusl,"Chiku-3S small, average reference",,signal + three branches,72.96,83.8 56.3 76.2 78.2 70.2
+tusl,Chiku-3S,12500,event branch,64.72,81.9 50.4 59.3 74.2 57.7
+tusl,Chiku-3S,12500,state branch,66.33,82.3 56.7 51.4 78.3 63.0
+tusl,Chiku-3S,12500,location branch,63.39,69.6 56.7 68.1 64.9 57.6
+tusl,Chiku-3S,12500,three branches,65.63,91.8 44.8 59.6 70.9 61.1
+tusl,Chiku-3S,12500,signal + three branches,73.1,89.8 45.6 72.9 87.5 69.7
+tusl,"Chiku-3S, average reference",12500,event branch,62.53,88.6 50.0 54.0 64.2 55.9
+tusl,"Chiku-3S, average reference",12500,state branch,69.29,83.0 55.6 77.8 74.1 56.0
+tusl,"Chiku-3S, average reference",12500,location branch,57.87,84.0 42.9 38.5 67.8 56.3
+tusl,"Chiku-3S, average reference",12500,three branches,69.34,87.5 49.2 77.0 72.4 60.6
+tusl,"Chiku-3S, average reference",12500,signal + three branches,71.31,83.0 38.1 82.6 90.0 62.8
+tusl,AXON,,original,75.4,85.3 53.6 78.3 91.3 68.6
+tusl,AXON,,aligned,68.69,97.0 46.0 69.7 72.4 58.4
+tusl,AXON,,both views,75.45,90.9 55.2 79.8 84.2 67.2
+tusl,AXON,,signal + original,80.41,86.8 61.5 85.4 98.1 70.2
+tusl,AXON,,signal + both views,79.88,92.7 57.1 79.8 96.6 73.2
+tusl,PRATIBHA-2,,original,81.67,88.3 80.6 75.7 92.4 71.4
+tusl,PRATIBHA-2,,aligned,79.27,93.0 73.8 83.4 81.8 64.2
+tusl,PRATIBHA-2,,both views,84.02,91.8 80.6 80.8 93.4 73.5
+tusl,PRATIBHA-2,,signal + original,82.0,88.7 68.7 87.7 91.2 73.7
+tusl,PRATIBHA-2,,signal + both views,79.86,85.7 59.5 80.6 98.1 75.3
+tusl,Chiku-3S,3125,event branch,57.93,72.4 42.9 48.2 73.0 53.2
+tusl,Chiku-3S,3125,state branch,66.01,73.4 55.6 57.8 80.7 62.5
+tusl,Chiku-3S,3125,location branch,58.72,77.4 50.4 50.7 68.7 46.4
+tusl,Chiku-3S,3125,three branches,59.8,75.4 39.7 48.6 70.9 64.4
+tusl,Chiku-3S,3125,signal + three branches,74.35,81.9 45.6 82.4 89.3 72.5
+tusl,Chiku-3S,6250,event branch,63.42,74.1 61.1 56.8 72.3 52.8
+tusl,Chiku-3S,6250,state branch,64.6,79.7 57.1 52.4 80.7 52.9
+tusl,Chiku-3S,6250,location branch,60.91,73.3 58.3 38.5 73.6 60.9
+tusl,Chiku-3S,6250,three branches,63.18,67.9 46.8 61.1 78.7 61.4
+tusl,Chiku-3S,6250,signal + three branches,74.4,86.6 53.2 78.3 87.5 66.5
+tusl,Chiku-3S,9375,event branch,64.29,78.7 46.8 61.9 79.5 54.5
+tusl,Chiku-3S,9375,state branch,65.21,70.9 61.5 56.8 77.8 59.2
+tusl,Chiku-3S,9375,location branch,63.43,75.2 50.8 60.0 73.6 57.6
+tusl,Chiku-3S,9375,three branches,62.89,75.2 41.7 62.1 74.3 61.1
+tusl,Chiku-3S,9375,signal + three branches,75.15,87.7 47.2 80.9 90.0 70.0
+tusl,"Chiku-3S, average reference",3125,event branch,69.24,76.5 52.0 84.5 79.2 54.1
+tusl,"Chiku-3S, average reference",3125,state branch,67.63,87.5 61.9 48.8 80.5 59.5
+tusl,"Chiku-3S, average reference",3125,location branch,64.33,76.1 52.8 64.0 71.1 57.6
+tusl,"Chiku-3S, average reference",3125,three branches,67.06,87.3 51.2 62.6 75.3 58.9
+tusl,"Chiku-3S, average reference",3125,signal + three branches,73.78,90.5 45.6 90.6 79.3 62.8
+tusl,"Chiku-3S, average reference",6250,event branch,69.2,85.3 45.2 83.2 76.4 55.8
+tusl,"Chiku-3S, average reference",6250,state branch,69.28,84.2 51.6 79.3 70.2 61.1
+tusl,"Chiku-3S, average reference",6250,location branch,64.17,73.7 43.7 69.6 69.9 63.9
+tusl,"Chiku-3S, average reference",6250,three branches,70.16,81.0 45.2 84.9 78.8 60.8
+tusl,"Chiku-3S, average reference",6250,signal + three branches,73.41,84.9 40.5 86.2 86.3 69.1
+tusl,"Chiku-3S, average reference",9375,event branch,64.56,87.5 45.2 64.3 68.4 57.4
+tusl,"Chiku-3S, average reference",9375,state branch,61.97,70.7 55.6 55.2 70.6 57.7
+tusl,"Chiku-3S, average reference",9375,location branch,61.27,80.2 46.8 61.2 63.7 54.4
+tusl,"Chiku-3S, average reference",9375,three branches,68.23,86.4 51.6 69.0 69.8 64.3
+tusl,"Chiku-3S, average reference",9375,signal + three branches,70.39,83.0 36.5 81.3 88.2 63.0
+siena,signal features,,S,88.56,94.5 91.9 92.4 72.4 91.7
+siena,signal features,,E,53.44,60.8 55.1 56.2 52.0 43.1
+siena,signal features,,L,85.15,79.5 83.6 80.0 85.9 96.7
+siena,signal features,,E+L,85.06,79.8 83.6 79.6 85.9 96.4
+siena,signal features,,S+E+L,88.04,88.3 92.3 87.5 75.7 96.3
+siena,Chiku-L,,original,88.77,95.3 94.7 89.1 74.0 90.7
+siena,Chiku-L,,aligned,76.1,73.2 97.4 72.0 77.7 60.2
+siena,Chiku-L,,both views,87.51,95.7 95.3 89.3 78.7 78.5
+siena,Chiku-L,,signal + original,88.89,90.4 94.0 87.6 75.4 97.0
+siena,Chiku-L,,signal + both views,88.51,90.7 94.4 87.6 76.0 93.8
+siena,Flat-Wave M,,original,93.3,93.2 92.4 88.4 96.5 96.0
+siena,Flat-Wave M,,aligned,86.16,89.5 92.9 69.7 98.6 80.1
+siena,Flat-Wave M,,both views,92.91,93.0 92.5 85.3 97.3 96.5
+siena,Flat-Wave M,,signal + original,91.69,89.1 94.1 88.1 88.8 98.4
+siena,Flat-Wave M,,signal + both views,91.03,88.8 92.2 88.1 87.7 98.4
+siena,Chiku-3S small,,event branch,88.52,94.1 91.4 72.0 92.8 92.4
+siena,Chiku-3S small,,state branch,88.24,93.1 92.9 70.4 91.5 93.3
+siena,Chiku-3S small,,location branch,86.52,92.7 90.9 63.3 94.8 91.0
+siena,Chiku-3S small,,three branches,86.33,93.9 93.1 63.5 88.0 93.1
+siena,Chiku-3S small,,signal + three branches,86.1,88.8 95.8 66.9 81.4 97.6
+siena,"Chiku-3S small, average reference",,event branch,87.89,92.1 91.9 62.4 95.4 97.6
+siena,"Chiku-3S small, average reference",,state branch,88.65,93.9 95.6 66.1 90.1 97.5
+siena,"Chiku-3S small, average reference",,location branch,88.41,89.1 92.4 68.7 94.2 97.7
+siena,"Chiku-3S small, average reference",,three branches,85.6,86.8 88.9 66.6 90.0 95.7
+siena,"Chiku-3S small, average reference",,signal + three branches,85.1,87.1 94.6 68.5 77.9 97.3
+siena,AXON,,original,83.51,92.3 82.9 89.4 65.3 87.8
+siena,AXON,,aligned,83.94,86.7 90.5 88.5 77.9 76.1
+siena,AXON,,both views,83.63,92.3 87.0 89.4 67.2 82.2
+siena,AXON,,signal + original,87.44,89.1 91.0 88.1 72.5 96.6
+siena,AXON,,signal + both views,87.84,89.1 94.4 88.3 72.6 94.8
+siena,PRATIBHA-2,,original,86.44,95.1 85.5 90.0 67.4 94.2
+siena,PRATIBHA-2,,aligned,85.15,89.4 93.2 89.3 71.4 82.5
+siena,PRATIBHA-2,,both views,85.31,94.2 88.5 90.0 68.3 85.6
+siena,PRATIBHA-2,,signal + original,87.18,89.3 91.0 88.3 70.4 97.0
+siena,PRATIBHA-2,,signal + both views,86.67,89.2 93.4 88.3 70.6 91.7
+siena,Chiku-3S,12500,event branch,89.5,93.5 95.6 65.2 95.8 97.3
+siena,Chiku-3S,12500,state branch,88.17,92.4 96.0 65.3 93.5 93.7
+siena,Chiku-3S,12500,location branch,88.85,91.0 96.4 63.3 97.8 95.7
+siena,Chiku-3S,12500,three branches,88.12,91.9 91.6 64.8 96.3 96.0
+siena,Chiku-3S,12500,signal + three branches,86.35,90.9 94.7 67.0 82.4 96.7
+siena,"Chiku-3S, average reference",12500,event branch,90.55,92.3 95.4 71.8 96.2 97.1
+siena,"Chiku-3S, average reference",12500,state branch,86.93,91.1 96.1 60.6 93.3 93.5
+siena,"Chiku-3S, average reference",12500,location branch,90.37,92.1 96.9 71.7 94.7 96.5
+siena,"Chiku-3S, average reference",12500,three branches,89.07,92.0 93.5 66.6 96.3 97.0
+siena,"Chiku-3S, average reference",12500,signal + three branches,88.42,89.6 97.8 65.7 90.7 98.3
+siena,Chiku-3S,3125,event branch,90.65,94.1 93.9 71.9 97.3 96.1
+siena,Chiku-3S,3125,state branch,86.92,90.5 94.8 67.9 87.4 93.9
+siena,Chiku-3S,3125,location branch,90.51,93.7 94.4 69.0 98.7 96.8
+siena,Chiku-3S,3125,three branches,90.13,95.0 92.1 68.4 98.7 96.5
+siena,Chiku-3S,3125,signal + three branches,89.14,91.5 95.7 71.9 88.6 98.0
+siena,Chiku-3S,6250,event branch,90.49,94.9 94.9 69.3 97.0 96.4
+siena,Chiku-3S,6250,state branch,86.82,91.9 95.0 67.1 88.4 91.6
+siena,Chiku-3S,6250,location branch,90.54,91.3 96.7 71.9 97.9 94.9
+siena,Chiku-3S,6250,three branches,90.71,92.5 96.3 71.5 98.5 94.8
+siena,Chiku-3S,6250,signal + three branches,90.6,92.3 96.4 76.2 90.7 97.4
+siena,Chiku-3S,9375,event branch,90.06,94.2 95.9 66.0 97.0 97.2
+siena,Chiku-3S,9375,state branch,88.24,93.2 95.9 64.8 93.8 93.5
+siena,Chiku-3S,9375,location branch,89.63,90.4 96.3 67.5 98.0 95.9
+siena,Chiku-3S,9375,three branches,89.95,91.5 93.9 70.6 97.9 95.9
+siena,Chiku-3S,9375,signal + three branches,88.12,91.3 94.8 69.2 87.0 98.2
+siena,"Chiku-3S, average reference",3125,event branch,90.97,93.8 92.0 75.4 95.9 97.8
+siena,"Chiku-3S, average reference",3125,state branch,88.76,93.2 96.6 67.1 93.1 93.8
+siena,"Chiku-3S, average reference",3125,location branch,89.26,88.4 95.1 69.1 96.4 97.3
+siena,"Chiku-3S, average reference",3125,three branches,89.15,93.2 86.5 71.6 96.6 97.9
+siena,"Chiku-3S, average reference",3125,signal + three branches,90.93,88.4 94.8 80.2 92.6 98.7
+siena,"Chiku-3S, average reference",6250,event branch,91.05,93.5 95.5 72.0 96.6 97.6
+siena,"Chiku-3S, average reference",6250,state branch,88.75,94.4 95.4 65.1 97.3 91.5
+siena,"Chiku-3S, average reference",6250,location branch,89.45,92.4 94.1 68.5 96.3 95.9
+siena,"Chiku-3S, average reference",6250,three branches,89.68,93.0 92.1 69.9 96.0 97.4
+siena,"Chiku-3S, average reference",6250,signal + three branches,89.65,87.7 97.4 73.4 91.3 98.4
+siena,"Chiku-3S, average reference",9375,event branch,91.08,93.0 95.1 73.8 96.1 97.5
+siena,"Chiku-3S, average reference",9375,state branch,88.19,92.0 95.7 66.6 93.0 93.7
+siena,"Chiku-3S, average reference",9375,location branch,90.08,92.4 96.4 74.7 89.8 97.1
+siena,"Chiku-3S, average reference",9375,three branches,90.25,92.8 93.7 72.0 95.3 97.4
+siena,"Chiku-3S, average reference",9375,signal + three branches,90.56,90.0 97.7 76.1 90.5 98.4
+tusz,signal features,,S,84.92,84.3 87.7 86.2 80.2 86.1
+tusz,signal features,,E,47.93,49.3 46.5 48.7 48.2 46.9
+tusz,signal features,,L,77.11,81.2 75.4 75.8 73.8 79.4
+tusz,signal features,,E+L,77.15,81.2 75.4 75.8 73.9 79.5
+tusz,signal features,,S+E+L,85.01,85.5 87.3 85.1 80.5 86.7
+tusz,AXON,,original,85.43,84.1 85.7 85.5 85.9 86.0
+tusz,AXON,,aligned,84.3,87.9 85.4 82.5 81.5 84.2
+tusz,AXON,,both views,86.89,86.9 87.7 86.8 85.9 87.1
+tusz,AXON,,signal + original,87.14,86.3 88.5 86.6 85.9 88.3
+tusz,AXON,,signal + both views,87.75,87.7 89.5 87.3 85.7 88.5
+tusz,PRATIBHA-2,,original,88.48,87.4 88.1 89.5 87.9 89.4
+tusz,PRATIBHA-2,,aligned,88.38,89.9 89.1 86.7 85.7 90.4
+tusz,PRATIBHA-2,,both views,89.87,89.7 90.5 89.7 88.2 91.3
+tusz,PRATIBHA-2,,signal + original,89.12,88.2 89.7 89.4 87.9 90.4
+tusz,PRATIBHA-2,,signal + both views,90.03,89.7 91.2 89.7 88.0 91.6
+tusz,Chiku-L,,original,90.73,92.0 91.2 90.2 87.6 92.6
+tusz,Chiku-L,,aligned,84.34,87.5 84.7 82.5 80.9 86.1
+tusz,Chiku-L,,both views,90.81,92.2 91.5 89.9 87.6 92.8
+tusz,Chiku-L,,signal + original,90.62,91.8 91.4 89.8 87.5 92.7
+tusz,Chiku-L,,signal + both views,90.65,91.9 91.6 89.7 87.5 92.7
+tusz,Flat-Wave M,,original,88.3,90.3 91.2 89.0 81.0 90.1
+tusz,Flat-Wave M,,aligned,82.63,85.6 86.1 80.5 77.2 83.7
+tusz,Flat-Wave M,,both views,88.26,90.5 91.4 88.4 81.0 90.1
+tusz,Flat-Wave M,,signal + original,88.46,89.4 91.8 89.2 81.6 90.3
+tusz,Flat-Wave M,,signal + both views,88.34,89.5 91.8 88.9 81.6 89.9
+tusz,Chiku-3S small,,event branch,86.32,87.1 87.8 85.5 82.7 88.5
+tusz,Chiku-3S small,,state branch,87.25,90.3 87.7 86.4 85.7 86.1
+tusz,Chiku-3S small,,location branch,87.46,89.0 88.4 85.8 85.6 88.5
+tusz,Chiku-3S small,,three branches,87.86,90.4 88.5 86.6 85.9 87.9
+tusz,Chiku-3S small,,signal + three branches,88.45,90.0 89.7 87.6 86.0 88.9
+tusz,"Chiku-3S small, average reference",,event branch,87.85,90.2 88.4 86.8 85.7 88.2
+tusz,"Chiku-3S small, average reference",,state branch,88.84,91.9 89.2 88.0 85.4 89.8
+tusz,"Chiku-3S small, average reference",,location branch,87.87,90.5 88.5 86.0 85.1 89.3
+tusz,"Chiku-3S small, average reference",,three branches,88.9,91.9 89.3 87.9 85.4 90.0
+tusz,"Chiku-3S small, average reference",,signal + three branches,88.97,90.8 90.4 88.2 85.3 90.2
+tusz,Chiku-3S,12500,event branch,88.57,88.6 90.0 87.9 85.9 90.5
+tusz,Chiku-3S,12500,state branch,89.7,91.7 89.0 89.7 86.1 91.9
+tusz,Chiku-3S,12500,location branch,87.31,87.7 87.4 85.7 85.6 90.1
+tusz,Chiku-3S,12500,three branches,89.66,91.0 89.5 89.2 86.5 92.2
+tusz,Chiku-3S,12500,signal + three branches,89.75,90.6 89.8 89.6 86.6 92.1
+tusz,"Chiku-3S, average reference",12500,event branch,89.04,90.3 90.3 88.9 84.9 90.9
+tusz,"Chiku-3S, average reference",12500,state branch,89.99,90.9 90.6 90.7 86.1 91.7
+tusz,"Chiku-3S, average reference",12500,location branch,88.99,89.8 90.2 87.2 86.1 91.7
+tusz,"Chiku-3S, average reference",12500,three branches,90.25,91.2 91.1 90.1 86.7 92.1
+tusz,"Chiku-3S, average reference",12500,signal + three branches,90.14,90.9 91.4 89.9 86.8 91.8
+tusz,Chiku-3S,3125,event branch,87.64,88.7 88.3 87.3 84.5 89.4
+tusz,Chiku-3S,3125,state branch,87.93,89.8 88.1 88.4 84.5 88.8
+tusz,Chiku-3S,3125,location branch,87.81,88.9 88.6 85.3 86.4 89.9
+tusz,Chiku-3S,3125,three branches,88.47,90.1 89.2 87.5 85.4 90.2
+tusz,Chiku-3S,3125,signal + three branches,88.81,89.6 90.2 88.2 85.6 90.4
+tusz,Chiku-3S,6250,event branch,88.92,88.5 90.7 88.7 85.2 91.4
+tusz,Chiku-3S,6250,state branch,89.02,90.0 90.7 88.4 85.5 90.4
+tusz,Chiku-3S,6250,location branch,87.16,86.8 88.4 84.7 86.4 89.5
+tusz,Chiku-3S,6250,three branches,89.49,89.8 91.3 88.9 85.6 91.8
+tusz,Chiku-3S,6250,signal + three branches,89.61,89.7 91.7 89.2 85.7 91.7
+tusz,Chiku-3S,9375,event branch,88.83,88.2 90.4 88.5 86.2 90.8
+tusz,Chiku-3S,9375,state branch,89.28,90.9 88.6 89.5 86.0 91.4
+tusz,Chiku-3S,9375,location branch,87.27,87.4 87.7 85.2 86.0 90.0
+tusz,Chiku-3S,9375,three branches,89.55,90.2 89.6 89.3 86.6 92.1
+tusz,Chiku-3S,9375,signal + three branches,89.62,90.0 89.9 89.5 86.5 92.1
+tusz,"Chiku-3S, average reference",3125,event branch,88.72,90.1 89.9 88.6 85.8 89.2
+tusz,"Chiku-3S, average reference",3125,state branch,89.38,91.1 89.4 89.8 86.3 90.3
+tusz,"Chiku-3S, average reference",3125,location branch,89.15,90.1 89.4 89.0 87.1 90.1
+tusz,"Chiku-3S, average reference",3125,three branches,89.92,91.4 90.4 90.1 87.1 90.7
+tusz,"Chiku-3S, average reference",3125,signal + three branches,89.83,90.9 90.8 90.0 86.7 90.6
+tusz,"Chiku-3S, average reference",6250,event branch,88.85,89.9 90.1 88.2 85.4 90.5
+tusz,"Chiku-3S, average reference",6250,state branch,89.78,90.7 90.0 90.2 86.1 92.0
+tusz,"Chiku-3S, average reference",6250,location branch,88.96,90.6 90.7 86.8 85.5 91.1
+tusz,"Chiku-3S, average reference",6250,three branches,90.0,91.0 91.0 89.3 86.5 92.1
+tusz,"Chiku-3S, average reference",6250,signal + three branches,89.94,90.6 91.5 89.3 86.5 91.8
+tusz,"Chiku-3S, average reference",9375,event branch,88.99,90.2 90.1 88.5 85.3 90.8
+tusz,"Chiku-3S, average reference",9375,state branch,89.92,90.9 89.9 91.2 85.8 91.8
+tusz,"Chiku-3S, average reference",9375,location branch,88.54,89.0 89.3 86.8 86.2 91.4
+tusz,"Chiku-3S, average reference",9375,three branches,90.01,91.1 90.6 90.4 86.2 91.9
+tusz,"Chiku-3S, average reference",9375,signal + three branches,89.97,90.7 90.9 90.2 86.2 91.8
+sleepedf,signal features,,S,62.58,62.8 62.6 61.5 61.9 64.0
+sleepedf,signal features,,E,21.7,21.7 21.2 22.2 21.8 21.5
+sleepedf,signal features,,L,57.54,56.7 58.0 55.9 57.4 59.7
+sleepedf,signal features,,E+L,61.04,60.8 59.4 60.5 60.5 63.9
+sleepedf,signal features,,S+E+L,65.03,65.3 64.0 63.8 65.0 67.0
+sleepedf,Chiku-L,,original,67.8,68.1 67.0 65.9 68.3 69.7
+sleepedf,Chiku-L,,aligned,68.02,68.4 67.0 66.5 68.6 69.6
+sleepedf,Chiku-L,,both views,68.93,69.5 68.6 67.4 68.3 71.0
+sleepedf,Chiku-L,,signal + original,68.84,69.5 68.9 67.3 68.3 70.2
+sleepedf,Chiku-L,,signal + both views,68.93,69.4 69.0 66.8 68.6 70.9
+sleepedf,Flat-Wave M,,original,63.35,63.3 62.8 61.9 64.5 64.2
+sleepedf,Flat-Wave M,,aligned,63.67,63.3 62.4 62.7 64.8 65.2
+sleepedf,Flat-Wave M,,both views,64.69,64.2 63.9 64.2 65.1 65.9
+sleepedf,Flat-Wave M,,signal + original,66.51,66.8 65.9 65.3 66.2 68.3
+sleepedf,Flat-Wave M,,signal + both views,66.7,66.9 65.5 65.4 66.8 68.9
+sleepedf,Chiku-3S small,,event branch,65.28,64.6 63.5 64.7 65.6 68.1
+sleepedf,Chiku-3S small,,state branch,66.24,65.8 65.2 65.6 66.5 68.2
+sleepedf,Chiku-3S small,,location branch,65.16,65.1 62.6 64.0 65.7 68.4
+sleepedf,Chiku-3S small,,three branches,66.63,67.0 64.8 65.9 67.1 68.5
+sleepedf,Chiku-3S small,,signal + three branches,67.4,67.4 66.0 66.2 67.7 69.6
+sleepedf,"Chiku-3S small, average reference",,event branch,65.2,65.0 64.1 64.1 65.7 67.1
+sleepedf,"Chiku-3S small, average reference",,state branch,65.99,66.6 64.6 64.2 66.9 67.6
+sleepedf,"Chiku-3S small, average reference",,location branch,65.36,65.5 65.1 63.8 65.6 66.8
+sleepedf,"Chiku-3S small, average reference",,three branches,67.08,68.0 65.9 65.8 67.3 68.3
+sleepedf,"Chiku-3S small, average reference",,signal + three branches,67.3,68.3 66.0 66.1 66.9 69.2
+sleepedf,AXON,,original,63.56,63.4 63.1 63.8 62.8 64.7
+sleepedf,AXON,,aligned,63.83,63.6 63.9 63.6 62.9 65.1
+sleepedf,AXON,,both views,64.73,65.3 64.7 64.6 63.0 66.1
+sleepedf,AXON,,signal + original,66.82,66.6 66.0 66.9 66.5 68.1
+sleepedf,AXON,,signal + both views,66.77,66.8 66.3 67.3 65.9 67.6
+sleepedf,PRATIBHA-2,,original,65.91,65.7 64.2 65.7 66.0 68.0
+sleepedf,PRATIBHA-2,,aligned,66.02,65.6 64.8 65.7 65.4 68.6
+sleepedf,PRATIBHA-2,,both views,67.12,67.0 65.8 67.0 66.2 69.6
+sleepedf,PRATIBHA-2,,signal + original,67.74,67.5 66.4 67.7 67.8 69.3
+sleepedf,PRATIBHA-2,,signal + both views,67.87,67.6 66.7 67.9 67.5 69.6
+sleepedf,Chiku-3S,12500,event branch,66.16,66.1 64.6 64.8 67.0 68.3
+sleepedf,Chiku-3S,12500,state branch,67.03,67.7 65.2 65.3 68.3 68.7
+sleepedf,Chiku-3S,12500,location branch,66.86,67.2 65.6 65.4 67.2 68.9
+sleepedf,Chiku-3S,12500,three branches,68.09,69.5 66.4 66.4 68.5 69.7
+sleepedf,Chiku-3S,12500,signal + three branches,68.28,69.1 66.7 67.0 68.3 70.3
+sleepedf,"Chiku-3S, average reference",12500,event branch,66.3,66.8 65.1 65.0 66.4 68.1
+sleepedf,"Chiku-3S, average reference",12500,state branch,67.3,67.4 65.3 65.8 68.0 69.9
+sleepedf,"Chiku-3S, average reference",12500,location branch,66.91,67.4 64.7 66.0 67.1 69.3
+sleepedf,"Chiku-3S, average reference",12500,three branches,68.36,69.0 66.8 66.7 68.4 70.8
+sleepedf,"Chiku-3S, average reference",12500,signal + three branches,68.62,69.1 67.4 66.9 69.3 70.5
+sleepedf,Chiku-3S,3125,event branch,66.14,66.2 65.2 65.4 66.4 67.5
+sleepedf,Chiku-3S,3125,state branch,66.31,66.7 64.2 64.7 67.4 68.4
+sleepedf,Chiku-3S,3125,location branch,66.33,67.1 65.3 63.9 67.2 68.2
+sleepedf,Chiku-3S,3125,three branches,67.65,67.9 65.4 66.7 68.9 69.4
+sleepedf,Chiku-3S,3125,signal + three branches,67.97,68.5 65.6 66.7 68.5 70.5
+sleepedf,Chiku-3S,6250,event branch,66.42,66.7 64.5 65.6 66.5 68.7
+sleepedf,Chiku-3S,6250,state branch,67.08,67.5 65.4 65.8 67.8 68.8
+sleepedf,Chiku-3S,6250,location branch,66.88,67.3 65.0 65.7 67.2 69.3
+sleepedf,Chiku-3S,6250,three branches,68.39,69.6 65.8 67.7 68.6 70.3
+sleepedf,Chiku-3S,6250,signal + three branches,68.46,69.5 66.6 67.6 68.2 70.5
+sleepedf,Chiku-3S,9375,event branch,66.45,66.9 65.2 65.0 67.0 68.2
+sleepedf,Chiku-3S,9375,state branch,67.49,67.6 66.2 65.8 68.8 69.0
+sleepedf,Chiku-3S,9375,location branch,66.99,67.4 65.2 65.8 67.5 69.1
+sleepedf,Chiku-3S,9375,three branches,68.43,69.5 66.8 66.5 69.5 70.0
+sleepedf,Chiku-3S,9375,signal + three branches,68.59,69.4 66.7 67.4 69.3 70.2
+sleepedf,"Chiku-3S, average reference",3125,event branch,65.3,65.3 63.6 64.2 66.0 67.3
+sleepedf,"Chiku-3S, average reference",3125,state branch,66.89,67.2 65.9 65.4 67.4 68.6
+sleepedf,"Chiku-3S, average reference",3125,location branch,65.71,66.5 64.5 63.9 66.2 67.6
+sleepedf,"Chiku-3S, average reference",3125,three branches,67.59,68.1 66.0 66.8 67.8 69.3
+sleepedf,"Chiku-3S, average reference",3125,signal + three branches,67.99,68.0 67.1 67.1 68.1 69.5
+sleepedf,"Chiku-3S, average reference",6250,event branch,65.49,66.0 63.4 65.0 66.0 66.9
+sleepedf,"Chiku-3S, average reference",6250,state branch,66.96,67.9 64.9 65.9 67.5 68.6
+sleepedf,"Chiku-3S, average reference",6250,location branch,65.92,65.6 64.3 64.7 66.4 68.6
+sleepedf,"Chiku-3S, average reference",6250,three branches,67.79,68.3 65.5 66.4 68.4 70.3
+sleepedf,"Chiku-3S, average reference",6250,signal + three branches,68.01,68.3 66.4 66.3 68.7 70.4
+sleepedf,"Chiku-3S, average reference",9375,event branch,66.13,66.9 64.7 64.9 66.1 68.0
+sleepedf,"Chiku-3S, average reference",9375,state branch,67.32,68.2 64.9 65.8 68.0 69.8
+sleepedf,"Chiku-3S, average reference",9375,location branch,66.54,66.7 64.4 66.0 66.6 69.0
+sleepedf,"Chiku-3S, average reference",9375,three branches,68.32,69.2 66.7 67.0 67.9 70.7
+sleepedf,"Chiku-3S, average reference",9375,signal + three branches,68.39,68.3 67.1 67.1 68.6 70.8
+tuab,signal features,,S,92.15,91.4 92.9 92.6 91.1 92.7
+tuab,signal features,,E,49.66,49.2 49.2 48.7 50.8 50.4
+tuab,signal features,,L,91.18,89.5 92.0 90.5 91.2 92.8
+tuab,signal features,,E+L,91.11,89.4 92.0 90.5 91.1 92.7
+tuab,signal features,,S+E+L,92.3,91.1 93.0 92.2 91.9 93.2
+tuab,Chiku-L,,original,92.99,92.3 93.5 92.9 92.8 93.4
+tuab,Chiku-L,,aligned,90.94,90.9 91.9 89.7 90.6 91.6
+tuab,Chiku-L,,both views,92.93,92.3 93.7 92.7 92.7 93.2
+tuab,Chiku-L,,signal + original,93.06,92.2 93.7 92.8 93.0 93.7
+tuab,Chiku-L,,signal + both views,93.06,92.2 93.7 92.7 93.0 93.7
+tuab,Flat-Wave M,,original,91.42,90.1 92.3 92.0 90.6 92.1
+tuab,Flat-Wave M,,aligned,89.23,88.7 90.0 88.3 88.5 90.7
+tuab,Flat-Wave M,,both views,91.44,90.4 92.4 91.1 91.0 92.3
+tuab,Flat-Wave M,,signal + original,92.46,91.2 93.3 92.4 92.1 93.3
+tuab,Flat-Wave M,,signal + both views,92.42,91.2 93.2 92.3 92.1 93.3
+tuab,Chiku-3S small,,event branch,91.37,90.3 92.2 91.2 91.7 91.4
+tuab,Chiku-3S small,,state branch,91.58,90.3 92.7 91.2 91.9 91.8
+tuab,Chiku-3S small,,location branch,91.48,90.5 92.9 91.2 91.4 91.4
+tuab,Chiku-3S small,,three branches,91.64,90.5 92.9 91.4 91.8 91.6
+tuab,Chiku-3S small,,signal + three branches,92.41,91.3 93.3 92.1 92.4 93.0
+tuab,"Chiku-3S small, average reference",,event branch,91.7,90.6 92.9 91.8 91.8 91.3
+tuab,"Chiku-3S small, average reference",,state branch,92.04,91.3 93.0 91.6 92.5 91.8
+tuab,"Chiku-3S small, average reference",,location branch,92.21,91.1 93.3 91.9 92.6 92.1
+tuab,"Chiku-3S small, average reference",,three branches,92.28,91.3 93.3 92.0 92.8 92.0
+tuab,"Chiku-3S small, average reference",,signal + three branches,92.72,91.7 93.6 92.4 92.8 93.0
+tuab,AXON,,original,92.62,91.3 93.7 92.3 92.4 93.3
+tuab,AXON,,aligned,90.97,90.0 91.7 90.1 90.7 92.3
+tuab,AXON,,both views,92.63,91.5 93.6 92.2 92.6 93.4
+tuab,AXON,,signal + original,92.85,91.6 93.8 92.5 92.7 93.7
+tuab,AXON,,signal + both views,92.84,91.6 93.8 92.4 92.7 93.7
+tuab,PRATIBHA-2,,original,92.85,91.5 94.2 92.7 92.3 93.6
+tuab,PRATIBHA-2,,aligned,91.83,91.1 92.3 90.8 91.9 92.9
+tuab,PRATIBHA-2,,both views,92.8,91.8 93.8 92.2 92.6 93.6
+tuab,PRATIBHA-2,,signal + original,92.91,91.6 94.0 92.6 92.6 93.8
+tuab,PRATIBHA-2,,signal + both views,92.88,91.7 93.9 92.4 92.6 93.8
+tuab,Chiku-3S,12500,event branch,92.37,91.1 93.5 92.2 92.9 92.1
+tuab,Chiku-3S,12500,state branch,92.37,91.3 93.5 92.1 92.6 92.4
+tuab,Chiku-3S,12500,location branch,92.3,90.7 93.6 92.5 92.3 92.5
+tuab,Chiku-3S,12500,three branches,92.51,91.2 93.7 92.5 92.7 92.5
+tuab,Chiku-3S,12500,signal + three branches,92.66,91.5 93.7 92.5 92.6 93.0
+tuab,"Chiku-3S, average reference",12500,event branch,92.49,91.7 93.0 92.3 93.0 92.4
+tuab,"Chiku-3S, average reference",12500,state branch,92.57,91.8 93.1 92.4 92.8 92.8
+tuab,"Chiku-3S, average reference",12500,location branch,92.76,91.8 93.5 92.8 92.6 93.1
+tuab,"Chiku-3S, average reference",12500,three branches,92.83,91.9 93.5 92.9 92.9 93.1
+tuab,"Chiku-3S, average reference",12500,signal + three branches,92.85,91.9 93.5 92.8 92.8 93.3
+tuab,Chiku-3S,3125,event branch,91.98,91.2 92.9 91.4 92.2 92.2
+tuab,Chiku-3S,3125,state branch,91.99,91.0 92.9 91.7 92.2 92.1
+tuab,Chiku-3S,3125,location branch,92.27,91.2 93.2 91.9 92.7 92.4
+tuab,Chiku-3S,3125,three branches,92.27,91.3 93.3 91.9 92.6 92.3
+tuab,Chiku-3S,3125,signal + three branches,92.62,91.5 93.5 92.3 92.8 93.0
+tuab,Chiku-3S,6250,event branch,92.51,91.4 93.4 92.2 92.8 92.7
+tuab,Chiku-3S,6250,state branch,92.22,91.2 93.0 92.3 92.2 92.3
+tuab,Chiku-3S,6250,location branch,92.14,90.5 93.3 92.0 92.3 92.5
+tuab,Chiku-3S,6250,three branches,92.47,91.1 93.5 92.4 92.7 92.7
+tuab,Chiku-3S,6250,signal + three branches,92.65,91.4 93.6 92.5 92.6 93.1
+tuab,Chiku-3S,9375,event branch,92.43,91.2 93.5 92.4 92.9 92.1
+tuab,Chiku-3S,9375,state branch,92.29,91.2 93.6 91.9 92.5 92.4
+tuab,Chiku-3S,9375,location branch,92.24,90.8 93.4 92.3 92.2 92.6
+tuab,Chiku-3S,9375,three branches,92.49,91.3 93.7 92.4 92.6 92.5
+tuab,Chiku-3S,9375,signal + three branches,92.65,91.6 93.7 92.4 92.6 93.0
+tuab,"Chiku-3S, average reference",3125,event branch,92.11,91.2 92.8 92.0 92.6 92.0
+tuab,"Chiku-3S, average reference",3125,state branch,92.14,91.3 92.8 92.1 92.3 92.2
+tuab,"Chiku-3S, average reference",3125,location branch,92.46,91.4 93.5 92.3 92.7 92.4
+tuab,"Chiku-3S, average reference",3125,three branches,92.46,91.5 93.3 92.4 92.8 92.4
+tuab,"Chiku-3S, average reference",3125,signal + three branches,92.67,91.6 93.5 92.5 92.7 93.0
+tuab,"Chiku-3S, average reference",6250,event branch,92.31,91.5 92.7 92.3 92.8 92.1
+tuab,"Chiku-3S, average reference",6250,state branch,92.32,91.5 92.8 92.3 92.5 92.4
+tuab,"Chiku-3S, average reference",6250,location branch,92.54,91.3 93.4 92.6 92.5 92.9
+tuab,"Chiku-3S, average reference",6250,three branches,92.58,91.5 93.2 92.7 92.7 92.8
+tuab,"Chiku-3S, average reference",6250,signal + three branches,92.68,91.6 93.3 92.6 92.6 93.2
+tuab,"Chiku-3S, average reference",9375,event branch,92.42,91.7 93.0 92.1 92.9 92.4
+tuab,"Chiku-3S, average reference",9375,state branch,92.51,91.8 93.0 92.3 92.8 92.6
+tuab,"Chiku-3S, average reference",9375,location branch,92.7,91.8 93.4 92.9 92.4 93.0
+tuab,"Chiku-3S, average reference",9375,three branches,92.73,91.9 93.3 92.8 92.7 93.0
+tuab,"Chiku-3S, average reference",9375,signal + three branches,92.78,91.8 93.5 92.7 92.7 93.3

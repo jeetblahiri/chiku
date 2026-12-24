@@ -1,0 +1,17 @@
+task,channels,shared,input,pcs256,all
+erpcore_p3,30,17,native,74.38,75.85
+erpcore_p3,30,17,native_filtered,74.49,75.42
+erpcore_p3,30,17,shared_filtered,72.57,72.84
+erpcore_p3,30,17,field19,74.1,74.6
+erpcore_lrp,30,17,native,80.39,84.12
+erpcore_lrp,30,17,native_filtered,81.08,84.1
+erpcore_lrp,30,17,shared_filtered,81.71,84.99
+erpcore_lrp,30,17,field19,81.68,84.66
+erpcore_n2pc,30,17,native,63.18,65.19
+erpcore_n2pc,30,17,native_filtered,63.67,65.34
+erpcore_n2pc,30,17,shared_filtered,62.71,64.35
+erpcore_n2pc,30,17,field19,65.8,66.7
+bcic2a,22,5,native,49.22,53.21
+bcic2a,22,5,native_filtered,41.58,49.39
+bcic2a,22,5,shared_filtered,41.15,42.1
+bcic2a,22,5,field19,40.89,48.44

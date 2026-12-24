@@ -184,7 +184,8 @@ class Modular(nn.Module):
 
     def __init__(self, size="m", backbone="tf", objective="rec", target="white", masking="block",
                  weighting="none", ratio=0.5, T=2000, input_mode="physics", whiten_mode="ar",
-                 strict_mask: bool = False, sup_scope: str = "default", w_raw: float = 0.5):
+                 strict_mask: bool = False, sup_scope: str = "default", w_raw: float = 0.5,
+                 w_vis: float = 0.0, crop: bool = False, fixed_var: bool = False):
         super().__init__()
         assert backbone in BACKBONES and objective in OBJECTIVES and target in TARGETS and masking in MASKINGS
         assert input_mode in INPUT_MODES and whiten_mode in WHITEN_MODES and sup_scope in SUP_SCOPES
@@ -198,12 +199,15 @@ class Modular(nn.Module):
         self.d, self.P = d, T // self.patch
         self.cfg = dict(backbone=backbone, objective=objective, target=target, masking=masking,
                         weighting=weighting, ratio=ratio, input_mode=input_mode, whiten_mode=whiten_mode,
-                        strict_mask=strict_mask, sup_scope=sup_scope, w_raw=w_raw)
+                        strict_mask=strict_mask, sup_scope=sup_scope, w_raw=w_raw,
+                        w_vis=w_vis, crop=crop, fixed_var=fixed_var)
         self.front = Front(whiten_mode=whiten_mode, strict_mask=strict_mask)
         in_ch = 1 if input_mode == "raw" else 3
         self.enc = Encoder(d, L, backbone, self.P, in_ch=in_ch)
         self.teacher = None
         h = max(2, d // 64)
+        if w_vis > 0:                      # a visible token must also encode its own signal
+            self.head_vis = nn.Linear(d, 3 * self.patch)
         if objective in ("jepa", "mix"):
             self.teacher = Encoder(d, L, backbone, self.P, in_ch=in_ch)
             self.teacher.load_state_dict(self.enc.state_dict())
@@ -299,7 +303,9 @@ class Modular(nn.Module):
         c = self.cfg
         if c["masking"] == "random":
             return torch.rand(energy.shape, device=energy.device) < c["ratio"]
-        return make_mask(energy, ratio=0.45, salience=1.0 if c["masking"] == "salient" else 0.0)
+        P = energy.shape[-1]               # short windows need shorter blocks; 40 patches give the standard (4, 10)
+        return make_mask(energy, ratio=0.45, block=(4, max(4, min(10, P // 2))),
+                         salience=1.0 if c["masking"] == "salient" else 0.0)
 
     def _target(self, inp):
         c = self.cfg
@@ -316,6 +322,16 @@ class Modular(nn.Module):
             ema_update(self.teacher, self.enc, tau)
 
     def pretrain_loss(self, x, mask, step_frac=0.0):
+        if not self.cfg["crop"] or not self.training:           # validation always uses full windows
+            return self._pretrain_loss(x, mask, step_frac)
+        full = self.P
+        self.P = int((8, 16, 24, full)[int(torch.randint(4, (1,)))])      # 2, 4, 6 or 10 s, one length per batch
+        try:
+            return self._pretrain_loss(x[..., : self.P * self.patch], mask, step_frac)
+        finally:
+            self.P = full
+
+    def _pretrain_loss(self, x, mask, step_frac=0.0):
         c = self.cfg
         strict = bool(c.get("strict_mask", False))
         need_energy = (c["masking"] == "salient") or (c["weighting"] == "surprise")
@@ -360,7 +376,7 @@ class Modular(nn.Module):
             logs["rec"] = l_rec.detach()
         if c["objective"] in ("rec_nll", "dual_nll"):
             mu = self.head(h).float()
-            lv = self.head_logv(h).float().clamp(-6, 4)
+            lv = self.head_logv(h).float().clamp(-6, 4) * (0 if c["fixed_var"] else 1)
             tgt_w = self._target(inp_tgt).float()
             nll = 0.5 * (lv + (tgt_w - mu) ** 2 * torch.exp(-lv) + math.log(2 * math.pi))
             l_rec = masked_mean(nll, sup_mask)
@@ -387,11 +403,17 @@ class Modular(nn.Module):
                 l_state = masked_mean((st - mu) ** 2, sec)
                 logs.update(state_mse=l_state.detach(), hidden_seconds=sec.float().sum(1).mean().detach())
             else:
-                mu, lv = self.mu(hs).float(), self.logv(hs).float().clamp(-6, 4)
+                mu, lv = self.mu(hs).float(), self.logv(hs).float().clamp(-6, 4) * (0 if c["fixed_var"] else 1)
                 nll = 0.5 * (lv + (st - mu) ** 2 * torch.exp(-lv) + math.log(2 * math.pi))
                 l_state = masked_mean(nll, sec)
                 logs.update(state_nll=l_state.detach(), hidden_seconds=sec.float().sum(1).mean().detach())
             loss = loss + l_state
+        if c["w_vis"] > 0:
+            Bv, Sv, Cv, _ = inp_tgt.shape
+            tv = inp_tgt[..., : self.P * self.patch].reshape(Bv, Sv, Cv, self.P, self.patch).permute(0, 1, 3, 2, 4).flatten(3)
+            l_vis = masked_mean((self.head_vis(h).float() - tv.float()) ** 2, ~hide)
+            loss = loss + c["w_vis"] * l_vis
+            logs["vis"] = l_vis.detach()
         return loss, logs
 
     # ---- token export (for S4 distillation) and embedding

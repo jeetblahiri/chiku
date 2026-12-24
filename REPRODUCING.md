@@ -16,11 +16,17 @@ Run commands from the repository root. Python 3.12 with its standard library suf
 | `neuralbench.csv` | 216 fixed task-seed rows and 180 sweep records. Balanced accuracy is a fraction. For dementia the score comes from the full evaluation field. |
 | `neuralbench_external.json` | Equal-task sensitivity analysis. The primary scores use the official scores and categories in `neuralbench_meta.json`. |
 | `validation.csv` | Periodic validation measurements. Only runs with at least two checks contribute trajectories. |
+| `exploratory.csv` | Summaries of the 613 first-stage runs, 520 trained and 93 untrained. |
+| `stage3_transfer.csv` | Third stage: cross-validated scores of every model, feature set and task, with the score of each fold. |
+| `stage3_eta.csv`, `stage3_designs.csv` | EEG-ness of third-stage checkpoints, and validation scores of the single changes to the common encoder. |
+| `validation_readouts.csv`, `bci_equal_readout.csv`, `raw_channels.csv` | Common readouts on validation participants, on nine held-out people for BCI-IV-2a, and raw voltage at each preprocessing step. |
+| `tracking.csv` | Six paired runs tested at eight checkpoints each. |
+| `local_comparators.csv` | Our NeuralBench runs of AXON and PRATIBHA-2, one row per seed. |
 | `frozen/` | Aggregate probe scores, validation scores and selected regularization for the matched pooling experiments. |
 
 The overall transfer mean weights TUAB, TUSZ, Siena, Sleep-EDF, BCI-IV-2a, PhysioMI, TUSL and the three ERP CORE tasks equally. Within each contrast, pair by seed index at fixed corpus, size, draws and other design factors. The multi-site stream can deliver different windows even with the same seed. The task average is descriptive. Calculate the sign after averaging the three paired differences, retaining the unrounded scores.
 
-`global` uses a single mean. `global_peak` adds the global maximum. `learned_peak` (LP) includes site-wise temporal means and maxima as well as pooled features. `chiku_peak` (Peak+A) adds analytic features. `global_peak_analytic` excludes the site summaries. See `chiku/embed.py`. Signal scoring uses the same representation before supervised standardization, possible PCA and logistic regression.
+`global` uses a single mean. `global_peak` adds the global maximum. `learned_peak` is the site readout of the article: site-wise means and maxima over time plus pooled features. `chiku_peak` adds the 942 spectral features. `global_peak_analytic` excludes the site summaries. See `chiku/embed.py`. Signal scoring uses the same representation before supervised standardization, possible PCA and logistic regression.
 
 ## Preparing new runs
 
@@ -45,7 +51,7 @@ python scripts/prep_benchmarks.py --tasks tusl
 python scripts/make_clean_cache.py
 ```
 
-The preparer already removes held-out IDs upstream. Intermediate file counts can differ from the historical pre-filter inventory. Compare the final manifest and cohort coverage to Supplement S1. The historical exclusion union had 382 identifiers. Check that TUAB evaluation, TUSZ development and evaluation, and all TUSL identifiers have zero overlap. The public filtered training pool had 660.50 hours across 2,307 identifiers. The W control used 899.12 hours across 2,349 identifiers under different filtering. The launcher checks the three overlap fields before running a public job. A zero overlap alone cannot detect a missing dataset.
+The preparer already removes held-out IDs upstream. Intermediate file counts can differ from the historical pre-filter inventory. Compare the final manifest and cohort coverage with Section S1 of the supplement. The historical exclusion union had 382 identifiers. Check that TUAB evaluation, TUSZ development and evaluation, and all TUSL identifiers have zero overlap. The public filtered training pool had 660.50 hours across 2,307 identifiers. The W control used 899.12 hours across 2,349 identifiers under different filtering. The launcher checks the three overlap fields before running a public job. A zero overlap alone cannot detect a missing dataset.
 
 For the restricted arm, run `python scripts/build_multisite_index.py` only with local authorization. The index contains sensitive paths. Confirm all contributing sources and counts. A missing archive changes the training population. Sampling is asynchronous, and hardware, scheduling and linear algebra libraries can affect results.
 
@@ -107,9 +113,9 @@ python scripts/confirm_cv.py --cache work/followup_cache --out results/followup/
 python scripts/spatial_control.py --cache work/followup_cache --out results/followup/whitened
 ```
 
-The copy commands use Bash brace expansion. Both programs use `study/followup.json` and expect checkpoints under `results/runs_v2/`. With the original checkpoint files, verify the 63 inputs with `shasum -a 256 -c study/checkpoint_hashes.txt`. Newly trained weights will have different digests. Both scripts resume from per-run and per-task JSON files. Always specify fresh output folders after changing the analysis. The CV command can be divided into shards with `--shards 2 --shard 0` and `--shards 2 --shard 1`. The seed count is three per full-size family and five for each distilled family. The analytic row uses the training statistics of Chiku-Multi L, seed 0. Every internal small-cohort probe uses the same three grouped inner folds as the original external probes. The metrics in Table S6.3 pool all out-of-fold predictions before averaging seeds. For TUSL, use the pooled score because participants can lack one or more classes. The additional per-person diagnostic may produce scikit-learn warnings about classes absent from individual participants. This diagnostic is excluded from the published scores.
+The copy commands use Bash brace expansion. Both programs use `study/followup.json` and expect checkpoints under `results/runs_v2/`. With the original checkpoint files, verify the 63 inputs with `shasum -a 256 -c study/checkpoint_hashes.txt`. Newly trained weights will have different digests. Both scripts resume from per-run and per-task JSON files. Always specify fresh output folders after changing the analysis. The CV command can be divided into shards with `--shards 2 --shard 0` and `--shards 2 --shard 1`. The seed count is three per full-size family and five for each distilled family. The spectral-feature row uses the training statistics of Chiku-L, seed 0. Every internal small-cohort probe uses the same three grouped inner folds as the original external probes. The grouped scores in the supplement pool all out-of-fold predictions before averaging seeds. For TUSL, use the pooled score because participants can lack one or more classes. The additional per-person diagnostic may produce scikit-learn warnings about classes absent from individual participants. This diagnostic is excluded from the published scores.
 
-The spatial control compares the six spectral-to-dual changes, using three seed pairs per change, six tasks and five readouts per checkpoint and task. The shuffled readouts use 1101, 1102 and 1103 as permutation seeds. The shuffle is independent per window and shared across the mean and maximum for a site. Standardization, the 128-component projection and whitening are all fitted on training rows. The L2 logistic probe uses scikit-learn, the same four candidate penalties as the other probes, and an iteration check. A preliminary unwhitened test produced convergence warnings. All reported controls use the whitened procedure. The analysis is exploratory.
+The spatial control compares the six pairs of spectral and dual encoders, using three seed pairs per change, six tasks and five readouts per checkpoint and task. The shuffled readouts use 1101, 1102 and 1103 as permutation seeds. The shuffle is independent per window and shared across the mean and maximum for a site. Standardization, the 128-component projection and whitening are all fitted on training rows. The L2 logistic probe uses scikit-learn, the same four candidate penalties as the other probes, and an iteration check. A preliminary unwhitened test produced convergence warnings. All reported controls use the whitened procedure. The analysis is exploratory.
 
 To rerun the completed P3 cell, configure NeuralBench in an isolated environment with the library's CACHE_DIR, SAVE_DIR and DATA_DIR pointing to new private directories. Set `NEURALBENCH_CONFIG` to the absolute path of your NeuralBench JSON configuration before starting Python. Use absolute paths inside that file. The script passes the model and task settings to NeuralBench. The storage directories come from this configuration. Use `neuralbench==0.5.0` and `moabb==1.7.2`. This run used the Kappenman2021ErpP3 study and no capability sweeps.
 
@@ -122,7 +128,7 @@ python scripts/eval_neuralbench_chiku.py \
 
 ## Frozen transfer and loss alignment
 
-`make analysis` writes tables, figures and CSV files under `tables/`, `figures/` and `derived/`. These include held-out predictions, training losses and task results. Regeneration uses aggregate scores. Some descriptive cells are transcribed in `table_fields.json`.
+`make analysis` rebuilds `tables/`, `figures/` and `derived/` for the article and its supplement from the aggregate files, in under a minute. Tables whose values come from a single evaluation script are stored as typeset results in `analysis/fixed_tables/` and copied. Some descriptive cells are transcribed in `table_fields.json`.
 
 `analysis/alignment.py` pairs short and long runs by seed, width and optimizer, and holds out each of five experiment series to predict task scores. Its input comprises 87 configurations with full task coverage. The spectral budget probes form a separate evaluation. Each uses a completed encoder from an independent schedule. The training loop removes its recovery state at completion.
 
@@ -140,3 +146,34 @@ python analysis/pooling.py --input work/frozen
 ```
 
 The script skips existing scores. Use a new directory to change settings. Training folds fit scaling, PCA and class-balanced logistic regression. Numerical backends can affect PCA, so retain hardware and library information alongside regenerated scores.
+
+## Third stage
+
+None of these experiments used the test participants of any task.
+
+**Changes to the common encoder.** `study/stage3.json` lists the options of every run in the screen, with the command that launches them.
+
+**Three-branch encoder.** The model is in `chiku/branches.py`. Build the wide-band cache from the restricted index, then train with one of the ten settings in `study/stage3.json`:
+
+```sh
+python scripts/build_wide_cache.py work/multisite/index_private.json work/wide
+python scripts/train_branches.py work/wide results/branches/a4 '{"samples": 1600000, "d": 256, "h": 8, "trunk": 6, "fine": true, "enll": true, "gate": 0.5, "w_s": 1.0}'
+```
+
+**Comparison on equal terms.** One command per task gives signal features and each encoder the same folds, views, readout and tuning. `study/dev_folds.json` holds the participant groups used in the article, as group numbers without identifiers. They apply only to banks with the same windows in the same order, and the script checks the count.
+
+```sh
+python scripts/equal_terms.py bcic2a --cache work/cache/bench --banks work/cache/bench --out work/equal_bcic2a.json \
+  results/runs_v2/v2_ms_chiku_l_muon_w1600k_r0/embed.pt results/branches/a4/u12500.pt --published axon pratibha2
+```
+
+We checked this script against the stored scores with the original checkpoints. On a CPU the signal features and single-view scores tested reproduce to two decimals. The article used half precision on a GPU, and with full precision on a CPU the branch scores differed by up to 0.3 points on BCI-IV-2a and up to 1.7 on TUSL, which has 263 windows.
+
+**Common readouts.** `scripts/common_readout.py` gives the values behind the figure on readouts and the motor-imagery table of the article:
+
+```sh
+python scripts/common_readout.py bcic2a axon --cache work/cache/bench --banks work/cache/bench --hold-out person --out work/bci_axon.json
+python scripts/common_readout.py erpcore_p3 raw-field --cache results/bench_cache_v2 --banks results/bench_cache_v2 --hold-out split --out work/p3_field.json
+```
+
+**Training followed over time.** Add `--snapshots 0 50 100 200 400 800 1200 1600` to `chiku.train` to save the encoder during a run, and `"fixed_var": true` to `--model_kw` for the control with fixed variance.

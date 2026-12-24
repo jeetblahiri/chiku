@@ -93,34 +93,4 @@ for t in [5,-1]:
     print('Long minus short by size and optimizer',d.mean(2))
 assert np.sum(changes[0]>0)==14 and np.all(changes[1]<0)
 
-mpl.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'pdf.fonttype':42,
-                     'axes.spines.top':False,'axes.spines.right':False,
-                     'axes.linewidth':0.55,'axes.edgecolor':'0.4','axes.axisbelow':True,
-                     'xtick.major.width':0.55,'ytick.major.width':0.55})
-fig,(ax,bx) = plt.subplots(1,2,figsize=(6.8,2.54),gridspec_kw={'width_ratios':[1.45,1]})
-fig.subplots_adjust(left=.084,right=.985,bottom=.235,top=.84,wspace=.42)
-blue, rust = '#235A88', '#99401C'
-for axis,txt in [(ax,'A   Validation loss during training'), (bx,'B   Long minus short schedule')]:
-    axis.set_title(txt,loc='left',fontsize=8.6,fontweight='bold',pad=7)
-    axis.grid(axis='y',color='0.90',linewidth=.5)
-    axis.tick_params(length=2.4,labelsize=7.4)
-for a,stop,col,fmt in [(short,6250,rust,'s--'),(long,12500,blue,'o-')]:
-    xx = list(range(1000,stop,1000))+[stop]
-    ax.plot(xx,a.mean(axis=(0,1,2)),fmt,color=col,lw=1.35,ms=3,
-            label=f'{stop:,} updates',markeredgewidth=.45)
-ax.set_xticks([1000,3000,6000,9000,12500])
-ax.xaxis.set_major_formatter(FuncFormatter(lambda a,p:f'{a:,.0f}'))
-ax.set_xlabel('Completed updates')
-ax.set_ylabel('Mean validation loss')
-ax.set_yticks([1.16,1.20,1.24,1.28,1.32])
-ax.legend(frameon=False,fontsize=7.2,handlelength=2.6,loc='upper right')
-bx.axhline(0,lw=.7,c='.2')
-for left,right in zip(*changes):
-    bx.plot([0,1],[left,right],color='.64',lw=.7,marker='o',ms=2.6,alpha=.8)
-bx.plot([0,1],np.mean(changes,axis=1),color=blue,marker='D',ms=4.1,lw=1.7)
-bx.set_xlim(-.29,1.29)
-bx.set_xticks([0,1],['At 6,000\nupdates','At each\nendpoint'])
-bx.set_ylabel('Difference in loss')
-bx.set_yticks([-.06,-.04,-.02,0,.02,.04])
-bx.yaxis.set_major_formatter(FuncFormatter(lambda x,p:f'{x:+.2f}' if x else '0'))
-fig.savefig(root/'figures'/'trajectories.pdf', metadata={'CreationDate':None})
+

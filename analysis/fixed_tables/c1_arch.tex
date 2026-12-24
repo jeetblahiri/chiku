@@ -1,0 +1,18 @@
+% Archived exploratory results
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule\rowcolor{tblHead}
+Backbone & Objective & Params (M) & PFLOP & $\Delta\etadev$ vs.\ twin & State & Event & Loc. \\
+\midrule
+Factorized attention & Waveform MSE & 2.51 & 4.77 & $0.065 \pm 0.018$ & 0.159 & 0.020 & 0.015 \\
+Factorized attention & Band-power NLL & 2.62 & 4.76 & $\mathbf{0.173} \pm 0.008$ & 0.340 & 0.119 & 0.059 \\
+Joint attention & Waveform MSE & 1.89 & 6.51 & $0.070 \pm 0.012$ & 0.140 & 0.040 & 0.031 \\
+Joint attention & Band-power NLL & 2.00 & 6.50 & $0.131 \pm 0.016$ & 0.330 & 0.067 & $-$0.005 \\
+Temporal convolution & Waveform MSE & 1.30 & 4.68 & $0.082 \pm 0.021$ & 0.115 & 0.072 & 0.058 \\
+Temporal convolution & Band-power NLL & 1.41 & 4.67 & $0.134 \pm 0.005$ & 0.345 & 0.036 & 0.021 \\
+State space & Waveform MSE & 2.25 & 4.05 & $0.106 \pm 0.012$ & 0.168 & 0.088 & 0.062 \\
+State space & Band-power NLL & 2.35 & 4.03 & $0.118 \pm 0.006$ & 0.301 & 0.038 & 0.014 \\
+Joint attention, raw input & Waveform MSE & 1.88 & 6.49 & $0.056 \pm 0.009$ & 0.066 & 0.065 & 0.037 \\
+Joint attention, raw input & Band-power NLL & 1.98 & 6.48 & $0.104 \pm 0.012$ & 0.210 & 0.105 & $-$0.002 \\
+Physics-constrained & Whitened MSE & 3.17 & 4.77 & $0.114 \pm 0.020$ & 0.293 & 0.021 & 0.030 \\
+Physics-constrained & Latent (JEPA) & 3.60 & 7.18 & $0.104 \pm 0.010$ & 0.321 & $-$0.002 & $-$0.007 \\
+\bottomrule\end{tabular*}

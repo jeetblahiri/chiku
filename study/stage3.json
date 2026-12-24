@@ -1,0 +1,33 @@
+{
+"common_encoder": {
+"command": "python -m chiku.train --arch mod --size SIZE --samples SAMPLES --seed SEED --opt muon --val_every 1000 --ckpt_every 0 --no_downstream --cache CACHE --select {\"art\":\"exclude\"} --model_kw MODEL --out OUT",
+"seeds": [0, 1], "size": "s", "samples": 400000,
+"model": {
+"q1_base": {"backbone": "cc", "objective": "dual_nll", "target": "raw", "masking": "block", "strict_mask": true, "w_raw": 0.5},
+"q1_vis": {"backbone": "cc", "objective": "dual_nll", "target": "raw", "masking": "block", "strict_mask": true, "w_raw": 0.5, "w_vis": 0.5},
+"q1_crop": {"backbone": "cc", "objective": "dual_nll", "target": "raw", "masking": "block", "strict_mask": true, "w_raw": 0.5, "crop": true},
+"q1_viscrop": {"backbone": "cc", "objective": "dual_nll", "target": "raw", "masking": "block", "strict_mask": true, "w_raw": 0.5, "w_vis": 0.5, "crop": true},
+"q2_ccw4": {"backbone": "cc", "objective": "dual_nll", "target": "raw", "masking": "block", "strict_mask": true, "w_raw": 4.0},
+"q2_ccraw": {"backbone": "cc", "objective": "dual_nll", "target": "raw", "masking": "block", "strict_mask": true, "w_raw": 0.5, "input_mode": "raw"},
+"q2_tfraw": {"backbone": "tf", "objective": "dual_nll", "target": "raw", "masking": "block", "strict_mask": true, "w_raw": 0.5, "input_mode": "raw"},
+"q2_w": {"backbone": "tf", "objective": "rec", "target": "raw", "masking": "random", "input_mode": "raw", "strict_mask": true}
+},
+"confirmation": {"q3_ccraw_m": {"size": "m", "samples": 800000, "val_every": 2000, "model": "q2_ccraw", "compare_with": "v2_tuh_dual_m_muon_w800k"}}
+},
+"three_branch": {
+"command": "python scripts/train_branches.py CACHE OUT SETTINGS",
+"note": "Seed 0 throughout. samples is 400000 unless given. The two runs with an average reference (car) exclude 43 recordings whose electrodes all carried one signal; the script now excludes them in every run.",
+"settings": {
+"a1_full": {"streams": "ESL"},
+"a1_event": {"streams": "E"},
+"a1_nowhite": {"white": false},
+"a1_open": {"gate": 1.0},
+"a2_fine": {"fine": true, "w_s": 1.0, "gate": 0.5},
+"a2_nll": {"enll": true},
+"a2_both": {"fine": true, "w_s": 1.0, "gate": 0.5, "enll": true},
+"a5s_car": {"fine": true, "w_s": 1.0, "gate": 0.5, "enll": true, "car": true},
+"a4_Mcarfalse": {"samples": 1600000, "d": 256, "h": 8, "trunk": 6, "fine": true, "w_s": 1.0, "gate": 0.5, "enll": true},
+"a5m_car": {"samples": 1600000, "d": 256, "h": 8, "trunk": 6, "fine": true, "w_s": 1.0, "gate": 0.5, "enll": true, "car": true}
+}
+}
+}

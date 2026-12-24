@@ -1,0 +1,16 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule\rowcolor{tblHead}
+Pretraining source (382 TUH held-out IDs excluded) & Access & Recs & IDs & Train h & Total h \\
+\midrule
+India clinical, IHBAS collections & Internal & 5,967 & 5,824 & 2,043.5 & 2,108.0 \\
+India clinical, Max Healthcare & Internal & 2,473 & 2,176 & 1,625.6 & 1,679.2 \\
+India clinical, Medicade & Internal & 51 & 50 & 12.0 & 12.2 \\
+US clinical, TUAB train (excl.\ eval) & Public & 2,586 & 2,031 & 929.6 & 956.3 \\
+US clinical, TUSZ train (excl.\ dev/eval) & Public & 3,265 & 491 & 567.7 & 612.7 \\
+US clinical, TUEP + TUAR (excl.\ held-out) & Public & 295 & 30 & 74.9 & 74.9 \\
+Cognitive HD, OpenNeuro (3 studies, .set/.edf) & Public & 379 & 63 & 61.5 & 63.8 \\
+\midrule
+\textbf{Multi-site pool (2,047 mirror matches removed)} & Mixed & \textbf{15,016} & \textbf{10,540} & \textbf{5,314.8} & \textbf{5,507.1} \\
+Public TUH arm, artifact-filtered (63 trained runs) & Public & 6,059 & 2,307 (tr.) / 2,427 & 660.5 & 674.4 screened \\
+Public TUH arm, unfiltered Flat-Wave runs (9 trained runs) & Public & 6,059 & 2,349 (tr.) / 2,427 & 899.1 & 918.9 \\
+\bottomrule\end{tabular*}

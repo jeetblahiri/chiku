@@ -111,49 +111,6 @@ mpl.rcParams.update({'pdf.fonttype':42,'font.size':8.1,'font.family':'DejaVu San
 def save(fig,name):
     fig.savefig(root/'figures'/(name+'.pdf'),metadata={'CreationDate':None})
     plt.close(fig)
-fig,axs=plt.subplots(1,2,figsize=(7.05,2.41))
-fig.subplots_adjust(left=.083,right=.98,top=.81,wspace=.29,bottom=.24)
-for idx,(ax,ro) in enumerate(zip(axs,(LP,PA))):
-    ax.set_title(['A    Learned site features','B    Site features and analytic spectra'][idx],loc='left',weight='bold',fontsize=8.8,pad=8)
-    ax.set_ylim(65.2,69.3)
-    ax.set_yticks([66,67,68,69])
-    ax.grid(axis='y',color=rule,lw=.6)
-    ax.set_xlim(-.12,2.12)
-    ax.set_xticks([0,1,2],['S   2.51M','M   8.48M','L   23.74M'])
-    if not idx:ax.set_ylabel('Overall score')
-    for opt,col,mark in [('adamw',ochre,'s'),('muon',blue,'o')]:
-        for n,ls in [(800,'--'),(1600,'-')]:
-            z=[scores(group(c,opt,n),ten,ro) for c in 'sml']
-            ax.errorbar([0,1,2],[u.mean() for u in z],yerr=[se(u) for u in z],color=col,ls=ls,marker=mark,ms=4.1,lw=1.25,elinewidth=.85,capsize=2,markerfacecolor='white' if n==800 else col,label=('AdamW' if opt=='adamw' else 'Muon')+('   800k' if n==800 else '   1.6M'))
-fig.legend(*axs[0].get_legend_handles_labels(),ncol=4,loc='lower center',bbox_to_anchor=(.51,-.006),frameon=False,fontsize=7.8)
-save(fig,'choices')
-fig=plt.figure(figsize=(7.05,2.62))
-ax=fig.add_axes([.076,.17,.303,.685])
-ax.set_title('A    Spatial control',loc='left',fontsize=9,weight='bold',pad=11)
-ax.set_xlim(-.2,2.2)
-ax.set_ylim(60,73)
-ax.set_yticks([60,63,66,69,72])
-ax.grid(axis='y',color=rule,lw=.6)
-ax.set_xticks([0,1,2],['Global','Sites','Shuffled'])
-for i,(_,v) in enumerate(pts):
-    color=(teal,ochre)[i]
-    for vec in v:ax.plot([0,1,2],vec,c=color,alpha=.20,lw=.68)
-    ax.plot([0,1,2],v.mean(0),c=color,marker=('o','s')[i],ms=4,lw=1.75)
-ax=fig.add_axes([.55,.17,.426,.685])
-ax.set_title('B    Site minus global score by task',loc='left',fontsize=9,weight='bold',pad=11)
-ax.axvline(0,color=ink,lw=.8)
-ax.set_yticks(range(6),['TUAB','TUSZ','Siena','Sleep-EDF','BCI-IV-2a','PhysioMI'])
-ax.set_ylim(5.5,-.5)
-ax.set_xticks([-4,0,4,8,12,16])
-ax.grid(axis='x',color=rule,lw=.55)
-for i,(g,_) in enumerate(pts):
-    color=(teal,ochre)[i]
-    for k,vals in enumerate(g.T):
-        y=k+(.13 if i else -.13)
-        ax.scatter(vals,np.full(18,y),s=5,c=color,alpha=.28,linewidth=0)
-    ax.scatter(g.mean(0),np.arange(6)+(.13 if i else -.13),c=color,edgecolors='white',linewidths=.55,marker=('o','s')[i],s=28,zorder=4,label=('Dual target','Spectral target')[i])
-fig.legend(*ax.get_legend_handles_labels(),ncol=2,loc='lower center',bbox_to_anchor=(.5,-.015),frameon=False,fontsize=8)
-save(fig,'sites')
 
 # The early screen used different seed counts in the two arms.
 def earlyrows(prefix, split='dev'):
@@ -199,3 +156,4 @@ table('teacher','lrrrrr','Model & Parameters & Runs & Learned & TUSL & Overall',
 print('Student t2, overall by seed',scores(grades[-1]))
 print('t2 encoder reduction vs L',enc['l']['enc_params']/enc['t2']['enc_params'])
 print('t2 encoder reduction vs smallest external',min(counts.values())/enc['t2']['enc_params'])
+

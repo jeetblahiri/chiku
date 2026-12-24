@@ -1,4 +1,4 @@
-"""Rebuild the transfer tables and comparison plots from unrounded task scores."""
+"""Rebuild the transfer tables from unrounded task scores."""
 import re
 from design import (T, E, CV, ten, LP, PA, root, base, grades, group, seeds, ext,
                     mean, se, scores, avg, table, np, plt, save, blue, ochre, rule, ink, teal, json)
@@ -54,7 +54,7 @@ for entry in lines:
 export('bench_main',['Model',*cols,'Overall'],mark(lines))
 def validation(k):
     return [names[k]]+[fmt(val(k,[t],cv=True))for t in ['siena','bcic2a','tusl']]+[fmt(val(k)),fmt(val(k,cv=True))]
-for tag,ks in [('grouped',[L,M,flat,*ext]),('cv_smalln',[L,M,S,TM,flat,t3,ds,t2,*ext,'analytic','riemann'])]:
+for tag,ks in [('cv_smalln',[L,M,S,TM,flat,t3,ds,t2,*ext,'analytic','riemann'])]:
     export(tag,['Model','Siena','BCI-IV-2a','TUSL','Fixed','With grouped estimates'],mark([validation(k)for k in ks]))
 for tag in ('flag_multi_all','flag_tuh_all'):
     lines=[]
@@ -105,53 +105,6 @@ for name,a,b in contrasts():
     plotted.append((tag,x,y,g))
     lines.append([tag,f'{x.mean():+.3f}',f'{y.mean():+.2f}',f'{g.mean():+.2f}',f"{change('global_peak').mean():+.2f}",f'{change(PA).mean():+.2f}',f'{sens(PA).mean():+.3f}',str(((x<0)&(y>0)).sum())+'/3'])
 export('divergence',['Pair',r'$\Delta\eta$','LP','Global','M+X','Peak+A',r'$\Delta\eta$ (+A)','Seeds'],lines)
-fig,axs=plt.subplots(1,3,figsize=(7.05,3.45))
-fig.subplots_adjust(left=.185,right=.98,wspace=.16,bottom=.109,top=.838)
-for i,ax in enumerate(axs):
-    ax.set_title(['A   Site sensitivity','B   Site transfer','C   Global transfer'][i],fontweight='bold',fontsize=8.7,pad=9)
-    ax.set_yticks(range(13),[r[0]if i==0 else '' for r in plotted],fontsize=7.2)
-    ax.set_ylim(12.65,-.65)
-    ax.axvline(0,color=ink,lw=.65)
-    ax.axhline(5.5,color=rule,lw=.8)
-    ax.grid(axis='y',color=rule,lw=.36)
-    for z,r in enumerate(plotted):
-        y=r[i+1]; c=teal if z<6 else blue
-        ax.plot([min(y),max(y)],[z,z],color=c,lw=.88)
-        ax.scatter(y,[z]*3,c=c,s=9,alpha=.62)
-        ax.scatter(y.mean(),z,c=c,s=19,marker='D',edgecolors='white',linewidth=.42,zorder=5)
-    ax.tick_params(labelsize=7.3)
-    if i:
-        yall=np.hstack([r[j] for r in plotted for j in (2,3)])
-        ax.set_xlim(yall.min()-.18,yall.max()+.18)
-fig.text(.015,.935,'+ Waveform',weight='bold',fontsize=7.6,color=teal)
-fig.text(.015,.886,'+ Muon',weight='bold',fontsize=7.6,color=blue)
-save(fig,'contrasts')
-# Each comparator is shown in every task. No choice of a single favorable comparator.
-fig,(ax,bx)=plt.subplots(1,2,figsize=(7.05,2.90),gridspec_kw={'width_ratios':[1.21,1]})
-fig.subplots_adjust(left=.112,right=.97,bottom=.195,top=.86,wspace=.45)
-ax.set_title('A   Fixed participant splits',fontsize=8.8,weight='bold',loc='left',pad=9)
-ax.set_yticks(range(10),cols,fontsize=7.5)
-ax.set_ylim(9.65,-.65)
-ax.set_xlim(30,100);ax.grid(axis='x',color=rule,lw=.48)
-ax.set_xlabel('Task score')
-for i,t in enumerate(tasks):
-    x=[val(k,[t]) for k in ext]
-    ax.plot([min(x),max(x)],[i]*2,color='#9AAABA',lw=.7)
-    ax.scatter(x,[i]*5,color='#8494A8',s=12,alpha=.88,label='Published encoders' if i==0 else None)
-    ax.scatter(val(L,[t]),i,s=30,color=teal,marker='D',edgecolor='white',linewidth=.45,zorder=4,label='Chiku-L'if i==0 else None)
-ax.legend(loc='upper center',bbox_to_anchor=(.5,-.25),ncol=2,frameon=False,fontsize=7.1,columnspacing=.8,handletextpad=.18)
-bx.set_title('B   Motor imagery on BCI-IV-2a',fontsize=8.8,weight='bold',loc='left',pad=9)
-for k in [L,*ext,flat]:
-    y=[val(k,['bcic2a'],cv=flag) for flag in (False,True)]
-    c=teal if k==L else ochre if k==flat else '#8494A8'
-    bx.plot([0,1],y,'o-',c=c,lw=1.65 if k==L else .91,ms=4 if k==L else 2.9)
-    if k in (L,flat):bx.text(1.06,y[1],names[k],fontsize=7.2,color=c,weight='bold',va='center')
-bx.set_ylim(36,56); bx.set_xlim(-.18,1.83);bx.set_yticks([36,40,44,48,52,56])
-bx.set_xticks([0,1],['Fixed split','Leave one out'],fontsize=7.6)
-bx.set_ylabel('Balanced accuracy (%)')
-bx.grid(axis='y',color=rule,lw=.55)
-fig.subplots_adjust(bottom=.24)
-save(fig,'lead')
 # NeuralBench. Retain the published normalized scores to avoid reversing rounding.
 from design import records
 pub=json.loads((base/'inputs/neuralbench_meta.json').read_text())
@@ -160,7 +113,8 @@ protocols=['lpft_no-agg_attentive','frozen_no-agg_attentive']
 nt=['dementia_diagnosis','audiovisual_stimulus','mismatch_negativity','mental_arithmetic','p3','n170','ssvep','lrp','perception_imagination']
 captions=['Dementia','Audiovisual','MMN','Arithmetic','P3','N170','SSVEP','LRP','Perception']
 ub='Universal Brain Model'
-models=['Chiku-L','Chiku-M','Chiku-TUH M','Distilled t3',*pub['scores'][protocols[0]]]
+local=list(records('local_comparators'))        # our own runs of two published encoders
+models=['Chiku-L','Chiku-M','Chiku-TUH M','Distilled t3','AXON','PRATIBHA-2',*pub['scores'][protocols[0]]]
 def show(a):return 'UBM*' if a==ub else a
 ids=dict(zip(models[:4],[L+'_r2',M+'_r1',TM+'_r0',t3+'_r0']))
 cats=pub['categories']
@@ -173,8 +127,9 @@ def overall(p,m,omit=(),by_category=True):
 for p in protocols:
     for m in models:
         for t in nt:
-            if m in ids:
-                pick=[r for r in nb if (r['task'],r['run'],r['protocol'])==(t,ids[m],p)]
+            if m in ids or m in ('AXON','PRATIBHA-2'):
+                pick=[r for r in nb if (r['task'],r['run'],r['protocol'])==(t,ids[m],p)] if m in ids else [
+                    dict(r,balanced_accuracy=r['score']) for r in local if (r['task'],r['model'],r['protocol'])==(t,m,p)]
                 assert sorted(int(r['seed'])for r in pick)==[33,34,35]
                 raw[p,m,t]=a=100*mean(float(r['balanced_accuracy'])for r in pick)
                 d=pub['dummy'][t]
@@ -190,6 +145,8 @@ for p in protocols:
         rows.append([show(m),*[f'{raw[p,m,t]:.1f}'for t in nt],fmt(overall(p,m))])
     export('neuralbench' if p==protocols[0]else 'neuralbench_frozen',
            ['Model','Dem.',r'AV$^\ddagger$','MMN','Arith.','P3','N170','SSVEP','LRP','Perc.','Score'],mark(rows))
+export('neuralbench_omit',['Model','Frozen','Frozen without ds004306','AP-FT','AP-FT without ds004306'],
+       [[m if m!=ub else 'UBM']+[fmt(overall(p,m,o)) for p in protocols[::-1] for o in ((),('perception_imagination',))] for m in models[:models.index(ub)+1]])
 p=protocols[0]
 erp=['p3','lrp','n170','mismatch_negativity']
 lines=[]
@@ -201,7 +158,6 @@ export('neuralbench_sens',['Model','Category weights','Task weights','No ERP COR
 # Exploratory comparisons of pretraining pools. Use both sizes over the full
 # crossed dual-NLL/Muon grid, matching exposure and seed within each size.
 from design import runs, enc
-from matplotlib.patches import Rectangle
 def fmt_delta(z):
     return f'{z:+.2f}'
 def source_pair(size):
@@ -250,27 +206,6 @@ for obj,name in [('state','Spectral'),('rawsec','Waveform')]:
         x=[T[k,LP,t] for t in tasks]
         lines.append([name+' '+site]+[fmt(v) for v in x+[mean(x)]])
 export('source_500',['Target and pool',*cols,'Overall'],lines)
-fig,axs=plt.subplots(1,2,figsize=(7.05,2.92))
-fig.subplots_adjust(left=.105,right=.987,bottom=.20,top=.805,wspace=.31)
-for ax,sz,color,tag in zip(axs,'sm',[blue,teal],['A    Chiku-S     2.51M','B    Chiku-M     8.48M']):
-    ax.set_title(tag,loc='left',fontsize=9,fontweight='bold',pad=7)
-    a,b,d=pairdata(sz,PA)
-    ax.set_ylim(10.65,-.62)
-    ax.set_xlim(-5.4,8.46)
-    ax.set_yticks(range(11),cols+['Overall'],fontsize=7.15)
-    ax.set_xticks([-4,-2,0,2,4,6],['−4','−2','0','+2','+4','+6'])
-    ax.grid(axis='y',color=rule,linewidth=.39)
-    ax.tick_params(axis='x',labelsize=7.2)
-    ax.axvline(0,color=ink,lw=.7)
-    ax.axhline(9.5,color=ink,lw=.42)
-    ax.set_xlabel('Multi-site minus TUH (points)',fontsize=7.7,labelpad=3)
-    for i,v in enumerate(d):
-        ax.plot([v.min(),v.max()],[i,i],lw=.95,c=color,alpha=.75)
-        ax.scatter(v,[i]*3,s=13,color=color,alpha=.55,linewidth=0,zorder=3)
-        ax.scatter(v.mean(),i,s=23,marker='D',edgecolor='white',linewidth=.58,c=color,zorder=4)
-        ax.text(8.38,i,fmt_delta(v.mean()).replace('-','−'),color=ink,fontsize=6.85,
-                va='center',ha='right',weight='bold' if i==10 else 'normal')
-save(fig,'pretraining_pools')
 # Compare every dual-target model and student with grouped predictions.
 selected=[L,M,S,TM,ds,t3,t2]
 assert {k.rsplit('_r',1)[0] for k,t in CV if k.startswith('v2_') and k.rsplit('_r',1)[0]!=flat}==set(selected)
@@ -302,35 +237,6 @@ delta=np.array([[raw[protocols[0],m,t]-raw[protocols[0],ub,t]for m in models[:4]
 assert [int(z)for z in (delta>0).sum(axis=0)]==[2,2,2,2]
 assert all(raw[protocols[1],ub,t]>raw[protocols[1],'Chiku-L',t]for t in nt)
 print('Chiku minus UBM, fine-tuned',delta)
-fig,(ax,bx)=plt.subplots(1,2,figsize=(7.05,3.08),gridspec_kw={'width_ratios':[1.12,1]})
-fig.subplots_adjust(left=.127,right=.987,wspace=.505,top=.776,bottom=.198)
-mods=['NeuroRVQ',ub,'REVE','Chiku-M','Chiku-L','Chiku-TUH M','LaBraM','LUNA','CBraMod','Distilled t3']
-ax.set_yticks(range(len(mods)),list(map(show,mods)),fontsize=7.08)
-ax.set_ylim(len(mods)-.5,-.5)
-for i,m in enumerate(mods):
-    x=[overall(p,m)for p in protocols]
-    ax.plot(x,[i]*2,color='#A4B7C5',lw=1.1)
-    for j,c in enumerate([blue,ochre]):
-        ax.scatter(x[j],i,c=c,s=21,zorder=3,marker=['o','s'][j],label=['Fine-tuned','Frozen'][j] if not i else None,edgecolor='white',linewidth=.4)
-ax.set_xlim(-1,47)
-ax.set_xlabel('Category-weighted score',fontsize=7.6,labelpad=3)
-ax.tick_params(axis='x',labelsize=7.3)
-ax.grid(axis='x',lw=.55,color=rule)
-ax.legend(frameon=False,ncol=2,fontsize=7.45,loc='lower left',bbox_to_anchor=(-.05,1.002),handletextpad=.2,columnspacing=1)
-fig.text(.068,.925,'A   Shared NeuralBench tasks',fontsize=8.9,weight='bold')
-fig.text(.543,.925,'B   Chiku minus UBM after fine-tuning',fontsize=8.9,weight='bold')
-bx.set_xlim(-.5,3.5);bx.set_ylim(8.5,-.5)
-bx.set_yticks(range(9),['Dementia','Audiovisual','MMN','Arithmetic','P3','N170','SSVEP','LRP','Perception'],fontsize=7.15)
-bx.xaxis.tick_top()
-bx.set_xticks(range(4),['L','M','TUH M','t3'],fontsize=7.3)
-for side in bx.spines.values():side.set_visible(False)
-for i in range(len(nt)):
-    for h,x in enumerate(delta[i]):
-        c=teal if x>0 else '#9F4A24'
-        bx.add_patch(Rectangle((h-.488,i-.48),.976,.96,facecolor=c,alpha=.10+.85*min(1,abs(x)/22),edgecolor='none'))
-        bx.text(h,i,(f'{x:+.2f}' if abs(x)<.1 else f'{x:+.1f}').replace('-','−'),ha='center',va='center',color='white' if abs(x)>13 else ink,fontsize=7.42)
-bx.set_xlabel('Balanced accuracy difference (points)',fontsize=7.6,labelpad=12)
-save(fig,'neuralbench_v2')
 # Assertions for the headline results, using unrounded source values.
 assert round(val(L),2)==68.79 and round(val(ds),2)==68.75
 assert round(val(L,['bcic2a'])-max(val(k,['bcic2a'])for k in ext),2)==8.54

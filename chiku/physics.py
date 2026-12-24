@@ -259,7 +259,7 @@ def strict_field_masked(x: torch.Tensor, mask, vis: torch.Tensor, patch: int = 5
     xp = xv[:, :, :P * patch].reshape(B, 19, P, patch).permute(0, 2, 1, 3).reshape(B * P, 19, patch)
     # Also multiply xp by mf so even tiny numerical noise on missing rows is strictly 0
     xp = xp * mf
-    W = torch.linalg.solve(G, xp)                                  # [N, 19, patch]
+    W = torch.cholesky_solve(xp, torch.linalg.cholesky(G))         # [N, 19, patch]
     coef_p = torch.bmm(ML.transpose(1, 2), W)                      # [N, K, patch]
     v_p = torch.matmul(Y[None], coef_p)                            # [N, 19, patch]
     lap_p = torch.matmul(Ylap[None], coef_p)                       # [N, 19, patch]

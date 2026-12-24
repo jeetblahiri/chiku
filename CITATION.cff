@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "Please cite this software and the accompanying study."
-title: "A Longitudinal Study of EEG Foundation Models"
+title: "What Does an EEG Foundation Model Keep? Design principles from 963 pretrained encoders"
 type: software
 repository-code: "https://github.com/jeetblahiri/chiku"
 authors:

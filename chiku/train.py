@@ -324,6 +324,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--val_every", type=int, default=500)
     ap.add_argument("--val_batches", type=int, default=16)
+    ap.add_argument("--snapshots", type=int, nargs="*", default=[], help="also save the encoder after these numbers of updates")
     ap.add_argument("--no_downstream", action="store_true")
     ap.add_argument("--log_grad_strata", action="store_true",
                     help="Log per-stratum gradient norms/cosines (clean/artefact/events) during training")
@@ -468,6 +469,11 @@ def main():
     raw_model = model._orig_mod if hasattr(model, "_orig_mod") else model
     grad_strata_log = {}
     grad_steps = {500, 1500, steps - 1} if a.log_grad_strata and distill_teacher is None and steps > 0 else set()
+    def snapshot(u):
+        torch.save(dict(arch=a.arch, size=a.size, kw=kw, stats=None, state=raw_model.state_dict()), os.path.join(a.out, f"u{u}.pt"))
+
+    if 0 in a.snapshots and start_step == 0:
+        snapshot(0)
     for step in range(start_step, steps):
         lr_now = lr_at(step, steps, base_lr)
         for g in opt.param_groups:
@@ -512,6 +518,8 @@ def main():
             logf.write(json.dumps(rec) + "\n")
             logf.flush()
             print(json.dumps(rec), flush=True)
+        if step + 1 in a.snapshots:
+            snapshot(step + 1)
         if a.ckpt_every > 0 and (step + 1) % a.ckpt_every == 0 and step < steps - 1:
             tmp = ckpt_path + ".tmp"
             torch.save({"step": step, "model": raw_model.state_dict(), "opt": opt.state_dict()}, tmp)

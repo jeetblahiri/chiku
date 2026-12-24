@@ -1,0 +1,16 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule\rowcolor{tblHead}
+Dataset & Train (pts / ex.) & Val (pts / ex.) & Test (pts / ex.) & Primary metric \\
+\midrule
+TUAB & 2,076 / 16,302 &, & 253 / 1,656 (276 recs) & Recording AUROC \\
+TUSZ (pooled dev+eval) & 561 / 8,858 &, & 95 / 3,580 (dev 52, eval 43) & Window AUROC \\
+Siena (fixed / LOPO) & 6 / 1,956 & 5 / 1,902 & 3 / 1,105 (14 LOPO) & Window AUROC \\
+TUSL (fixed / 5-fold) & 23 / 201 & 8 / 62 & 7 / 37 (38 CV, 300 win) & Balanced acc. (3-class) \\
+BCI-IV-2a (fixed / LOPO) & 5 / 2,880 & 2 / 1,152 & 2 / 1,152 (9 LOPO) & Balanced acc. (4-class) \\
+PhysioMI & 69 / 6,210 & 19 / 1,734 & 21 / 1,893 & Balanced acc. (4-class) \\
+Sleep-EDF & 47 / 10,970 & 16 / 3,749 & 15 / 3,425 & Balanced acc. (5-class) \\
+ERP CORE P3 & 22 / 1,760 & 7 / 560 & 8 / 640 & Trial AUROC \\
+ERP CORE LRP & 23 / 2,760 & 8 / 960 & 7 / 840 & Trial AUROC \\
+ERP CORE N2pc & 23 / 2,760 & 8 / 960 & 7 / 840 & Trial AUROC \\
+Continuous Siena (explor.) & 14 pts, 140.97 h & 50,749 win & 47 seizures (14-pt LOPO) & AP, Sens@FA/h \\
+\bottomrule\end{tabular*}

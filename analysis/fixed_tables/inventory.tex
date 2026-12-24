@@ -1,0 +1,14 @@
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule\rowcolor{tblHead}
+Series & Experimental scope & Trained & Untrained \\
+\midrule
+Target screen, part 1 & Target and loss screen (public TUH, 660.5 h) & 21 & 6 \\
+Target screen, part 2 & Additional waveform and dual objectives (public TUH, 660.5 h) & 12 & 0 \\
+Public transfer & Public TUH encoders and waveform controls (660.5 h filtered; 899.1 h unfiltered for Flat-Wave) & 39 & 0 \\
+Data supply & Hours (10--5,315 h), fixed-25 h IDs \& 500 h sites (AdamW) & 84 & 0 \\
+Multi-site transfer & Sizes t3, S, M, L $\times$ AdamW/Muon $\times$ 800k/1.6M + controls & 75 & 0 \\
+Compute and updates & Fixed updates (t3--xxl) and four fixed budgets (two targets, AdamW) & 128 & 12 \\
+Compression & 5-seed paired direct vs.\ distilled students (t1--S, 24M teacher) & 50 & 0 \\
+\midrule
+\textbf{Total} & All unique runs & \textbf{409} & \textbf{18} \\
+\bottomrule\end{tabular*}
