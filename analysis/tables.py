@@ -66,7 +66,7 @@ out("stage3_eta", "lrrrrrrr", r"Encoder & Updates & $\etadev$ & State & Event & 
 # supplement: size-S screen of round one and its size-M confirmation
 S = defaultdict(dict)
 for r in rd("stage3_designs"): S[r["design"], r["task"]][r["seed"]] = float(r["score"])
-D = [("q1_base", "Dual target, three streams (reference)"), ("q1_vis", "+ reconstruct visible patches"), ("q1_crop", "+ variable window length"), ("q1_viscrop", "+ both of the above"), ("q2_ccw4", r"+ waveform weight $\times4$"), ("q2_ccraw", "+ one raw stream"), ("q2_tfraw", "+ one raw stream, joint attention"), ("q2_w", "Waveform target only"), None, ("v2_tuh_dual_m_muon_w800k", "Size M, three streams"), ("q3_ccraw_m", "Size M, one raw stream")]
+D = [("q1_base", "Dual target, three streams (reference)"), ("q1_vis", "+ reconstruct visible patches"), ("q1_crop", "+ variable window length"), ("q1_viscrop", "+ both of the above"), ("q2_ccw4", r"+ waveform weight $\times8$"), ("q2_ccraw", "+ one raw stream"), ("q2_tfraw", "+ one raw stream, joint attention"), ("q2_w", "Waveform target only"), None, ("v2_tuh_dual_m_muon_w800k", "Size M, three streams"), ("q3_ccraw_m", "Size M, one raw stream")]
 body = [r"\midrule" if d is None else f"{d[1]} & " + " & ".join(f"{mean(S[d[0], t].values()):.1f}" if S[d[0], t] else "--" for t in T) + r" \\" for d in D]
 out("stage3_screen", "l" + "r" * 10, "Design & " + " & ".join(H), body)
 
